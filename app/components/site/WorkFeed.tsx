@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { portfolioItems } from '../portfolio/items';
 import type { PortfolioItem } from '../portfolio/items';
 import WorkView from './WorkView';
@@ -12,7 +13,7 @@ import WorkView from './WorkView';
   that column and turns its drift the way the wheel went; over a picture the cursor becomes a
   round arrow. A click opens the work large in a dialog, where the arrows step through the rest.
   On a narrower screen, or without a mouse, the works stand in one column under a title and
-  scroll with the page.
+  scroll with the page, in an order of their own (PHONE_FIRST, --m on each card).
 */
 
 // Möbius's three columns: px per second, and the way each drifts (-1 up, 1 down)
@@ -29,6 +30,35 @@ const INSET = 24;
 // The columns move only where there is room for three of them and a mouse to turn them
 const DESKTOP = '(min-width: 1200px) and (hover: hover) and (pointer: fine)';
 
+// In one column (a phone) the works open with these pictures, in this order; the rest follow as
+// they are in the list, and the laughing child (PHONE_LAST) closes it
+const PHONE_FIRST = [
+  'horse.jpg',
+  'orange_mantis_macro_portrait.jpg',
+  'sheep.jpg',
+  'black_and_white.jpg',
+  'raven.jpg',
+  'portfolio_2.jpg',
+  'blue_woman.jpg',
+  'typewriter.jpg',
+  'portfolio_4.jpg',
+  'portfolio_5.jpg',
+];
+const PHONE_LAST = 'happy.jpg';
+
+// Each work's place in that column, by its id
+const phonePlace = (() => {
+  const file = (item: PortfolioItem) => item.image.split('/').pop();
+  const head = PHONE_FIRST.map((name) =>
+    portfolioItems.find((item) => file(item) === name),
+  ).filter((item): item is PortfolioItem => Boolean(item));
+  const tail = portfolioItems.filter((item) => file(item) === PHONE_LAST);
+  const rest = portfolioItems.filter(
+    (item) => !head.includes(item) && !tail.includes(item),
+  );
+  return new Map([...head, ...rest, ...tail].map((item, at) => [item.id, at]));
+})();
+
 // Dealt round the columns, so that each holds a mix
 const columns = COLUMNS.map((_, c) =>
   portfolioItems.filter((_, i) => i % COLUMNS.length === c),
@@ -44,7 +74,10 @@ type CardProps = {
 
 // The picture opens the work for the mouse; the name is the button, for everyone
 const Card = ({ item, onOpen, first, copy }: CardProps) => (
-  <article className='feed__card'>
+  <article
+    className='feed__card'
+    style={{ '--m': phonePlace.get(item.id) ?? 0 } as CSSProperties}
+  >
     <div className='feed__img' data-cursor='view' onClick={() => onOpen(item)}>
       <Image
         src={item.image}
@@ -52,7 +85,8 @@ const Card = ({ item, onOpen, first, copy }: CardProps) => (
         width={item.width}
         height={item.height}
         sizes='(min-width: 1200px) 31vw, (min-width: 700px) 620px, 92vw'
-        preload={first}
+        // the first of each column, and the first in the phone's order
+        preload={first || (!copy && phonePlace.get(item.id) === 0)}
         draggable={false}
       />
     </div>

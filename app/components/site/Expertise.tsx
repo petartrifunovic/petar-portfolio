@@ -81,8 +81,9 @@ const Expertise = () => (
                 style={mask(topic.icon)}
               />
               <h3 data-reveal className='mt-10 text-[clamp(28px,2.4vw,38px)] leading-[1.08] font-semibold tracking-[-0.03em] text-title'>
-                <span className='block'>{topic.title[0]}</span>{' '}
-                <span className='block'>{topic.title[1]}</span>
+                {/* on a phone, where the areas come one under another, on one line */}
+                <span className='sm:block'>{topic.title[0]}</span>{' '}
+                <span className='sm:block'>{topic.title[1]}</span>
               </h3>
               <p data-reveal className='mt-4 text-base leading-[1.6] font-medium text-title'>
                 {topic.description}

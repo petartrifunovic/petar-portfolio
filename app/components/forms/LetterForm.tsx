@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import type { ChangeEvent, CSSProperties, FormEvent } from 'react';
 import Message from '../message/Message';
-import { ArrowRight } from '../site/icons';
 
 /*
   The contact form written as a letter: the visitor fills the blanks of one sentence ("Hi Petar,
@@ -227,7 +226,6 @@ const LetterForm = () => {
           disabled={sending}
         >
           {sending ? 'Sending…' : 'Send message'}
-          <ArrowRight className='arrow' />
         </button>
       </div>
 

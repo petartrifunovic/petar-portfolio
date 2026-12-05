@@ -2324,6 +2324,25 @@ html.dark body::after {
     color: rgb(var(--title));
   }
 
+  /* In one column the columns give way to a single run of the cards, in the phone's order (--m,
+     set in WorkFeed.tsx); where the three columns move, they stand as they are */
+  @media not all and (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    .feed__cols {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feed__col,
+    .feed__track,
+    .feed__set {
+      display: contents;
+    }
+
+    .feed__card {
+      order: var(--m, 0);
+    }
+  }
+
   /* The second copy of each column only serves the loop */
   .feed__set[aria-hidden='true'] {
     display: none;
@@ -3985,7 +4004,7 @@ html.dark body::after {
   }
 
   .letter__end .letter__error {
-    margin: 8px 0 0 30px;
+    margin: 8px 0 0 32px;
   }
 
   /* the sentence on one line where the row has room; on a phone it wraps */
@@ -4000,13 +4019,57 @@ html.dark body::after {
     cursor: pointer;
   }
 
+  /* Our own box, the same on every device (not the browser's): a square with the fields' grey
+     edge, filled with ink once ticked, the tick (check-solid.svg) cut out in the ground colour */
   .letter .letter__agree input {
+    display: grid;
     flex: none;
-    width: 18px;
-    height: 18px;
-    margin: 1px 0 0;
-    accent-color: rgb(var(--title));
+    place-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 2px solid rgb(var(--title) / 0.25);
+    border-radius: 5px;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
     cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+
+  .letter .letter__agree input::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: rgb(var(--background));
+    -webkit-mask: url('/check-solid.svg') center / contain no-repeat;
+    mask: url('/check-solid.svg') center / contain no-repeat;
+    transform: scale(0);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .letter .letter__agree input:hover {
+    border-color: rgb(var(--title));
+  }
+
+  .letter .letter__agree input:checked {
+    border-color: rgb(var(--title));
+    background: rgb(var(--title));
+  }
+
+  .letter .letter__agree input:checked::before {
+    transform: scale(1);
+  }
+
+  .letter .letter__agree input:focus-visible {
+    outline: 2px solid rgb(var(--title));
+    outline-offset: 3px;
+  }
+
+  .letter .letter__agree input[aria-invalid='true'] {
+    border-color: rgb(var(--error-600));
   }
 
   /* The send button is the site's ink pill (.btn--ink); only its waiting state is its own here */
@@ -4021,8 +4084,13 @@ html.dark body::after {
     flex-direction: column;
     padding: clamp(28px, 3vw, 40px);
     border-radius: 28px;
-    background: rgb(var(--background));
+    /* pure black, as the black sheets (#clients), in both themes */
+    background: rgb(0 0 0);
     color: rgb(var(--title));
+  }
+
+  html.dark .contact-side {
+    box-shadow: 0 0 0 1px rgb(247 247 243 / 0.07);
   }
 
   /* small enough to stay on one line even in the narrowest panel (1024px wide screen) */
@@ -4031,6 +4099,8 @@ html.dark body::after {
     font-size: clamp(16px, 1.4vw, 20px);
     font-weight: 600;
     letter-spacing: -0.02em;
+    /* a little quieter than the details under it, so it reads apart from them */
+    opacity: 0.6;
   }
 
   /* under the form the panel is the full width: the line keeps its size there */
