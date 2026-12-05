@@ -1971,10 +1971,6 @@ html.dark body::after {
     color: rgb(var(--title));
   }
 
-  .stats__go {
-    margin-top: 44px;
-  }
-
   @media (max-width: 1023px) {
     .stats {
       --art: min(calc((100vw - 2 * var(--edge)) * 0.68), 42svh);

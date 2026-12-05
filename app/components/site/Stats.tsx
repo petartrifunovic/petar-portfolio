@@ -1,8 +1,6 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { ArrowRight } from './icons';
 
 /*
   The numbers, as Möbius shows its own: on the left the facts go by one screen at a time, on
@@ -24,7 +22,6 @@ type Stat = {
   title: [string, string];
   text: string;
   photo: string;
-  cta: { label: string; href: string };
 };
 
 // A local image through the Next image optimiser, at a width it is allowed to make; in
@@ -40,14 +37,12 @@ const STATS: Stat[] = [
     title: ['15+ Years', 'of Experience'],
     text: 'Fifteen years of designing and building for the web, from first brand sites to full production systems. Long enough to know what lasts, and still curious about what comes next.',
     photo: photo('/yesrs_of_experience.jpg', 1080),
-    cta: { label: 'See my work', href: '/work' },
   },
   {
     value: 30,
     title: ['30+ Countries', 'Worldwide'],
     text: 'More than 200 projects for clients across 30+ countries, from early-stage startups to established brands. Different markets and time zones, the same care from the first call to the final deploy.',
     photo: photo('/30_countries_worldwide.jpg', 1080),
-    cta: { label: 'Get in touch', href: '#contact' },
   },
 ];
 
@@ -362,9 +357,6 @@ const Stats = () => {
               <span>{stat.title[0]}</span> <span>{stat.title[1]}</span>
             </h2>
             <p>{stat.text}</p>
-            <Link href={stat.cta.href} className='btn btn--ink stats__go'>
-              {stat.cta.label} <ArrowRight className='arrow' />
-            </Link>
           </div>
         </div>
       ))}
