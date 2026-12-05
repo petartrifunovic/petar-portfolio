@@ -693,9 +693,19 @@ html.dark body::after {
     }
   }
 
+  /* On a phone only the portrait, with no pill round it, the size of the menu button */
   @media (max-width: 479px) {
     .hdr__me {
-      padding: 0 4px;
+      padding: 0;
+      border: 0;
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .hdr__face {
+      width: 52px;
+      height: 52px;
     }
 
     .hdr__who {
@@ -1523,6 +1533,9 @@ html.dark body::after {
     display: grid;
     grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
     padding-inline: var(--edge);
+    /* a pill waiting to come in from the right stands off the edge; it makes no sideways scroll
+       (clip, not hidden, so that the column at the side still stays on screen) */
+    overflow-x: clip;
   }
 
   .offer__side {

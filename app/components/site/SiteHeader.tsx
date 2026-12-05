@@ -157,10 +157,9 @@ const SiteHeader = () => {
 
         <div className='ml-auto flex items-center gap-[clamp(14px,1.6vw,24px)]'>
           <p className='hdr__tag'>
-            {/* one inline run, so the space and the phone's line break hold inside the pill */}
+            {/* one inline run, on one line, so the space holds inside the pill */}
             <span>
-              I&rsquo;m human.
-              <br className='sm:hidden' />{' '}
+              I&rsquo;m human.{' '}
               <Link href='/#contact' className='inline-flex items-center'>
                 Let&rsquo;s talk
               </Link>
