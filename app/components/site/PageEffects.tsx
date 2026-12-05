@@ -11,25 +11,33 @@ const PageEffects = () => {
       Array.from(document.querySelectorAll<HTMLElement>(selector));
     const undo: (() => void)[] = [];
 
-    // Reveal: blocks below the fold lift in once; they stay visible after.
+    // Reveal: blocks lift in as they come up into the screen, every time. One that drops back
+    // out of sight below the screen is put back, so that it lifts in again on the way down;
+    // one that goes off the top stays as it is, so that nothing comes in from the wrong side.
     if ('IntersectionObserver' in window && !reduce) {
-      const io = new IntersectionObserver(
+      // in, once it is a little way up into the screen
+      const show = new IntersectionObserver(
         (entries) =>
           entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.remove('pre');
-              io.unobserve(en.target);
-            }
+            if (en.isIntersecting) en.target.classList.remove('pre');
           }),
         { rootMargin: '0px 0px -8% 0px' },
       );
+      // back, once all of it is below the screen (as are the ones there when the page opens)
+      const hide = new IntersectionObserver((entries) =>
+        entries.forEach((en) => {
+          if (!en.isIntersecting && en.boundingClientRect.top > 0)
+            en.target.classList.add('pre');
+        }),
+      );
       all('[data-reveal]').forEach((el) => {
-        if (el.getBoundingClientRect().top > window.innerHeight) {
-          el.classList.add('pre');
-          io.observe(el);
-        }
+        hide.observe(el);
+        show.observe(el);
       });
-      undo.push(() => io.disconnect());
+      undo.push(() => {
+        show.disconnect();
+        hide.disconnect();
+      });
     }
 
     // Giant words drift sideways with the scroll.

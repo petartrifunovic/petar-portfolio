@@ -87,44 +87,52 @@ const Offer = () => {
     if (!root || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    // Both come in every time they come up into the screen: once one is all the way out of
+    // sight below it again, it is put back, to come in again on the way down
+    const gone = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= 0) continue;
+        entry.target.classList.remove('is-in');
+        entry.target.classList.add('is-armed');
+      }
+    });
+
     // A sentence comes up once its top is a little way above the foot of the screen
     const seen = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('is-in');
-          seen.unobserve(entry.target);
-        }
+        for (const entry of entries)
+          if (entry.isIntersecting) entry.target.classList.add('is-in');
       },
       { rootMargin: '0px 0px -12% 0px' },
     );
     for (const say of root.querySelectorAll<HTMLElement>('[data-say]')) {
       say.classList.add('is-armed');
       seen.observe(say);
+      gone.observe(say);
     }
 
-    // A pill below the screen slides in once it reaches the foot of it; the ones that arrive
-    // together, as the pills of a line do, come one after another
+    // A pill waiting below slides in once it reaches the foot of the screen; the ones that
+    // arrive together, as the pills of a line do, come one after another
     const pills = new IntersectionObserver(
       (entries) => {
         let wait = 0;
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
           const pill = entry.target as HTMLElement;
+          if (!entry.isIntersecting || !pill.classList.contains('is-armed')) continue;
+          if (pill.classList.contains('is-in')) continue;
           pill.style.setProperty('--wait', `${wait * 0.09}s`);
           pill.classList.add('is-in');
-          pills.unobserve(pill);
           wait += 1;
         }
       },
       { rootMargin: '0px 0px -8% 0px' },
     );
     for (const pill of root.querySelectorAll<HTMLElement>('.offer__parts li')) {
-      if (pill.getBoundingClientRect().top <= window.innerHeight) continue;
-      pill.classList.add('is-armed');
+      gone.observe(pill);
       pills.observe(pill);
     }
     return () => {
+      gone.disconnect();
       seen.disconnect();
       pills.disconnect();
     };
