@@ -91,6 +91,7 @@ const SkillCardGrid = ({
         return (
           <Card
             key={item.title}
+            corner='sm'
             className='flex h-24 w-full flex-col items-center justify-center gap-1 lg:w-24 transition duration-200 ease-in-out hover:-translate-y-1'
           >
             <>

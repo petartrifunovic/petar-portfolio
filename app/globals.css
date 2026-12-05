@@ -1,50 +1,67 @@
 @import 'tailwindcss';
 @config "../tailwind.config.ts";
 
+/*
+  Palette
+  ink    #03141C   3 20 28      black
+  yellow #FBE375   251 227 117  the accent: the plain yellow sheet in the hero's pile of prints
+  paper  #F7F7F3   247 247 243  almost white
+  forest #052E1B   5 46 27      deep green, only the dark theme's cards
+  green  #24D265   36 210 101   the old accent, left only to the unused lab pages
+
+  The yellow is too pale to draw with on the cream: there, thin lines, small type and focus rings
+  are ink (--primary). The yellow fills surfaces, and marks accents on dark grounds.
+
+  Layout: light chapters lie on the plain cream (ink in dark mode); yellow and black sheets with
+  rounded ends slide over it. Every card carries one oversized corner, top right, and the other
+  corners stay square.
+*/
+
 :root {
-  --background: 243 248 240;
-  --foreground: 29 29 31;
-  --card: 226 233 222;
-  --muted: 102 102 102;
-  --border: 220 227 216;
-  --title: 29 29 31;
-  --text: 112 112 112;
+  --paper: 247 247 243;
+  --ink: 3 20 28;
+  --yellow: 251 227 117;
+  --green: 36 210 101;
+  --forest: 5 46 27;
+  --highlight: var(--yellow);
 
-  --primary-50: 240 253 244;
-  --primary-100: 220 252 231;
-  --primary-200: 187 247 208;
-  --primary-300: 60 213 190;
-  --primary-400: 74 222 128;
-  --primary-500: 34 197 94;
-  --primary-600: 22 163 74;
-  --primary-700: 21 128 61;
-  --primary-800: 22 101 52;
-  --primary-900: 20 83 45;
-  --primary-950: 5 46 22;
+  --background: 247 247 243;
+  --foreground: 3 20 28;
+  --title: 3 20 28;
+  --text: 58 70 74;
+  --muted: 92 102 104;
+  --card: 255 255 255;
+  --border: 218 221 214;
+  --line: rgb(3 20 28 / 0.13);
 
-  --accent-50: 250 250 250;
-  --accent-100: 244 244 245;
-  --accent-200: 228 228 231;
-  --accent-300: 212 212 216;
-  --accent-400: 161 161 170;
-  --accent-500: 113 113 122;
-  --accent-600: 82 82 91;
-  --accent-700: 63 63 70;
-  --accent-800: 39 39 42;
-  --accent-900: 24 24 26;
-  --accent-950: 12 12 14;
+  /* `primary` (text-primary, focus rings, small accents): the accent where it can be read. On
+     the cream it is ink; on dark grounds (.dark) it is the yellow */
+  --primary: 3 20 28;
 
-  --orange-50: 255 247 237;
-  --orange-100: 255 237 213;
-  --orange-200: 254 215 170;
-  --orange-300: 253 186 116;
-  --orange-400: 251 146 60;
-  --orange-500: 249 115 22;
-  --orange-600: 234 88 12;
-  --orange-700: 194 65 12;
-  --orange-800: 154 52 18;
-  --orange-900: 124 45 18;
-  --orange-950: 67 20 7;
+  --primary-50: 236 252 242;
+  --primary-100: 209 248 223;
+  --primary-200: 165 240 192;
+  --primary-300: 112 228 154;
+  --primary-400: 67 218 124;
+  --primary-500: 36 210 101;
+  --primary-600: 26 172 82;
+  --primary-700: 14 135 64;
+  --primary-800: 11 102 50;
+  --primary-900: 8 72 39;
+  --primary-950: 5 46 27;
+
+  /* Neutral ramp from paper to ink (inverted in dark mode) */
+  --accent-50: 247 247 243;
+  --accent-100: 236 237 232;
+  --accent-200: 218 221 214;
+  --accent-300: 192 196 190;
+  --accent-400: 148 154 152;
+  --accent-500: 106 113 115;
+  --accent-600: 74 84 88;
+  --accent-700: 50 62 68;
+  --accent-800: 28 42 49;
+  --accent-900: 14 30 38;
+  --accent-950: 3 20 28;
 
   --success-50: 235 255 248;
   --success-100: 200 255 235;
@@ -81,28 +98,112 @@
   --error-800: 145 25 25;
   --error-900: 100 20 20;
   --error-950: 65 10 10;
+
+  --glass-alpha: 0.52;
+  --glass-line: rgb(255 255 255 / 0.55);
+
+  --sheet-black: 3 20 28;
+  --pop-bg: 255 255 255;
+  --pop-fg: 3 20 28;
+
+  --edge: clamp(14px, 2.2vw, 36px);
+  --gx: clamp(18px, 4.4vw, 84px);
+  --hdr-h: calc(var(--edge) + 56px);
+  --corner-sm: 28px;
+  --corner-md: clamp(40px, 5vw, 64px);
+  --corner-lg: clamp(64px, 8.5vw, 140px);
+  --corner-xl: clamp(90px, 13vw, 220px);
+  --sheet-r: clamp(28px, 4vw, 60px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
 }
 
-html.dark {
-  --background: 31 31 33;
-  --foreground: 238 238 238;
-  --card: 24 24 26;
-  --muted: 138 138 138;
-  --border: 53 53 53;
-  --title: 249 249 249;
-  --text: 172 172 172;
+/*
+  `.dark` is the dark token set. It sits on <html> for dark mode, and on the black sheet in light
+  mode, so everything inside it, Tailwind's `dark:` variants included, switches with it.
+*/
+.dark {
+  --background: 3 20 28;
+  --foreground: 247 247 243;
+  --title: 247 247 243;
+  --text: 186 194 190;
+  --muted: 140 150 146;
+  --card: 16 22 25;
+  --border: 40 46 49;
+  --line: rgb(247 247 243 / 0.15);
 
-  --accent-50: 6 6 8;
-  --accent-100: 12 12 14;
-  --accent-200: 24 24 26;
-  --accent-300: 39 39 42;
-  --accent-400: 82 82 91;
-  --accent-500: 113 113 122;
-  --accent-600: 161 161 170;
-  --accent-700: 212 212 216;
-  --accent-800: 228 228 231;
-  --accent-900: 244 244 245;
-  --accent-950: 250 250 250;
+  --primary: 251 227 117;
+
+  --accent-50: 3 20 28;
+  --accent-100: 14 30 38;
+  --accent-200: 28 42 49;
+  --accent-300: 50 62 68;
+  --accent-400: 74 84 88;
+  --accent-500: 106 113 115;
+  --accent-600: 148 154 152;
+  --accent-700: 192 196 190;
+  --accent-800: 218 221 214;
+  --accent-900: 236 237 232;
+  --accent-950: 247 247 243;
+
+  --glass-alpha: 0.55;
+  --glass-line: rgb(247 247 243 / 0.08);
+
+  color-scheme: dark;
+}
+
+/* Page-level values that follow the site theme, never a sheet */
+html.dark {
+  --sheet-black: 1 4 6;
+  --pop-bg: 15 21 24;
+  --pop-fg: 247 247 243;
+}
+
+/* The dark theme near black rather than the ink's blue-green, and the dark sheets on it too */
+html.dark,
+html.dark .dark {
+  --background: 5 11 14;
+  --accent-50: 5 11 14;
+  --accent-100: 15 21 24;
+  --accent-200: 28 34 37;
+}
+
+/*
+  The yellow sheet: the accent yellow, with ink type on it, in both themes. Accents that are
+  yellow on dark grounds turn ink here, or they would vanish.
+*/
+.sheet-yellow {
+  --background: 251 227 117;
+  --foreground: 3 20 28;
+  --title: 3 20 28;
+  --text: 3 20 28;
+  --muted: 76 70 46;
+  --card: 255 255 255;
+  --border: 224 196 84;
+  --line: rgb(3 20 28 / 0.2);
+  --primary: 3 20 28;
+  --glass-alpha: 0.3;
+  --glass-line: rgb(255 255 255 / 0.35);
+
+  background-color: rgb(var(--yellow));
+  color: rgb(var(--ink));
+  color-scheme: light;
+}
+
+.sheet-black {
+  background-color: rgb(var(--sheet-black));
+  color: rgb(var(--foreground));
+}
+
+html.dark .sheet-black {
+  box-shadow: 0 0 0 1px rgb(247 247 243 / 0.07);
+}
+
+/* The testimonials' sheet is pure black, in both themes (Clients.tsx); under the page's grain
+   (body::after) it reads as a near black */
+#clients.sheet-black {
+  background-color: rgb(0 0 0);
 }
 
 html {
@@ -112,85 +213,4577 @@ html {
 body {
   background-color: rgb(var(--background));
   color: rgb(var(--foreground));
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgb(var(--highlight));
+  color: rgb(var(--ink));
+}
+
+/* on the yellow sheets the yellow selection would not show */
+.sheet-yellow ::selection {
+  background-color: rgb(var(--ink));
+  color: rgb(var(--yellow));
 }
 
 body::-webkit-scrollbar {
   width: 0.5rem;
-  background-color: #172530;
+  background-color: rgb(var(--ink));
 }
 
 body::-webkit-scrollbar-thumb {
-  background-color: rgb(0, 168, 112);
+  background-color: rgb(var(--yellow));
   border-radius: 9999px;
 }
 
 body::-webkit-scrollbar-track {
-  background: #172530;
+  background: rgb(var(--ink));
 }
 
-::selection {
-  background-color: #6563ff;
-  color: #f5fcff;
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 200;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+  font-weight: 500;
+  transform: translateY(-220%);
+  transition: transform 0.2s;
 }
 
-.client-slider .swiper {
-  padding-bottom: 2rem;
-}
-
-.client-slider .swiper-pagination {
-  bottom: 1rem;
-}
-
-.client-slider .swiper-pagination-bullet {
-  background-color: rgba(34, 197, 94, 0.7);
-}
-
-.client-slider .swiper-pagination-bullet-active {
-  background-color: rgba(34, 197, 94, 1);
-}
-
-.elevate:hover {
-  box-shadow:
-    0 1px 2px rgb(var(--primary-900) / 0.04),
-    0 6px 10px -2px rgb(var(--primary-900) / 0.06),
-    0 16px 28px -6px rgb(var(--primary-900) / 0.09);
-}
-
-html.dark .elevate:hover {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.0175),
-    0 0 0 1px rgb(255 255 255 / 0.0175),
-    0 8px 20px rgb(0 0 0 / 0.069),
-    0 20px 44px rgb(0 0 0 / 0.05);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 850ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal[data-visible='true'] {
-  opacity: 1;
+.skip-link:focus {
   transform: none;
+}
+
+/*
+  Film grain over the whole site, sheets and cards included. Grey noise on its own layer, without
+  a blend mode, so scrolling stays cheap; it lightens dark ground and darkens light ground alike.
+*/
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.7 .7 .7 0 -.55 .7 .7 .7 0 -.55 .7 .7 .7 0 -.55 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  opacity: 0.07;
+}
+
+html.dark body::after {
+  opacity: 0.09;
+}
+
+/* Anchored chapters land below the fixed header */
+[id] {
+  scroll-margin-top: calc(var(--hdr-h) + 12px);
+}
+
+/*
+  Everything below sits in the components layer, so a Tailwind utility on the same element
+  (a margin, a size, a colour) wins over it.
+*/
+@layer components {
+  /* ---------- Building blocks ---------- */
+
+  /* The signature card shape: square corners, one oversized corner top right */
+  .corner-sm {
+    border-radius: 0 var(--corner-sm) 0 0;
+  }
+
+  .corner-md {
+    border-radius: 0 var(--corner-md) 0 0;
+  }
+
+  .corner-lg {
+    border-radius: 0 var(--corner-lg) 0 0;
+  }
+
+  .corner-xl {
+    border-radius: 0 var(--corner-xl) 0 0;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gx);
+  }
+
+  .sec {
+    position: relative;
+    padding-block: clamp(80px, 10vw, 160px);
+  }
+
+  /* A pale card with a hairline. It used to blur the silk behind it; on the plain ground a blur
+   shows nothing and costs frames while the page scrolls, so there is none. */
+  .glass {
+    background-color: rgb(var(--card) / var(--glass-alpha));
+    box-shadow: inset 0 0 0 1px var(--glass-line);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  /* The rule before it is horizontal-rule-thin.svg as a mask in the eyebrow's colour; the negative
+   margins keep the eyebrow one line tall around the square icon. */
+  .eyebrow::before {
+    content: '';
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin-block: -8px;
+    background: currentColor;
+    -webkit-mask: url('/horizontal-rule-thin.svg') center / 100% 100% no-repeat;
+    mask: url('/horizontal-rule-thin.svg') center / 100% 100% no-repeat;
+  }
+
+  /* Wide, thin capitals for the chapter words (WHAT I DO, SELECTED WORK...) */
+  .giant {
+    margin: 0;
+    font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+    font-stretch: 125%;
+    font-weight: 250;
+    font-size: clamp(54px, 10.4vw, 184px);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    color: rgb(var(--title));
+  }
+
+  .giant b {
+    font-weight: 620;
+  }
+
+  .h2 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(42px, 5.5vw, 104px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: rgb(var(--title));
+  }
+
+  .h3 {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(34px, 3.9vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: rgb(var(--title));
+  }
+
+  .lead {
+    margin: 0;
+    font-size: clamp(18px, 1.45vw, 22px);
+    font-weight: 500;
+    line-height: 1.45;
+    color: rgb(var(--title));
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 15px;
+    line-height: 1.2;
+    color: rgb(var(--title));
+  }
+
+  /* Pills */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 22px 0 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 3px;
+  }
+
+  .btn--ink {
+    background: rgb(var(--title));
+    color: rgb(var(--background));
+  }
+
+  .btn--ink:hover {
+    background: rgb(var(--yellow));
+    color: rgb(var(--ink));
+  }
+
+  /* On the yellow sheets the yellow hover would vanish into the page: go paper instead */
+  .sheet-yellow .btn--ink:hover {
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+  }
+
+  .btn--line {
+    border: 1.5px solid currentColor;
+    color: rgb(var(--title));
+  }
+
+  .btn--line:hover {
+    background: rgb(var(--title));
+    border-color: rgb(var(--title));
+    color: rgb(var(--background));
+  }
+
+  .btn .arrow {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .round {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    color: rgb(var(--title));
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s,
+      opacity 0.3s;
+  }
+
+  .round:hover:not(:disabled) {
+    background: rgb(var(--title));
+    border-color: rgb(var(--title));
+    color: rgb(var(--background));
+  }
+
+  .round:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .round:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 3px;
+  }
+
+  /* ---------- Header ---------- */
+
+  .hdr {
+    --fg: var(--title);
+    --bg: var(--background);
+
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.6vw, 24px);
+    padding: var(--edge) var(--edge) 0;
+    color: rgb(var(--fg));
+    pointer-events: none;
+    transition: color 0.35s;
+  }
+
+  .hdr > * {
+    pointer-events: auto;
+  }
+
+  .hdr.tone-ink {
+    --fg: 3 20 28;
+    --bg: 247 247 243;
+  }
+
+  .hdr.tone-paper {
+    --fg: 247 247 243;
+    --bg: 3 20 28;
+  }
+
+  /*
+  Top right, beside the menu button, where Möbius has its links: a line in capitals with a link to
+  the contact form. On a computer or tablet it stays while the page scrolls; on a phone it stays
+  at the top of the page only.
+*/
+  .hdr__tag {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      opacity 0.3s,
+      background-color 0.35s,
+      border-color 0.35s;
+  }
+
+  /* Once the page scrolls, the line sits on the same glass as the name and the menu button, so it
+   stays readable over whatever passes beneath it */
+  .hdr.named .hdr__tag {
+    border-color: rgb(var(--fg) / 0.1);
+    background: rgb(var(--bg) / 0.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+
+  .hdr__tag a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  /* On a phone the line belongs to the top of the page: once it scrolls, the line rises out of
+   sight, and the portrait and the menu button keep the header */
+  @media (max-width: 767px) {
+    .hdr__tag {
+      transition:
+        opacity 0.3s,
+        transform 0.4s var(--ease),
+        visibility 0.3s;
+    }
+
+    .hdr.named .hdr__tag {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+  }
+
+  /*
+  Top left, the portrait and the name in a pill: on the home page once it scrolls (until then the
+  lines about me in the hero stand there, as Möbius has its name), on the other pages from the start.
+*/
+  .hdr__left {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .hdr__swap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  /* A pill as tall as "Hire me", so the name stays readable over whatever scrolls beneath it */
+  .hdr__me {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    padding: 0 20px 0 4px;
+    /* glass: the page shows through, blurred, behind a hairline edge; no shadow */
+    border: 1px solid rgb(var(--fg) / 0.1);
+    border-radius: 999px;
+    background: rgb(var(--bg) / 0.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(-50% + 10px));
+    transition:
+      opacity 0.35s,
+      transform 0.5s var(--ease),
+      background-color 0.35s;
+  }
+
+  .hdr.named .hdr__me {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%);
+  }
+
+  .hdr__face {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    overflow: hidden;
+    border-radius: 50%;
+    background: rgb(var(--fg) / 0.08);
+  }
+
+  .hdr__face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hdr__who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.15;
+  }
+
+  .hdr__who b {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .hdr__who small {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  .hdr__me:focus-visible {
+    outline: 2px solid rgb(var(--fg));
+    outline-offset: 4px;
+    border-radius: 999px;
+  }
+
+  /* Narrower, the title goes first; on a phone there is only room for the portrait */
+  @media (max-width: 639px) {
+    .hdr__who small {
+      display: none;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .hdr__me {
+      padding: 0 4px;
+    }
+
+    .hdr__who {
+      display: none;
+    }
+  }
+
+  .hdr__menu {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid rgb(var(--fg));
+    border-radius: 50%;
+    /* glass, as the name's pill */
+    background: rgb(var(--bg) / 0.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    color: rgb(var(--fg));
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+
+  .hdr__menu:hover {
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
+  }
+
+  .hdr__tag a:focus-visible,
+  .hdr__menu:focus-visible {
+    outline: 2px solid rgb(var(--fg));
+    outline-offset: 3px;
+  }
+
+  /* Under the open menu, as on Kota: no shadow, the page and the header dimmed a fifth. A click on
+   it closes the menu, as SiteHeader closes on any press outside the card. */
+  .pop-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 94;
+    background: rgb(0 0 0 / 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.75, 0, 0.25, 1);
+  }
+
+  .pop-veil[data-open='true'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* The menu: a card that opens out of the menu button */
+  .pop {
+    position: fixed;
+    top: calc(var(--edge) - 10px);
+    right: calc(var(--edge) - 10px);
+    z-index: 95;
+    width: min(380px, calc(100vw - 20px));
+    padding: 30px 34px 34px;
+    border-radius: 28px;
+    background: rgb(var(--pop-bg));
+    color: rgb(var(--pop-fg));
+    transform-origin: calc(100% - 36px) 36px;
+    opacity: 0;
+    transform: scale(0.6);
+    visibility: hidden;
+    transition:
+      opacity 0.25s ease,
+      transform 0.45s var(--ease),
+      visibility 0s linear 0.45s;
+  }
+
+  .pop[data-open='true'] {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition:
+      opacity 0.25s ease,
+      transform 0.45s var(--ease),
+      visibility 0s;
+  }
+
+  .pop__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .pop__close:hover {
+    background: rgb(var(--pop-fg));
+    color: rgb(var(--pop-bg));
+  }
+
+  .pop__links a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    /* a little air between the links */
+    padding: 5px 0;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    transition:
+      color 0.25s,
+      transform 0.35s var(--ease);
+  }
+
+  .pop__links a small {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.5;
+  }
+
+  .pop__links a:hover {
+    transform: translateX(4px);
+  }
+
+  html.dark .pop__links a:hover {
+    color: rgb(var(--primary));
+  }
+
+  .pop__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    height: 52px;
+    padding: 0 22px 0 28px;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-size: 17px;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .pop__cta:hover {
+    background: rgb(var(--pop-fg));
+    color: rgb(var(--pop-bg));
+  }
+
+  .pop a:focus-visible,
+  .pop button:focus-visible {
+    outline: 2px solid rgb(var(--pop-fg));
+    outline-offset: 3px;
+  }
+
+  /* ---------- Hero ---------- */
+
+  /*
+  Kept clean (Hero.tsx), on the plain cream: where and when and the links along the top, the two
+  crafts either side, the pile of prints (HeroDeck.tsx) in the very middle of the screen, and
+  along the foot PORTFOLIO in heavy condensed capitals, from the left edge, with the years and
+  the projects beside it on the right.
+  The hero is a container, so its width leaves out the scrollbar. --deck is the width of a print
+  (they stand 3:4, two thirds of the screen tall); --facts the room for the years and the count on
+  the right, which takes the count's line whole; --word the size of PORTFOLIO, whose letters
+  (their ink is 4.64em wide) fill the width left of --facts, unless the screen is too short for
+  that. --foot lifts it off the bottom.
+*/
+  .hero {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .hero__grid {
+    --deck: min(50svh, 36vw, 640px);
+    --facts: clamp(244px, 17cqw, 280px);
+    --gap: clamp(24px, 3cqw, 56px);
+    --word: min(
+      (100cqw - 2 * var(--edge) - var(--facts) - var(--gap)) / 4.64,
+      30svh
+    );
+    --foot: clamp(28px, 4.5vh, 56px);
+
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto minmax(20px, 1fr) auto minmax(20px, 1fr) auto;
+    padding: calc(var(--hdr-h) + 14px) var(--edge) var(--foot);
+  }
+
+  /*
+  Top left, as on Möbius: a few lines about me, the name in bold where they have their logo. The
+  first line stands level with the line in capitals across from it, in the header. As soon as the
+  page scrolls and the name comes into the header, the lines fade.
+*/
+  .hero__intro {
+    position: relative;
+    z-index: 1;
+    grid-area: 1 / 1 / 2 / 3;
+    /* Never wider than the room left of the pile, its tilted sheets included */
+    max-width: min(21em, 50cqw - 0.65 * var(--deck) - var(--edge) - 24px);
+    margin: calc(-44px - 0.8em) 0 0;
+    font-size: clamp(17px, 1.4vw, 20px);
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(var(--title));
+    animation: fade 1.2s var(--ease) 0.2s backwards;
+    transition: opacity 0.35s;
+  }
+
+  .hero__intro b {
+    font-weight: 600;
+  }
+
+  :root:has(.hdr.named) .hero__intro {
+    opacity: 0;
+  }
+
+  /* Top right: where else */
+  .hero__links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    grid-area: 1 / 3;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(var(--title));
+    animation: fade 1.2s var(--ease) 0.2s both;
+  }
+
+  /* Each name with the thin up-right arrow after it (arrow-up-right-light.svg, as a mask in the ink) */
+  .hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.25s;
+  }
+
+  .hero__links a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .hero__arrow {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url('/arrow-up-right-light.svg') center / contain no-repeat;
+    mask: url('/arrow-up-right-light.svg') center / contain no-repeat;
+  }
+
+  /* The pile, in the very middle of the screen; its foot lies over the top of PORTFOLIO */
+  .hero__deck {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: var(--deck);
+    aspect-ratio: 3 / 4;
+    translate: -50% -50%;
+  }
+
+  /* The foot of the hero: the word on the left, the facts on the right, as tall as the capitals */
+  .hero__foot {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    grid-area: 5 / 1 / 6 / -1;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: var(--gap);
+  }
+
+  /* PORTFOLIO from the left edge. The line is cut down to the capitals, and the margin takes off
+   the P's side bearing, so its stem lines up with the text above. */
+  .hero__word {
+    margin: 0 0 0 -0.05em;
+    font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+    font-size: var(--word);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 0.72;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgb(var(--title));
+    animation: rise 1.2s var(--ease) 0.15s both;
+  }
+
+  /* Beside it on the right, as Möbius sets its © and its city and time: the years just over the
+   count, both at the foot, the count small on the word's baseline. The count's margin takes off
+   what it holds below its baseline: Instrument Sans at a line height of 1, 0.14em; the word
+   (Archivo at 0.72), 0.025em. */
+  .hero__facts {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 10px;
+    width: var(--facts);
+    text-align: right;
+    color: rgb(var(--title));
+    animation: fade 1.2s var(--ease) 0.35s both;
+  }
+
+  /* the figure in bold, the word lighter */
+  .hero__years {
+    margin: 0;
+    font-size: clamp(24px, 2.25cqw, 32px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__years b {
+    font-weight: 700;
+  }
+
+  /* the words in grey small capitals, lighter than the figure in the ink before each */
+  .hero__count {
+    display: flex;
+    gap: 16px;
+    margin: 0 0 calc(var(--word) * 0.025 - 0.14em);
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgb(var(--muted));
+  }
+
+  .hero__count b {
+    font-weight: 700;
+    color: rgb(var(--title));
+  }
+
+  /* A place label on a photo (used on /hero-lab) */
+  .hero__place {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px 8px 12px;
+    border-radius: 999px;
+    background: rgb(3 20 28 / 0.62);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+    font-weight: 500;
+    color: rgb(var(--paper));
+  }
+
+  .hero__live {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(var(--yellow));
+  }
+
+  .hero__live::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: ping 2.2s ease-out infinite;
+  }
+
+  /* Round social links (used on /hero-lab) */
+  .hero__social {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__social a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: rgb(var(--title));
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .hero__social a:hover {
+    background: rgb(var(--title));
+    border-color: rgb(var(--title));
+    color: rgb(var(--background));
+  }
+
+  .hero__links a:focus-visible,
+  .hero__social a:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 3px;
+  }
+
+  /*
+  Below the desktop the columns go: the lines about me at the top, under the header, across the
+  width; at the foot of the screen the pile, and PORTFOLIO across the width just under it, so the
+  word still reads. The facts are left out there.
+*/
+  @media (max-width: 1023px) {
+    .hero__grid {
+      --deck: min(66vw, 340px, 42svh);
+      --word: min((100cqw - 2 * var(--edge)) / 4.64, 26svh);
+
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto minmax(24px, 1fr) auto auto auto;
+      row-gap: 0;
+    }
+
+    .hero__links {
+      display: none;
+    }
+
+    .hero__intro {
+      grid-area: 1 / 1 / 2 / -1;
+      max-width: 26em;
+      margin-top: 0;
+    }
+
+    .hero__deck {
+      position: relative;
+      top: auto;
+      left: auto;
+      grid-area: 4 / 1 / 5 / -1;
+      justify-self: center;
+      /* clear of the corners of the sheets turned out beneath */
+      margin-block: calc(24px + var(--deck) * 0.14) calc(var(--deck) * 0.16);
+      translate: none;
+    }
+
+    .hero__foot {
+      justify-content: center;
+    }
+
+    .hero__facts {
+      display: none;
+    }
+  }
+
+  /*
+  ---------- Hero deck: a pile of prints (HeroDeck.tsx) ----------
+  The pile takes its place and its size from .hero__deck. Flat prints, no shadow: the top one
+  square to the page, the ones under it (two pictures, then a plain yellow sheet) each turned
+  its own way so that it shows. Pointing at the pile fans them out a little (the cursor's dot
+  turns into the arrow, see .cursor).
+  The sheets rise into place from the foot of the screen, the bottom one first (--i). Once the
+  page is scrolled (data-flight='out') they fly off upwards, a screen's height, one after another
+  from the top one (--p), gathering speed; back at the top they rise in again.
+*/
+  .deck {
+    display: block;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .deck[data-flight='out'] {
+    pointer-events: none;
+  }
+
+  .deck:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 18px;
+  }
+
+  .deck__card {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    /* on layers of their own from the start, so the flight sets off without a hitch */
+    will-change: transform, translate;
+    transition: transform 0.75s var(--ease);
+    animation: deck-rise 1.1s cubic-bezier(0.25, 0.3, 0.15, 1)
+      calc(0.2s + var(--i, 0) * 0.1s) backwards;
+  }
+
+  .deck[data-flight='out'] .deck__card {
+    translate: 0 -100vh;
+    animation: none;
+    transition:
+      transform 0.75s var(--ease),
+      translate 0.8s cubic-bezier(0.9, 0.05, 0.95, 0.8) calc(var(--p, 0) * 0.1s);
+  }
+
+  @keyframes deck-rise {
+    from {
+      translate: 0 100vh;
+    }
+  }
+
+  /* The plain sheet at the bottom of the pile */
+  .deck__card--yellow {
+    background: #fbe375;
+  }
+
+  /* From the top print down: the first square to the page, the others turned out from under it,
+   to either side in turn, each a little further than the one above */
+  .deck__card[data-place='0'] {
+    transform: none;
+  }
+
+  .deck__card[data-place='1'] {
+    transform: rotate(-7deg);
+  }
+
+  .deck__card[data-place='2'] {
+    transform: rotate(8deg);
+  }
+
+  .deck__card[data-place='3'] {
+    transform: rotate(-15deg);
+  }
+
+  .deck__card[data-place='4'] {
+    transform: rotate(15deg);
+  }
+
+  .deck__card[data-place='5'] {
+    transform: rotate(-21deg);
+  }
+
+  .deck__card[data-place='6'] {
+    transform: rotate(21deg);
+  }
+
+  .deck__card[data-place='7'] {
+    transform: rotate(-27deg);
+  }
+
+  .deck__card[data-place='8'] {
+    transform: rotate(27deg);
+  }
+
+  /* Fanned out, as the cursor's dot turns into the arrow */
+  .deck:hover .deck__card[data-place='0'],
+  .deck:focus-visible .deck__card[data-place='0'] {
+    transform: translateY(-2%) scale(1.03);
+  }
+
+  .deck:hover .deck__card[data-place='1'],
+  .deck:focus-visible .deck__card[data-place='1'] {
+    transform: translate(-4%, 1%) rotate(-12deg);
+  }
+
+  .deck:hover .deck__card[data-place='2'],
+  .deck:focus-visible .deck__card[data-place='2'] {
+    transform: translate(4%, 0) rotate(14deg);
+  }
+
+  .deck:hover .deck__card[data-place='3'],
+  .deck:focus-visible .deck__card[data-place='3'] {
+    transform: translate(-3%, -2%) rotate(-24deg);
+  }
+
+  .deck:hover .deck__card[data-place='4'],
+  .deck:focus-visible .deck__card[data-place='4'] {
+    transform: translate(3%, -2%) rotate(24deg);
+  }
+
+  .deck:hover .deck__card[data-place='5'],
+  .deck:focus-visible .deck__card[data-place='5'] {
+    transform: translate(-4%, 3%) rotate(-31deg);
+  }
+
+  .deck:hover .deck__card[data-place='6'],
+  .deck:focus-visible .deck__card[data-place='6'] {
+    transform: translate(4%, 3%) rotate(31deg);
+  }
+
+  .deck:hover .deck__card[data-place='7'],
+  .deck:focus-visible .deck__card[data-place='7'] {
+    transform: translate(-2%, -3%) rotate(-38deg);
+  }
+
+  .deck:hover .deck__card[data-place='8'],
+  .deck:focus-visible .deck__card[data-place='8'] {
+    transform: translate(2%, -3%) rotate(38deg);
+  }
+
+  /* On a touch screen, where no dot follows, the arrow sits in the top print's lower right
+   corner, clear of the picture's middle */
+  .deck__cursor {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .deck__cursor {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      width: clamp(56px, 15vw, 72px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgb(var(--ink));
+      color: #fff;
+      pointer-events: none;
+      transition: opacity 0.4s 0.9s;
+      animation: deck-cursor 0.8s var(--ease) 1.1s backwards;
+    }
+
+    .deck[data-flight='out'] .deck__cursor {
+      opacity: 0;
+      transition-delay: 0s;
+    }
+  }
+
+  @keyframes deck-cursor {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+  }
+
+  .deck__arrow {
+    width: 30%;
+    height: 30%;
+  }
+
+  /*
+  ---------- The cursor's dot (CursorDot.tsx) ----------
+  Placed by CursorDot under the pointer, a little behind it. Ink on the cream, paper on the black
+  sheet (data-tone), and over the pile a round black arrow.
+*/
+  .cursor {
+    --cur: clamp(84px, 8.2vw, 120px);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 250;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cursor.is-on {
+    opacity: 1;
+  }
+
+  .cursor__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgb(var(--title));
+    color: #fff;
+    translate: -50% -50%;
+    transition:
+      width 0.5s var(--ease),
+      height 0.5s var(--ease),
+      background-color 0.3s;
+  }
+
+  .cursor[data-tone='ink'] .cursor__dot {
+    background: rgb(var(--ink));
+  }
+
+  .cursor[data-tone='paper'] .cursor__dot {
+    background: rgb(var(--paper));
+  }
+
+  .cursor.is-view .cursor__dot {
+    width: var(--cur);
+    height: var(--cur);
+    background: rgb(var(--ink));
+  }
+
+  .cursor__arrow {
+    width: 30%;
+    height: 30%;
+    opacity: 0;
+    scale: 0.3;
+    transition:
+      opacity 0.25s,
+      scale 0.5s var(--ease);
+  }
+
+  .cursor.is-view .cursor__arrow {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @media not ((hover: hover) and (pointer: fine)) {
+    .cursor {
+      display: none;
+    }
+  }
+
+  /*
+  ---------- The sentence that comes together (Scramble.tsx) ----------
+  Each word is moved off its place by its own --x and --y, times --k, which the script takes from
+  1 down to 0 as the sentence rises to the middle of the screen. The em is the size of the
+  sentence: 80px on a 1456px screen, as on Möbius.
+*/
+  .scramble {
+    --say: clamp(44px, 5.5vw, 104px);
+
+    position: relative;
+    /* the scattered words may stand off either side; they make no sideways scroll */
+    overflow-x: clip;
+    padding: max(76svh, 10em) var(--edge) clamp(96px, 12vw, 200px);
+    font-size: var(--say);
+  }
+
+  .scramble__line {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    /* the first line starts in the column of the paragraphs */
+    text-indent: 17.2%;
+    color: rgb(var(--title));
+  }
+
+  .scramble__w {
+    display: inline-block;
+    text-indent: 0;
+    translate: calc(var(--x) * var(--sx, 1) * var(--k, 0)) calc(var(--y) * var(--k, 0));
+    will-change: translate;
+  }
+
+  .scramble__text {
+    display: grid;
+    gap: 18px;
+    max-width: 480px;
+    margin: 1.5em 0 0 17.2%;
+  }
+
+  .scramble__text p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.625;
+    color: rgb(var(--title));
+  }
+
+  /* each word takes its line's --p (Scramble.tsx): a trace below, ink and in place at 1 */
+  .scramble__word {
+    display: inline-block;
+    opacity: calc(0.1 + 0.9 * var(--p, 1));
+    translate: 0 calc((1 - var(--p, 1)) * 0.6em);
+  }
+
+  /* On a narrow screen the column goes, and the words start half as far to either side, so that
+   most of them are on the screen from the first; the run-up under the hero gives them the
+   scroll to come together in (with reduced motion the sentence stands, with no run-up) */
+  @media (max-width: 809px) {
+    .scramble {
+      --say: clamp(34px, 10.4vw, 52px);
+      --sx: 0.5;
+
+      padding-top: clamp(72px, 16vw, 120px);
+    }
+
+    .scramble__line {
+      line-height: 1.15;
+      text-indent: 0;
+    }
+
+    .scramble__text {
+      margin: 0.9em 0 0;
+    }
+  }
+
+  @media (max-width: 809px) and (prefers-reduced-motion: no-preference) {
+    .scramble {
+      padding-top: max(56svh, 7em);
+    }
+  }
+
+  /*
+  ---------- Services (Offer.tsx) ----------
+  Two columns: the left one stays on screen, a screen tall, with the title at its head and the
+  way in at its foot; the rows go by on the right. --say is the size of the sentences (56px on a
+  1456px screen, as on Möbius), --top how far down the title and the first row start.
+*/
+  .offer {
+    --say: clamp(28px, 3.85vw, 64px);
+    --top: clamp(110px, 22svh, 240px);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    padding-inline: var(--edge);
+  }
+
+  .offer__side {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100svh;
+    padding: var(--top) 32px clamp(24px, 4svh, 44px) 0;
+  }
+
+  .offer__label {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgb(var(--title));
+  }
+
+  /* The names of the services under the title (Offer.tsx), each over a hairline that fills from the
+   left in ink as its row is read (--fill on the item, 0 to 1 with the scroll; the ones read stay
+   full); the one being read is darker, with its letter in green, so the reader always knows where
+   they are. A name leads to its row. */
+  .offer__head {
+    display: grid;
+    gap: clamp(20px, 3.2svh, 34px);
+  }
+
+  .offer__toc {
+    display: grid;
+    width: min(100%, 320px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(15px, 1.1vw, 17px);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+  }
+
+  .offer__toc a {
+    position: relative;
+    display: flex;
+    padding: 9px 0;
+    border-radius: 4px;
+    color: rgb(var(--muted));
+    transition: color 0.3s var(--ease);
+  }
+
+  /* An upright line in the margin at the left of each name, the four one under another, and its
+     fill in ink, running down */
+  .offer__toc a::before,
+  .offer__toc a::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: -14px;
+    width: 2px;
+    border-radius: 2px;
+  }
+
+  .offer__toc a::before {
+    background: rgb(var(--title) / 0.12);
+  }
+
+  .offer__toc a::after {
+    background: rgb(var(--title));
+    transform: scaleY(var(--fill, 0));
+    transform-origin: top;
+  }
+
+  .offer__toc a:hover,
+  .offer__toc a[aria-current='true'] {
+    color: rgb(var(--title));
+  }
+
+  .offer__toc a:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 4px;
+  }
+
+  .offer__toc-mark {
+    flex: none;
+    width: 1.6em;
+    font-weight: 500;
+    transition: color 0.3s var(--ease);
+  }
+
+  .offer__toc a[aria-current='true'] .offer__toc-mark {
+    color: rgb(var(--primary));
+  }
+
+  .offer__cta p {
+    max-width: 290px;
+    margin: 0 0 40px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(var(--title));
+  }
+
+  /* "Start a project": on hover the arrow goes round to the front and the words are underlined */
+  .offer__go {
+    display: inline-flex;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgb(var(--title));
+  }
+
+  .offer__arrow {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    transition:
+      width 0.45s var(--ease),
+      margin 0.45s var(--ease),
+      translate 0.45s var(--ease),
+      opacity 0.3s;
+  }
+
+  .offer__arrow--in {
+    width: 0;
+    opacity: 0;
+    translate: -12px 0;
+  }
+
+  .offer__arrow--out {
+    margin-left: 14px;
+  }
+
+  .offer__go-text {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0
+      1.5px;
+    transition: background-size 0.45s var(--ease);
+  }
+
+  .offer__go:hover .offer__arrow--in,
+  .offer__go:focus-visible .offer__arrow--in {
+    width: 22px;
+    margin-right: 14px;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .offer__go:hover .offer__arrow--out,
+  .offer__go:focus-visible .offer__arrow--out {
+    width: 0;
+    margin-left: 0;
+    opacity: 0;
+    translate: 12px 0;
+  }
+
+  .offer__go:hover .offer__go-text,
+  .offer__go:focus-visible .offer__go-text {
+    background-size: 100% 1.5px;
+  }
+
+  .offer__go:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 6px;
+    border-radius: 4px;
+  }
+
+  .offer__list {
+    margin: 0;
+    padding: var(--top) 0 clamp(40px, 6vw, 100px);
+    list-style: none;
+  }
+
+  /* A row: the pale letter, then the sentence with the pills under it */
+  .offer__row {
+    display: grid;
+    grid-template-columns: 1.25em minmax(0, 1fr);
+    column-gap: 0.66em;
+    font-size: var(--say);
+  }
+
+  .offer__row + .offer__row {
+    margin-top: clamp(96px, 12.4vw, 200px);
+  }
+
+  .offer__mark {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: rgb(var(--title) / 0.1);
+  }
+
+  .offer__mark span {
+    font-weight: 300;
+  }
+
+  .offer__say {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: rgb(var(--title));
+  }
+
+  /* Each word in a slot of its own, with room for the tails of g and y, taken back again so the
+   lines keep their spacing */
+  .offer__slot {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0 0.06em 0.12em;
+    margin: 0 -0.06em -0.12em;
+  }
+
+  .offer__w {
+    display: inline-block;
+  }
+
+  /* Waiting below its slot until the sentence is on screen (Offer.tsx), then up one after another */
+  .offer__say.is-armed .offer__w {
+    translate: 0 130%;
+  }
+
+  .offer__say.is-armed.is-in .offer__w {
+    translate: 0 0;
+    transition: translate 0.5s cubic-bezier(0.3, 0.6, 0.3, 1)
+      calc(0.1s + var(--i) * 0.06s);
+  }
+
+  .offer__parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: var(--say) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+
+  .offer__parts li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgb(var(--title) / 0.065);
+    font-weight: 600;
+    line-height: 1.2;
+    color: rgb(var(--title));
+  }
+
+  /* Each pill waits to the side, by turns left and right (--from), until it reaches the screen,
+     then slides into its place; the ones that arrive together follow one another (--wait, both
+     set in Offer.tsx) */
+  .offer__parts li.is-armed {
+    opacity: 0;
+    translate: calc(var(--from, -1) * 40px) 0;
+  }
+
+  .offer__parts li.is-armed.is-in {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.6s var(--ease) var(--wait, 0s),
+      translate 0.9s var(--ease) var(--wait, 0s);
+  }
+
+  /* The way in as a word at the end of the line, underlined: only on a narrow screen */
+  .offer__link {
+    display: none;
+  }
+
+  /* The name of a service: only read out on a wide screen, where the list at the side shows it */
+  .offer__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* One column: the title, the rows, then the way in at the end. The column does not stay on
+   screen here, so the list goes and each row shows its name over its sentence instead */
+  @media (max-width: 1023px) {
+    .offer {
+      --say: clamp(26px, 6.6vw, 44px);
+
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .offer__side,
+    .offer__head {
+      display: contents;
+    }
+
+    .offer__toc {
+      display: none;
+    }
+
+    .offer__name {
+      position: static;
+      grid-column: 2;
+      width: auto;
+      height: auto;
+      margin: 0 0 clamp(12px, 2.4vw, 18px);
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+      color: rgb(var(--title));
+    }
+
+    .offer__label {
+      padding-top: clamp(80px, 12vw, 140px);
+      margin-bottom: clamp(36px, 6vw, 56px);
+    }
+
+    .offer__list {
+      order: 1;
+      padding: 0;
+    }
+
+    .offer__cta {
+      order: 2;
+      padding: clamp(64px, 10vw, 110px) 0 clamp(80px, 12vw, 140px);
+    }
+
+    /* the big Contact gives way to the word at the end of the line */
+    .offer__cta p {
+      margin-bottom: 0;
+    }
+
+    .offer__go {
+      display: none;
+    }
+
+    .offer__link {
+      display: inline;
+      color: rgb(var(--title));
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .offer__row + .offer__row {
+      margin-top: clamp(64px, 10vw, 110px);
+    }
+  }
+
+  /*
+  ---------- Numbers: a big figure cut out of a photo (Stats.tsx) ----------
+  The facts go by on the left, one screen each. On the right the figure stays on screen while
+  they do, at the foot of the screen and out to its edge, as on Möbius. On a narrow screen each
+  fact has a figure of its own over its words instead (.stats__own), so nothing goes under it.
+*/
+  .stats {
+    display: grid;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    padding-inline: var(--edge);
+  }
+
+  .stats__art {
+    position: sticky;
+    top: 0;
+    grid-column: 2;
+    align-self: start;
+    height: 100svh;
+    margin-right: calc(var(--edge) * -1);
+    pointer-events: none;
+  }
+
+  .stats__digits {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 64svh;
+  }
+
+  .stats__glyphs {
+    font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1000px;
+    font-weight: 900;
+  }
+
+  /* Each fact has less than a screen of its own, so the next number comes without a long wait */
+  .stats__item {
+    display: flex;
+    grid-column: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 70svh;
+  }
+
+  /* A fact's own figure, over its words: only on a narrow screen */
+  .stats__own {
+    display: none;
+  }
+
+  .stats__text {
+    max-width: 520px;
+    padding-right: 24px;
+  }
+
+  .stats__title {
+    margin: 0;
+    font-size: clamp(40px, 3.85vw, 60px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: rgb(var(--title));
+  }
+
+  .stats__title span {
+    display: block;
+  }
+
+  .stats__text p {
+    max-width: 480px;
+    margin: 20px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.625;
+    color: rgb(var(--title));
+  }
+
+  .stats__go {
+    margin-top: 44px;
+  }
+
+  @media (max-width: 1023px) {
+    .stats {
+      --art: min(calc((100vw - 2 * var(--edge)) * 0.68), 42svh);
+
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stats__art {
+      display: none;
+    }
+
+    .stats__item {
+      justify-content: flex-start;
+      min-height: 0;
+      padding-block: clamp(40px, 9vw, 72px);
+    }
+
+    .stats__own {
+      display: block;
+      width: 100%;
+      height: var(--art);
+      margin-bottom: clamp(24px, 6vw, 40px);
+    }
+  }
+
+  /*
+  ---------- Work: the page of works (/work, WorkCanvas.tsx) ----------
+  The sheet fills the screen and keeps still; WorkCanvas moves each print over it, round and
+  round. --s is the scale WorkCanvas sets: 1 on a 1456 × 1047 screen.
+*/
+  .wk {
+    --s: 1;
+
+    position: fixed;
+    inset: 0;
+    overflow: clip;
+    /* the ground the hint is told apart from */
+    background: rgb(var(--background));
+    cursor: grab;
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .wk.is-dragging {
+    cursor: grabbing;
+  }
+
+  /* Over the prints the header reads as Möbius's does: white in difference, dark on the cream
+   and light on a dark print */
+  html:has(.wk) .hdr {
+    --fg: 255 255 255;
+    --bg: 0 0 0;
+    mix-blend-mode: difference;
+  }
+
+  /*
+  The big word in the middle, the hint under its end. The prints pass over the word; the hint
+  stays over them, white in difference, so it reads dark on the cream and light on a dark print.
+  (No transform here, or the hint could not rise above the prints.)
+*/
+  .wk__title {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: end;
+    pointer-events: none;
+  }
+
+  .wk__word {
+    margin: 0;
+    font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+    font-size: min(calc(250px * var(--s)), 34vw);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 0.72;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: rgb(var(--title));
+  }
+
+  .wk__hint {
+    position: relative;
+    z-index: 2;
+    margin: calc(56px * var(--s)) 0 0;
+    font-size: clamp(16px, calc(26px * var(--s)), 30px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+
+  /* A print: placed from the top left corner of the sheet by WorkCanvas */
+  .wk__print {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: calc(380px * var(--s));
+    aspect-ratio: 380 / 507;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: rgb(var(--accent-200));
+    cursor: inherit;
+    will-change: transform;
+  }
+
+  .wk__print--wide {
+    width: calc(500px * var(--s));
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Until WorkCanvas has laid them out, the prints are not shown */
+  .wk:not(.is-ready) .wk__print {
+    visibility: hidden;
+  }
+
+  /* They come in one after another when the page opens */
+  .wk.is-ready .wk__print {
+    animation: wk-in 0.9s var(--ease) calc(0.1s + var(--n) * 0.045s) backwards;
+  }
+
+  @keyframes wk-in {
+    from {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+
+  .wk__print img {
+    -webkit-user-drag: none;
+    transition: scale 0.8s var(--ease);
+  }
+
+  /* A hairline, so a print on a light ground keeps its edge on the cream */
+  .wk__print::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgb(3 20 28 / 0.07);
+    pointer-events: none;
+  }
+
+  .wk__print:hover img {
+    scale: 1.04;
+  }
+
+  .wk__print:focus-visible {
+    outline: 3px solid rgb(var(--primary));
+    outline-offset: 4px;
+  }
+
+  /* The name of the work, on a tag that comes up from the foot of the print */
+  .wk__name {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgb(var(--pop-bg) / 0.92);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgb(var(--pop-fg));
+    opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity 0.3s,
+      translate 0.4s var(--ease);
+  }
+
+  .wk__print:hover .wk__name,
+  .wk__print:focus-visible .wk__name {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .wk.is-dragging .wk__name {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wk.is-ready .wk__print {
+      animation: none;
+    }
+  }
+
+  /*
+  A print opened large: the picture, its name and a few words, on the dim ground. It fades in
+  and out, staying in the top layer until the fade is over.
+*/
+  .wk-view {
+    width: min(1000px, calc(100vw - 2 * var(--edge)));
+    max-width: none;
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background: rgb(var(--background));
+    color: rgb(var(--title));
+    opacity: 0;
+    translate: 0 24px;
+    transition-property: opacity, translate, overlay, display;
+    transition-duration: 0.4s;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+
+  .wk-view[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .wk-view::backdrop {
+    background: rgb(3 20 28 / 0.8);
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: 0.4s;
+    transition-behavior: allow-discrete;
+  }
+
+  .wk-view[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .wk-view[open] {
+      opacity: 0;
+      translate: 0 24px;
+    }
+
+    .wk-view[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .wk-view__img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    max-height: calc(100dvh - 220px);
+    width: 100%;
+    background: rgb(var(--accent-200));
+  }
+
+  .wk-view__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 12px 40px;
+    padding: clamp(20px, 3vw, 32px);
+    padding-right: calc(clamp(20px, 3vw, 32px) + 56px);
+  }
+
+  .wk-view__title {
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .wk-view__about {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: rgb(var(--title));
+  }
+
+  .wk-view__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+    cursor: pointer;
+    transition: scale 0.3s var(--ease);
+  }
+
+  .wk-view__close:hover {
+    scale: 1.08;
+  }
+
+  .wk-view__close:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 700px) {
+    .wk-view__text {
+      grid-template-columns: minmax(0, 1fr);
+      padding-right: clamp(20px, 3vw, 32px);
+    }
+  }
+
+  /*
+  ---------- Work: the feed (WorkFeed.tsx) ----------
+  Möbius's feed. On a wide screen with a mouse: three columns under the header that fill the
+  screen, each a track of the works twice over that moves on its own; the page itself does not
+  scroll. Elsewhere: one column of the works under a title, scrolling with the page. A work is
+  its picture, its kind, its name and a few words, with a wide gap before the next one.
+*/
+  .feed {
+    padding: calc(var(--hdr-h) + clamp(24px, 6vw, 72px)) var(--gx) 0;
+  }
+
+  .feed__head,
+  .feed__cols {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .feed__head {
+    margin-bottom: clamp(48px, 8vw, 96px);
+  }
+
+  .feed__h1 {
+    margin: 0;
+    font-size: clamp(40px, 6.4vw, 64px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: rgb(var(--title));
+  }
+
+  .feed__lead {
+    margin: 20px 0 0;
+    max-width: 46ch;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(var(--title));
+  }
+
+  /* The second copy of each column only serves the loop */
+  .feed__set[aria-hidden='true'] {
+    display: none;
+  }
+
+  .feed__card {
+    padding-bottom: clamp(72px, 9.7vw, 140px);
+  }
+
+  .feed__img {
+    overflow: hidden;
+    background: rgb(var(--accent-100));
+    cursor: pointer;
+  }
+
+  .feed__img img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .feed__kind {
+    margin: 40px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: rgb(var(--muted));
+  }
+
+  .feed__title {
+    margin: 16px 0 0;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgb(var(--title));
+  }
+
+  .feed__title button {
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .feed__title button:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 4px;
+  }
+
+  .feed__about {
+    margin: 8px 0 0;
+    max-width: 90%;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(var(--title));
+  }
+
+  @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    .feed {
+      position: fixed;
+      inset: 0;
+      padding: var(--hdr-h) var(--edge) 0;
+    }
+
+    /* The title is still there for screen readers and search, but not seen */
+    .feed__head {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .feed__cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 2.8vw, 48px);
+      max-width: none;
+      height: 100%;
+    }
+
+    .feed__col {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feed__track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      will-change: transform;
+    }
+
+    .feed__set[aria-hidden='true'] {
+      display: block;
+    }
+
+    .feed__card {
+      padding-bottom: 140px;
+    }
+  }
+
+  /*
+  A work opened large: the picture beside its kind, name and a few words, with the count and the
+  arrows to the next work at the foot; one under the other on a narrow screen. It fades in and
+  out on the dim ground, and a new work fades in over the last.
+*/
+  .feed-view {
+    width: min(1240px, calc(100vw - 2 * var(--edge)));
+    max-width: none;
+    max-height: calc(100dvh - 2 * var(--edge));
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background: rgb(var(--background));
+    color: rgb(var(--title));
+    opacity: 0;
+    translate: 0 24px;
+    transition-property: opacity, translate, overlay, display;
+    transition-duration: 0.4s;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+
+  .feed-view[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .feed-view::backdrop {
+    background: rgb(3 20 28 / 0.8);
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: 0.4s;
+    transition-behavior: allow-discrete;
+  }
+
+  .feed-view[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .feed-view[open] {
+      opacity: 0;
+      translate: 0 24px;
+    }
+
+    .feed-view[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .feed-view__in {
+    display: grid;
+    animation: feed-in 0.45s var(--ease);
+  }
+
+  @keyframes feed-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* The picture keeps its own shape (--ar, its width over its height, set from the work) */
+  .feed-view__img {
+    position: relative;
+    aspect-ratio: var(--ar, 4 / 3);
+    background: rgb(var(--accent-200));
+  }
+
+  .feed-view__text {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3.2vw, 48px);
+  }
+
+  .feed-view__kind {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: rgb(var(--muted));
+  }
+
+  .feed-view__title {
+    margin: 14px 0 0;
+    font-size: clamp(32px, 3.6vw, 56px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .feed-view__about {
+    margin: 20px 0 0;
+    max-width: 44ch;
+    font-size: clamp(17px, 1.3vw, 19px);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .feed-view__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 40px;
+  }
+
+  .feed-view__count {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: rgb(var(--muted));
+  }
+
+  .feed-view__step {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: rgb(var(--title));
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s;
+  }
+
+  .feed-view__step:hover {
+    background: rgb(var(--title));
+    border-color: rgb(var(--title));
+    color: rgb(var(--background));
+  }
+
+  .feed-view__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+    cursor: pointer;
+    transition: scale 0.3s var(--ease);
+  }
+
+  .feed-view__close:hover {
+    scale: 1.08;
+  }
+
+  .feed-view :focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 900px) {
+    .feed-view__in {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    /* The whole picture, as tall as the dialog allows but never wider than three fifths of it */
+    .feed-view__img {
+      width: min(
+        0.6 * min(1240px, 100vw - 2 * var(--edge)),
+        (100dvh - 2 * var(--edge)) * var(--ar, 4 / 3)
+      );
+    }
+
+    /* Clear of the close button */
+    .feed-view__text {
+      padding-top: clamp(64px, 6vw, 88px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feed-view__in {
+      animation: none;
+    }
+  }
+
+  /*
+  ---------- Development and design tools (DevTools.tsx) ----------
+  A screen-tall stage with the line huge and faint across its middle, and the tools running past
+  it in two rows, one each way. A row holds its set twice, so that moving it by half starts it
+  over unseen; it stops under the mouse.
+  */
+  .devtools {
+    --icon: 56px;
+
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    padding-block: clamp(96px, 12vh, 140px);
+    overflow: hidden;
+  }
+
+  /* The line behind */
+  .devtools__word {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding-inline: var(--gx);
+    pointer-events: none;
+  }
+
+  .devtools__word span {
+    max-width: 9em;
+    font-size: min(11vw, 190px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    text-align: center;
+    text-wrap: balance;
+    color: rgb(var(--title) / 0.03);
+  }
+
+  .devtools__rows {
+    position: relative;
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  /* Each row fades out at the edges of the screen */
+  .devtools__row {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+
+  .devtools__track {
+    display: flex;
+    width: max-content;
+    animation: devtools-slide 44s linear infinite;
+  }
+
+  .devtools__row[data-back='true'] .devtools__track {
+    animation-direction: reverse;
+    animation-duration: 50s;
+  }
+
+  .devtools__row:hover .devtools__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes devtools-slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .devtools__set {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The logo beside its name; the gap after it is part of it, so that the two sets join evenly */
+  .devtools__tool {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-right: clamp(48px, 6vw, 96px);
+    font-size: clamp(22px, 2.2vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: rgb(var(--title));
+  }
+
+  /* Grey at rest, in its own colours under the mouse. Darkened a little, so that the pale logos
+   stay as visible as the strong ones; lightened instead on the dark ground */
+  .devtools__icon {
+    flex: none;
+    width: var(--icon);
+    height: var(--icon);
+    filter: grayscale(1) brightness(0.75);
+    opacity: 0.7;
+    transition:
+      filter 0.3s,
+      opacity 0.3s;
+  }
+
+  html.dark .devtools__icon {
+    filter: grayscale(1) brightness(1.3);
+  }
+
+  .devtools__icon .kit__logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .devtools__tool:hover .devtools__icon {
+    filter: none;
+    opacity: 1;
+  }
+
+  .devtools__note {
+    position: absolute;
+    bottom: clamp(24px, 4.5vh, 48px);
+    left: var(--gx);
+    max-width: 17em;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(var(--title));
+  }
+
+  /* Bottom right, across from the note: Atlassian and Adobe, each over its line */
+  .devtools__brands {
+    position: absolute;
+    right: var(--gx);
+    bottom: clamp(24px, 4.5vh, 48px);
+    display: flex;
+    gap: clamp(32px, 3.4vw, 56px);
+  }
+
+  .devtools__brand {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    width: clamp(220px, 18vw, 270px);
+  }
+
+  /* Grey like the tools' icons, in its colours under the pointer */
+  .devtools__brand-logo {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    filter: grayscale(1) brightness(0.75);
+    opacity: 0.7;
+    transition:
+      filter 0.3s,
+      opacity 0.3s;
+  }
+
+  html.dark .devtools__brand-logo {
+    filter: grayscale(1) brightness(1.3);
+  }
+
+  .devtools__brand:hover .devtools__brand-logo {
+    filter: none;
+    opacity: 1;
+  }
+
+  .devtools__brand-word {
+    width: clamp(170px, 13vw, 210px);
+    height: auto;
+  }
+
+  .devtools__brand-tile {
+    width: 52px;
+    height: 46px;
+  }
+
+  .devtools__brand p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: rgb(var(--title));
+  }
+
+  .devtools__brand b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Narrower, under the rows instead */
+  @media (max-width: 1023px) {
+    .devtools__brands {
+      position: static;
+      flex-wrap: wrap;
+      margin: clamp(40px, 6vw, 64px) var(--gx) 0;
+    }
+  }
+
+  /* On a phone smaller, and the line on three */
+  @media (max-width: 767px) {
+    .devtools {
+      --icon: 40px;
+    }
+
+    .devtools__word span {
+      font-size: 15vw;
+    }
+
+    .devtools__tool {
+      gap: 14px;
+    }
+  }
+
+  /* Without motion the rows stand still, wrapped and in the middle, each set once */
+  @media (prefers-reduced-motion: reduce) {
+    .devtools__row {
+      mask-image: none;
+    }
+
+    .devtools__track {
+      width: auto;
+      justify-content: center;
+      animation: none;
+    }
+
+    .devtools__set {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 24px;
+      padding-inline: var(--gx);
+    }
+
+    .devtools__set[aria-hidden] {
+      display: none;
+    }
+
+    .devtools__tool {
+      padding-inline: clamp(16px, 2vw, 32px);
+    }
+  }
+
+  /*
+  ---------- The sea with the fly (HeroSea.tsx), seen on /sea-lab ----------
+  The pointer is read on the window, so nothing on the sea takes it. The sea fills whatever it is
+  laid in.
+*/
+  .sea {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+    overflow: hidden;
+    container-type: inline-size;
+    background: #0b3a40;
+    isolation: isolate;
+  }
+
+  .sea * {
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* The water moves a little under the fly */
+  .sea__drift {
+    position: absolute;
+    inset: 0;
+    animation: sea-drift 26s ease-in-out infinite alternate;
+  }
+
+  .sea__img {
+    object-fit: cover;
+  }
+
+  @keyframes sea-drift {
+    from {
+      transform: scale(1.08) translate(-1.5%, -1%);
+    }
+    to {
+      transform: scale(1.14) translate(1.5%, 1%);
+    }
+  }
+
+  /* A shade under the white title */
+  .sea::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      160deg,
+      rgb(3 7 10 / 0.58),
+      rgb(3 7 10 / 0.18) 50%,
+      rgb(3 7 10 / 0) 74%
+    );
+  }
+
+  .sea--full::after {
+    background:
+      radial-gradient(
+        60% 55% at 50% 50%,
+        rgb(3 20 28 / 0.2),
+        rgb(3 20 28 / 0.5)
+      ),
+      linear-gradient(
+        rgb(3 20 28 / 0.45),
+        rgb(3 20 28 / 0.3) 40%,
+        rgb(3 20 28 / 0.7)
+      );
+  }
+
+  .sea__title {
+    position: absolute;
+    top: 11%;
+    left: 9%;
+    z-index: 2;
+    max-width: 5.4em;
+    margin: 0;
+    font-family: var(--font-instrument), 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13cqw;
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    color: #fff;
+  }
+
+  /* Down the column it lies a third of the way down, so "scroll" is still on screen when the fly
+   lands on it */
+  .sea--column .sea__title {
+    top: 30%;
+  }
+
+  /* Over the whole hero it is large, in the middle, where the print would be */
+  .hero--full {
+    --sea-fs: clamp(56px, 6.4vw, 120px);
+  }
+
+  .sea--full .sea__title {
+    top: calc(var(--hdr-h) + (100% - var(--hdr-h)) * 0.5);
+    left: 50%;
+    max-width: 5em;
+    font-size: var(--sea-fs);
+    text-align: center;
+    translate: -50% -50%;
+  }
+
+  .sea__title span {
+    display: inline-block;
+    animation: sea-word 1s var(--ease) backwards;
+    animation-delay: calc(0.45s + var(--i) * 0.08s);
+  }
+
+  @keyframes sea-word {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+    }
+  }
+
+  /* Placed and turned by HeroSea, frame by frame; off the sea until then */
+  .sea__fly {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: clamp(30px, 8cqw, 46px);
+    max-width: none;
+    height: auto;
+    will-change: transform;
+    transform: translate3d(-400px, -400px, 0);
+  }
+
+  @media (max-width: 1023px) {
+    .hero--full {
+      --sea-fs: min(15vw, 96px);
+    }
+
+    .sea--column .sea__title {
+      top: 11%;
+    }
+
+    .sea--full .sea__title {
+      top: calc(var(--hdr-h) + 14px);
+      left: var(--edge);
+      text-align: left;
+      translate: none;
+    }
+  }
+
+  /* A figure drawn in thin outline digits (Figure.tsx): one em is the height of a digit */
+  .figure {
+    display: inline-flex;
+    align-items: flex-end;
+    line-height: 1;
+  }
+
+  .figure svg {
+    height: 1em;
+    flex: none;
+  }
+
+  .figure .plus {
+    color: rgb(var(--primary));
+  }
+
+  .stat__n {
+    display: flex;
+    font-size: clamp(24px, 2vw, 30px);
+    color: rgb(var(--title));
+  }
+
+  .stat__l {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(46%);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes ping {
+    from {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    to {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Expertise: the four areas on the green sheet ---------- */
+
+  /*
+  Four tall columns between hairlines: side by side on a wide screen, two by two on a narrower
+  one, one under another on a phone. The lines are the columns' own borders, so they fall only
+  between them (and above and below them all) and the sheet shows through. Pointing at a column
+  underlines its "Explore"; nothing else moves.
+*/
+  .areas {
+    display: grid;
+    border-block: 1px solid var(--line);
+  }
+
+  .area {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 0 36px;
+    color: rgb(var(--title));
+  }
+
+  .area + .area {
+    border-top: 1px solid var(--line);
+  }
+
+  .area:hover .area__more {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+
+  .area:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 640px) {
+    .areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .area {
+      min-height: 520px;
+      padding-inline: clamp(20px, 2.4vw, 40px);
+    }
+
+    .area + .area {
+      border-top: 0;
+    }
+
+    .area:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+
+    .area:nth-child(odd) {
+      padding-left: 0;
+    }
+
+    .area:nth-child(even) {
+      padding-right: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .areas {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .area:nth-child(n) {
+      padding-inline: clamp(20px, 2vw, 32px);
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    .area:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .area:last-child {
+      padding-right: 0;
+    }
+  }
+
+  /* ---------- Services: the panels stack as the page scrolls ---------- */
+
+  /*
+  Each panel sticks under the header, a step lower than the one before. A panel taller than the
+  screen sticks by its foot instead (--fit, set by PageEffects), so all of it is seen before the
+  next one covers it.
+*/
+  @media (min-width: 1024px) {
+    .svc {
+      --glass-alpha: 0.9;
+      position: sticky;
+      top: min(
+        calc(var(--hdr-h) + 16px + var(--i, 0) * 18px),
+        var(--fit, 100vh)
+      );
+    }
+  }
+
+  /* ---------- Manifesto ---------- */
+
+  .statement {
+    font-size: clamp(34px, 5.2vw, 96px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .statement b {
+    font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+    font-stretch: 125%;
+    font-weight: 250;
+    text-transform: uppercase;
+    letter-spacing: -0.06em;
+  }
+
+  /*
+  ---------- Tools (Tools.tsx) ----------
+  One big sentence of what the work is built with, each tool in ink beside its logo and the words
+  between paler, so the stack reads at a glance; under a hairline the Atlassian and Adobe marks,
+  large, and the rest of the tools in a line.
+*/
+  .stack {
+    padding-block: clamp(72px, 8vw, 128px);
+  }
+
+  .stack__say {
+    margin: clamp(28px, 3vw, 44px) 0 0;
+    font-size: clamp(32px, 4.6vw, 80px);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.045em;
+    text-wrap: pretty;
+    color: rgb(var(--title) / 0.36);
+  }
+
+  /* a tool sits on the line like a word, with its logo a capital's height */
+  .stack__tool {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.16em;
+    white-space: nowrap;
+    color: rgb(var(--title));
+  }
+
+  .stack__tool .kit__logo {
+    width: 0.72em;
+    height: 0.72em;
+    transform: translateY(0.05em);
+  }
+
+  .stack__foot {
+    display: grid;
+    gap: 40px;
+    margin-top: clamp(40px, 4.5vw, 72px);
+    padding-top: clamp(28px, 3vw, 44px);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 1024px) {
+    .stack__foot {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 56px;
+    }
+  }
+
+  .stack__mark {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+  }
+
+  .stack__logo {
+    display: flex;
+    align-items: center;
+    height: 48px;
+  }
+
+  .stack__word {
+    width: clamp(180px, 15vw, 232px);
+    height: auto;
+  }
+
+  .stack__tile {
+    width: 52px;
+    height: 46px;
+  }
+
+  .stack__also {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .stack__mark p {
+    max-width: 36ch;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: rgb(var(--title));
+  }
+
+  .stack__mark b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- Tools: two lines in motion, then a timeline that fades (Tools.tsx, ToolsTimeline.tsx) ---------- */
+
+  /* The lines as Möbius sets "Ideas in Motion.", measured at 1440: 160px type, the lines 176px
+   apart, the upper one ink going left and the lower one a faint trace going right, each at 100px
+   a second (a loop is one copy's width at that speed); a 893 x 503 picture centred over both.
+   They run past the page's edges. */
+  .kit {
+    position: relative;
+    padding-top: clamp(80px, 10vw, 160px);
+  }
+
+  .kit__stage {
+    position: relative;
+    margin-top: clamp(32px, 4vw, 56px);
+    padding-block: 5.8vw;
+    overflow-x: clip;
+  }
+
+  .kit__line {
+    --loop: 53s;
+
+    font-size: clamp(64px, 11.1vw, 200px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: rgb(var(--title));
+  }
+
+  .kit__line + .kit__line {
+    margin-top: 0.1em;
+  }
+
+  .kit__line--pale {
+    --loop: 40.5s;
+
+    color: rgb(var(--title) / 0.06);
+  }
+
+  .kit__track {
+    display: flex;
+    width: max-content;
+    animation: kit-slide var(--loop) linear infinite;
+  }
+
+  .kit__line--pale .kit__track {
+    animation-direction: reverse;
+  }
+
+  .kit__copy {
+    flex: none;
+  }
+
+  .kit__sep {
+    margin-inline: 0.26em;
+    font-style: normal;
+    font-weight: 300;
+    color: rgb(var(--primary));
+  }
+
+  .kit__line--pale .kit__sep {
+    color: inherit;
+  }
+
+  @keyframes kit-slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .kit__media {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 62%;
+    aspect-ratio: 893 / 503;
+    margin: 0;
+    overflow: hidden;
+    background: rgb(var(--ink));
+    transform: translate(-50%, -50%);
+  }
+
+  /* a sentence on the whole, then the Atlassian and Adobe marks */
+  .kit__foot {
+    display: grid;
+    gap: 40px;
+    margin-top: clamp(32px, 4vw, 56px);
+    padding-top: clamp(28px, 3vw, 44px);
+    border-top: 1px solid var(--line);
+  }
+
+  .kit__text {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(var(--title));
+  }
+
+  @media (min-width: 1024px) {
+    .kit__foot {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+      gap: 56px;
+    }
+
+    .kit__text {
+      max-width: 44ch;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .kit__media {
+      width: 78%;
+    }
+
+    .kit__stage {
+      padding-block: 7vw;
+    }
+  }
+
+  .kit__badge {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+  }
+
+  .kit__mark {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    margin-bottom: 12px;
+  }
+
+  .kit__word {
+    width: 145px;
+    height: auto;
+  }
+
+  .kit__tile {
+    width: 36px;
+    height: 32px;
+  }
+
+  .kit__badge-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgb(var(--title));
+  }
+
+  .kit__badge-text {
+    max-width: 34ch;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: rgb(var(--title));
+  }
+
+  /* The timeline: the stage sticks while this part scrolls past, a little over half a screen to a
+   discipline. The names stand one step (a line) apart; the one being read sits on the window's
+   middle line. */
+  .kit__time {
+    position: relative;
+    height: calc(var(--n) * 55svh + 100svh);
+    margin-top: clamp(40px, 5vw, 80px);
+  }
+
+  .kit__time-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-top: var(--hdr-h);
+    overflow: hidden;
+  }
+
+  .kit__time-grid {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 24px;
+    height: 100%;
+    padding-bottom: clamp(24px, 4svh, 56px);
+  }
+
+  @media (min-width: 1024px) {
+    .kit__time-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      grid-template-rows: none;
+      gap: clamp(40px, 5vw, 96px);
+      align-items: center;
+    }
+  }
+
+  .kit__window {
+    --step: 1.06em;
+
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    font-size: clamp(52px, 8.6vw, 156px);
+  }
+
+  .kit__list {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    margin: 0;
+    padding: 0 0 0 0.42em;
+    list-style: none;
+    transform: translateY(calc(var(--step) * (-0.5 - var(--pos, 0))));
+  }
+
+  /* the rail: a hairline through the names' ticks, from the first to the last */
+  .kit__list::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--step) / 2);
+    bottom: calc(var(--step) / 2);
+    left: 0.06em;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .kit__name {
+    position: relative;
+    height: var(--step);
+    font-weight: 700;
+    line-height: var(--step);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: rgb(var(--title));
+  }
+
+  .kit__name::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(-0.36em - 6px);
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid rgb(var(--title));
+    border-radius: 999px;
+    background: rgb(var(--background));
+    transform: translateY(-50%);
+    transition: background-color 0.3s;
+  }
+
+  .kit__name[aria-current]::before {
+    border-color: rgb(var(--yellow));
+    background: rgb(var(--yellow));
+  }
+
+  .kit__card {
+    padding: clamp(24px, 2.6vw, 40px);
+    background: rgb(var(--card));
+  }
+
+  .kit__show {
+    display: flex;
+    flex-direction: column;
+    animation: kit-in 0.45s var(--ease) both;
+  }
+
+  @keyframes kit-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  .kit__count {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: rgb(var(--muted));
+  }
+
+  .kit__say {
+    margin: 36px 0 0;
+    font-size: clamp(20px, 1.6vw, 26px);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: rgb(var(--title));
+  }
+
+  .kit__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 6px 16px 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgb(var(--title));
+  }
+
+  .kit__logo {
+    display: block;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  /* a logo that has a white version: the black one in the light theme, the white one in the dark */
+  .kit__logo--dark,
+  html.dark .kit__logo--light {
+    display: none;
+  }
+
+  html.dark .kit__logo--dark {
+    display: block;
+  }
+
+  @media (max-width: 1023px) {
+    .kit__say {
+      margin-top: 16px;
+      font-size: 18px;
+    }
+
+    .kit__tools {
+      margin-top: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit__track,
+    .kit__show {
+      animation: none;
+    }
+  }
+
+  /* ---------- The work (Portfolio.tsx), laid out the way Möbius lays out its own ---------- */
+  /*
+    Without the script, or with reduced motion (data-pin off), the title stands over a row of
+    pictures that scrolls sideways by itself. With it (data-pin on) the reel is a screen tall plus
+    as far as the row runs past the screen; the stage sticks that long and the script moves the
+    row, the title in the middle under it.
+  */
+  .reel {
+    /* the room under the header, and how far the pictures fill it */
+    --area: calc(100svh - var(--hdr-h) - 5svh);
+    --scale: 1;
+    --gap: clamp(40px, 6vw, 112px);
+    /* Möbius's spring (Framer's 0.6s with no bounce), drawn point by point */
+    --spring: linear(0, .039, .127, .236, .348, .455, .551, .634, .705, .764, .812, .851, .883, .908, .929, .944, .957, .967, .974, .980, .985, .988, .991, .993, .995, .996, .997, .998, .998, .999, 1);
+
+    position: relative;
+  }
+
+  .reel__stage {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reel__title {
+    display: grid;
+    justify-items: center;
+    padding: clamp(80px, 10vw, 160px) var(--gx) clamp(40px, 5vw, 72px);
+    pointer-events: none;
+  }
+
+  .reel__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: clamp(20px, 2.4vw, 36px) 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgb(var(--title));
+  }
+
+  .reel__hint svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .reel__run {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .reel__track {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    width: max-content;
+    height: var(--area);
+    margin: 0;
+    padding: 0 var(--gx);
+    list-style: none;
+  }
+
+  /* A picture: its share of the room tall, as wide as its own shape makes it, and set its share
+     of the way down the room left over */
+  .reel__item {
+    flex: none;
+    height: calc(var(--area) * var(--h) * var(--scale));
+    aspect-ratio: var(--ar);
+    margin-top: calc(
+      (var(--area) - var(--area) * var(--h) * var(--scale)) * var(--f)
+    );
+  }
+
+  .reel__pic {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: rgb(var(--ink) / 0.08);
+    cursor: pointer;
+  }
+
+  /* under the mouse the picture grows to 1.2 inside its frame, and back, as on Möbius */
+  .reel__pic img {
+    object-fit: cover;
+    transition: scale 0.6s var(--spring);
+  }
+
+  .reel__pic:hover img {
+    scale: 1.2;
+  }
+
+  .reel__pic:focus-visible {
+    outline: 2px solid rgb(var(--title));
+    outline-offset: 4px;
+  }
+
+  /*
+  The name over the foot of the picture under the mouse, as on Möbius: 24px in from the edges,
+  with no shade under it. Its lines clip the letters, which wait 200px below and rise into place
+  one after another, 25ms apart, on the spring; when the mouse leaves they drop away at once.
+  */
+  .reel__name {
+    position: absolute;
+    right: clamp(16px, 1.7vw, 24px);
+    bottom: clamp(16px, 1.7vw, 24px);
+    left: clamp(16px, 1.7vw, 24px);
+    overflow: clip;
+    color: #fff;
+    font-size: clamp(28px, 3.34vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: left;
+  }
+
+  .reel__word {
+    white-space: nowrap;
+  }
+
+  .reel__ch {
+    display: inline-block;
+    transform: translateY(200px);
+  }
+
+  .reel__pic:hover .reel__ch,
+  .reel__pic:focus-visible .reel__ch {
+    transform: none;
+    transition: transform 0.6s var(--spring) calc(var(--i) * 25ms);
+  }
+
+  /* the row ends on the way to the rest */
+  .reel__end {
+    flex: none;
+    align-self: center;
+    padding-inline: clamp(8px, 2vw, 40px);
+  }
+
+  /* Pinned: the stage sticks for the reel's length, the title in its middle under the row */
+  .reel[data-pin='on'] {
+    height: calc(100svh + var(--travel, 0px));
+  }
+
+  .reel[data-pin='on'] .reel__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  /* the title fades to 0.1 as the row goes by (--fade, from 0 to 1, set with the scroll) */
+  .reel[data-pin='on'] .reel__title {
+    position: absolute;
+    inset: 0;
+    align-content: center;
+    padding: var(--hdr-h) var(--gx) 0;
+    opacity: calc(1 - 0.9 * var(--fade, 0));
+  }
+
+  .reel[data-pin='on'] .reel__run {
+    position: absolute;
+    top: var(--hdr-h);
+    right: 0;
+    left: 0;
+    overflow: visible;
+  }
+
+  /* the title stands alone at first: the first picture waits beyond the right edge and slides in
+     only once the page is scrolled */
+  .reel[data-pin='on'] .reel__track {
+    padding: 0 var(--gx) 0 100vw;
+  }
+
+  /* on a touch screen there is no mouse to bring the names up */
+  @media (hover: none) {
+    .reel__ch {
+      transform: none;
+    }
+  }
+
+  /* without motion the name just stands there under the mouse, and the picture keeps its size */
+  @media (prefers-reduced-motion: reduce) {
+    .reel__pic:hover .reel__ch,
+    .reel__pic:focus-visible .reel__ch {
+      transition: none;
+    }
+
+    .reel__pic:hover img {
+      scale: 1;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .reel {
+      --scale: 0.7;
+      --gap: 8vw;
+    }
+
+  }
+
+  /* ---------- Contact (Contact.tsx, LetterForm.tsx) ---------- */
+
+  /* Beside the title: available for new roles, and where and what time it is here */
+  .contact-status__line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: rgb(var(--title));
+  }
+
+  .contact-dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgb(var(--primary-500));
+    box-shadow: 0 0 0 4px rgb(var(--primary-500) / 0.18);
+  }
+
+  /* in line with the words after the dot */
+  .contact-status__sub {
+    margin: 8px 0 0 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgb(var(--title));
+  }
+
+  /* The form as a letter: blanks in one sentence, then a few words, then send */
+  .letter {
+    display: grid;
+    gap: 40px;
+    align-content: start;
+  }
+
+  .letter input,
+  .letter textarea {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    color: rgb(var(--title));
+    background: none;
+    border: 0;
+    outline: none;
+    resize: vertical;
+  }
+
+  .letter input::placeholder,
+  .letter textarea::placeholder {
+    color: rgb(var(--title) / 0.4);
+  }
+
+  .letter__text {
+    margin: 0;
+    font-size: clamp(24px, 2.6vw, 40px);
+    font-weight: 500;
+    line-height: 1.9;
+    letter-spacing: -0.02em;
+    color: rgb(var(--title));
+  }
+
+  .letter .letter__blank {
+    display: inline-block;
+    width: min(var(--w), 100%);
+    padding: 0 4px;
+    border-bottom: 2px solid rgb(var(--title) / 0.25);
+    line-height: 1.3;
+    transition: border-color 0.3s;
+  }
+
+  .letter .letter__blank:focus {
+    border-color: rgb(var(--title));
+  }
+
+  .letter .letter__blank[aria-invalid='true'] {
+    border-color: rgb(var(--error-600));
+  }
+
+  .letter__errors {
+    display: grid;
+    gap: 4px;
+    margin: -16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .letter__errors,
+  .letter__error {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(var(--error-700));
+  }
+
+  .letter__error {
+    margin: -28px 0 0;
+  }
+
+  .letter__more {
+    display: grid;
+    gap: 10px;
+  }
+
+  .letter__more span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgb(var(--title));
+  }
+
+  .letter .letter__more textarea {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+    font-weight: 500;
+    transition: border-color 0.3s;
+  }
+
+  .letter .letter__more textarea:focus {
+    border-bottom-color: rgb(var(--title));
+  }
+
+  .letter .letter__more textarea[aria-invalid='true'] {
+    border-bottom-color: rgb(var(--error-600));
+  }
+
+  .letter__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .letter__end .letter__error {
+    margin: 8px 0 0 30px;
+  }
+
+  /* the sentence on one line where the row has room; on a phone it wraps */
+  .letter__agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: rgb(var(--title));
+    cursor: pointer;
+  }
+
+  .letter .letter__agree input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: rgb(var(--title));
+    cursor: pointer;
+  }
+
+  /* The send button is the site's ink pill (.btn--ink); only its waiting state is its own here */
+  .letter__send:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  /* The dark panel beside the form: availability, the details, the links at its foot */
+  .contact-side {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3vw, 40px);
+    border-radius: 28px;
+    background: rgb(var(--background));
+    color: rgb(var(--title));
+  }
+
+  /* small enough to stay on one line even in the narrowest panel (1024px wide screen) */
+  .contact-side__status {
+    margin: 0;
+    font-size: clamp(16px, 1.4vw, 20px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* under the form the panel is the full width: the line keeps its size there */
+  @media (max-width: 1023px) {
+    .contact-side__status {
+      font-size: 20px;
+    }
+  }
+
+  .contact-side__details {
+    margin: 28px 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-side__details div {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-side__details div:last-child {
+    border-bottom: 0;
+  }
+
+  .contact-side__details dt {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .contact-side__details dd {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .contact-side__links {
+    margin: auto 0 0;
+    padding: 40px 0 0;
+    list-style: none;
+  }
+
+  /* The links as plain words, underlined under the mouse */
+  .contact-side__links a {
+    display: block;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: rgb(var(--title));
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 0.3s;
+  }
+
+  .contact-side__links li:last-child a {
+    border-bottom: 0;
+  }
+
+  .contact-side__links a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 599px) {
+    .letter__send {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* ---------- Footer wordmark: the name set as wide as the page ---------- */
+
+  /* The name again, set like the one at the top, across the full width */
+  .wordmark {
+    container-type: inline-size;
+    margin: 0;
+    font-family: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: rgb(var(--title));
+  }
+
+  .wordmark span {
+    display: block;
+    width: max-content;
+    white-space: nowrap;
+    font-size: calc(100cqw / 6.62);
+  }
+
+  /* ---------- Testimonial deck ---------- */
+
+  /* The arrow buttons stay out of sight until the keyboard reaches one of them */
+  .deck-keys {
+    position: absolute;
+    right: clamp(20px, 2.6vw, 40px);
+    bottom: clamp(20px, 2.6vw, 40px);
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .deck-keys:focus-within {
+    opacity: 1;
+    clip-path: none;
+    pointer-events: auto;
+  }
+
+  /* ---------- Sheets that stack (work, then clients) ---------- */
+
+  [data-stack] > section {
+    position: sticky;
+    top: 0;
+    border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+    transform: scale(calc(1 - var(--cover, 0) * 0.06));
+    transform-origin: 50% max(50%, calc(100% - 50vh));
+  }
+
+  [data-stack] > section:last-child {
+    border-radius: var(--sheet-r);
+  }
+
+  [data-stack] > section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    border-radius: inherit;
+    background: #000;
+    opacity: calc(var(--cover, 0) * 0.55);
+    pointer-events: none;
+  }
+
+  /* ---------- Journal: the two latest articles, as Möbius sets its notes (Journal.tsx) ---------- */
+
+  /*
+    Six columns, as on Möbius: a narrow first one with a line and the way to the whole journal at
+    its foot, then the two articles, two columns each; the last column stays empty.
+  */
+  .notes {
+    display: grid;
+    gap: 48px clamp(24px, 2.8vw, 40px);
+    margin-top: clamp(48px, 5vw, 80px);
+  }
+
+  .notes__aside {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4.6vw, 66px);
+  }
+
+  .notes__aside p {
+    max-width: 260px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: rgb(var(--muted));
+  }
+
+  .notes__all {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 14px;
+    font-size: clamp(22px, 1.8vw, 26px);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgb(var(--title));
+  }
+
+  .notes__all svg {
+    transition: transform 0.3s var(--ease);
+  }
+
+  .notes__all:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .notes__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 56px clamp(24px, 2.8vw, 40px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* On a phone the way to the whole journal comes after the articles, where they end */
+  @media (max-width: 1023px) {
+    .notes__aside {
+      display: contents;
+    }
+
+    .notes__all {
+      order: 1;
+      justify-self: start;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .notes {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .notes__aside {
+      grid-column: 1;
+      align-self: end;
+      /* its link level with the foot of the articles' last lines */
+      padding-bottom: 12px;
+    }
+
+    .notes__list {
+      grid-column: 2 / 6;
+    }
+  }
+
+  .note {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .note:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 6px;
+  }
+
+  /* 4:5, the shape of the journal's covers (1080 by 1350); HotTopics sets each picture's own
+     shape when the journal gives its size */
+  .note__img {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: rgb(var(--title) / 0.06);
+  }
+
+  .note__img img {
+    transition: transform 0.9s var(--ease);
+  }
+
+  .note:hover .note__img img {
+    transform: scale(1.04);
+  }
+
+  .note__date {
+    margin-top: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: rgb(var(--muted));
+  }
+
+  .note__title {
+    margin-top: 10px;
+    font-size: clamp(22px, 1.8vw, 26px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: rgb(var(--title));
+    text-wrap: balance;
+  }
+
+  .note__sum {
+    display: -webkit-box;
+    max-width: 90%;
+    margin-top: 12px;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(var(--text));
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  /* ---------- Reader: an article opened over the page (HotTopics.tsx) ---------- */
+
+  html:has(.reader[open]) {
+    overflow: hidden;
+  }
+
+  /*
+  The dialog fills the screen and scrolls; the dim ground is its backdrop. It fades in and out,
+  staying in the top layer until the fade is over.
+*/
+  .reader {
+    --rd-pad: clamp(20px, 7vh, 80px);
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgb(var(--paper));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--paper) / 0.35) transparent;
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: 0.35s;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+
+  .reader[open] {
+    opacity: 1;
+  }
+
+  .reader::backdrop {
+    background: rgb(3 20 28 / 0.76);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: 0.35s;
+    transition-behavior: allow-discrete;
+  }
+
+  .reader[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .reader[open],
+    .reader[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Contents on the left, the document in the middle, the way out on the right */
+  .reader__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 780px) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(28px, 3.4vw, 64px);
+    min-height: 100%;
+    padding: var(--rd-pad) var(--edge);
+  }
+
+  .reader__aside {
+    position: sticky;
+    top: var(--rd-pad);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    grid-area: 1 / 3;
+    justify-self: start;
+  }
+
+  .reader__close {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid rgb(var(--paper) / 0.4);
+    border-radius: 50%;
+    background: rgb(var(--ink) / 0.92);
+    color: rgb(var(--paper));
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .reader__close svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .reader__close:hover {
+    border-color: rgb(var(--paper));
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+  }
+
+  .reader__close:focus-visible,
+  .reader__toc a:focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 3px;
+  }
+
+  .reader__esc {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--paper) / 0.45);
+  }
+
+  .reader__toc {
+    position: sticky;
+    top: var(--rd-pad);
+    grid-area: 1 / 1;
+    justify-self: end;
+    width: min(100%, 250px);
+    max-height: calc(100vh - 2 * var(--rd-pad));
+    overflow-y: auto;
+    scrollbar-width: none;
+    font-size: 14.5px;
+    line-height: 1.35;
+  }
+
+  .reader__toc-label {
+    margin: 0 0 18px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--paper) / 0.5);
+  }
+
+  .reader__toc ol {
+    border-left: 1px solid rgb(var(--paper) / 0.16);
+  }
+
+  .reader__toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 8px 0 8px 18px;
+    border-left: 1px solid transparent;
+    color: rgb(var(--paper) / 0.58);
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  .reader__toc a:hover {
+    color: rgb(var(--paper));
+  }
+
+  .reader__toc a[aria-current] {
+    border-left-color: rgb(var(--primary));
+    color: rgb(var(--paper));
+  }
+
+  /* The document: a sheet in the theme's popover colours, rising into place as it opens */
+  .reader__doc {
+    grid-area: 1 / 2;
+    min-width: 0;
+    padding: clamp(28px, 4.6vw, 72px) clamp(22px, 4.6vw, 72px)
+      clamp(30px, 4vw, 56px);
+    border-radius: 0 var(--corner-md) 0 0;
+    background: rgb(var(--pop-bg));
+    color: rgb(var(--text));
+    box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.6);
+    transition: transform 0.5s var(--ease);
+  }
+
+  /* In dark mode the document needs a hairline to stand off the dim ground */
+  html.dark .reader__doc {
+    box-shadow:
+      0 0 0 1px rgb(var(--paper) / 0.07),
+      0 40px 120px -40px rgb(0 0 0 / 0.6);
+  }
+
+  .reader:not([open]) .reader__doc {
+    transform: translateY(28px);
+  }
+
+  @starting-style {
+    .reader[open] .reader__doc {
+      transform: translateY(56px);
+    }
+  }
+
+  .reader__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .reader__no {
+    color: rgb(var(--title));
+  }
+
+  .reader__date {
+    margin: 24px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(var(--muted));
+  }
+
+  .reader__title {
+    margin: 14px 0 0;
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: rgb(var(--title));
+    text-wrap: balance;
+  }
+
+  .reader__tldr {
+    margin-top: clamp(26px, 3vw, 40px);
+    padding: 20px 24px 22px;
+    border-left: 2px solid rgb(var(--primary));
+    background: rgb(var(--title) / 0.045);
+  }
+
+  .reader__tldr-label {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--title));
+  }
+
+  .reader__tldr-label + p {
+    margin: 0;
+    font-size: clamp(18px, 1.45vw, 20px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: rgb(var(--title));
+  }
+
+  .reader__body {
+    margin-top: clamp(28px, 3.4vw, 44px);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.72;
+  }
+
+  .reader__body > * + * {
+    margin-top: 1.15em;
+  }
+
+  .reader__body h3 {
+    margin-top: 2.1em;
+    font-size: clamp(22px, 1.9vw, 28px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: rgb(var(--title));
+  }
+
+  .reader__body h4 {
+    margin-top: 1.8em;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: rgb(var(--title));
+  }
+
+  .reader__body :is(h3, h4) + * {
+    margin-top: 0.6em;
+  }
+
+  .reader__body :is(h3, h4):focus {
+    outline: none;
+  }
+
+  .reader__body ul {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+
+  .reader__body ol {
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+
+  .reader__body li::marker {
+    color: rgb(var(--primary));
+  }
+
+  .reader__body li + li {
+    margin-top: 0.5em;
+  }
+
+  /* A quotation: a green mark above it and larger type, unlike the boxed TL;DR */
+  .reader__body blockquote {
+    font-size: clamp(20px, 1.6vw, 24px);
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+    color: rgb(var(--title));
+  }
+
+  .reader__body blockquote::before {
+    content: '\201C';
+    display: block;
+    height: 0.62em;
+    font-size: 3.2em;
+    line-height: 1;
+    color: rgb(var(--primary));
+  }
+
+  .reader__body blockquote > * + * {
+    margin-top: 0.7em;
+  }
+
+  .reader__body a {
+    color: rgb(var(--title));
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--primary));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .reader__body a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .reader__body strong {
+    font-weight: 600;
+    color: rgb(var(--title));
+  }
+
+  .reader__body code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: rgb(var(--title) / 0.07);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+  }
+
+  .reader__body pre {
+    padding: 16px 18px;
+    overflow-x: auto;
+    border-radius: 0 14px 0 0;
+    background: rgb(var(--title) / 0.06);
+  }
+
+  .reader__body pre code {
+    padding: 0;
+    background: none;
+  }
+
+  .reader__body hr {
+    margin-block: 2em;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .reader__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: rgb(var(--muted));
+  }
+
+  .reader__foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: rgb(var(--title));
+    transition: color 0.2s;
+  }
+
+  .reader__foot a:hover {
+    color: rgb(var(--primary));
+  }
+
+  /* Narrower: no contents, and the way out floats over the document's corner */
+  @media (max-width: 1199px) {
+    .reader__grid {
+      grid-template-columns: minmax(0, 780px);
+      justify-content: center;
+      padding: var(--edge) var(--edge) 48px;
+    }
+
+    .reader__toc,
+    .reader__esc {
+      display: none;
+    }
+
+    .reader__doc,
+    .reader__aside {
+      grid-area: 1 / 1;
+    }
+
+    .reader__aside {
+      top: var(--edge);
+      justify-self: end;
+      margin: 10px;
+    }
+
+    .reader__close {
+      width: 46px;
+      height: 46px;
+    }
+
+    .reader__top {
+      padding-right: 54px;
+    }
+  }
+}
+
+/* ---------- Reveal ---------- */
+
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+[data-reveal].pre {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Where the areas of expertise stand side by side, each column comes in a beat after the one
+   to its left (--col, --col2 set in Expertise.tsx) */
+@media (min-width: 640px) {
+  .area > [data-reveal] {
+    transition-delay: calc(var(--col2, 0) * 90ms);
+  }
+}
+
+@media (min-width: 1280px) {
+  .area > [data-reveal] {
+    transition-delay: calc(var(--col, 0) * 90ms);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .reveal,
-  .reveal[data-visible='true'] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .scroll-arrow {
-    animation: none;
   }
 
   *,
@@ -201,26 +4794,356 @@ html.dark .elevate:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
 
-@keyframes scrollPulse {
-  0% {
-    transform: translateY(-1rem);
-    opacity: 0;
-  }
-  30% {
+  [data-reveal].pre {
     opacity: 1;
-  }
-  50% {
-    transform: translateY(1rem);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(2rem);
-    opacity: 0;
+    transform: none;
   }
 }
 
-.scroll-arrow {
-  animation: scrollPulse 1.6s ease-in-out infinite;
+/*
+  ---------- Moving between pages (PageTransition.tsx) ----------
+  As on Möbius: the page being left shrinks to 80% and fades in 0.3s, faster as it goes; then
+  the next one comes in from 160%, fading in, and settles at full size in 0.8s on a spring with
+  no bounce.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-leave 0.3s cubic-bezier(0.8, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-enter 0.8s
+      linear(
+        0,
+        0.023 2.5%,
+        0.0791 5%,
+        0.1536 7.5%,
+        0.2367 10%,
+        0.3215 12.5%,
+        0.4038 15%,
+        0.4811 17.5%,
+        0.5519 20%,
+        0.6155 22.5%,
+        0.672 25%,
+        0.7216 27.5%,
+        0.7646 30%,
+        0.8018 32.5%,
+        0.8336 35%,
+        0.8608 37.5%,
+        0.8838 40%,
+        0.9033 42.5%,
+        0.9196 45%,
+        0.9334 47.5%,
+        0.9449 50%,
+        0.9544 52.5%,
+        0.9624 55%,
+        0.969 57.5%,
+        0.9745 60%,
+        0.9791 62.5%,
+        0.9828 65%,
+        0.9859 67.5%,
+        0.9885 70%,
+        0.9906 72.5%,
+        0.9923 75%,
+        0.9937 77.5%,
+        0.9949 80%,
+        0.9958 82.5%,
+        0.9966 85%,
+        0.9972 87.5%,
+        0.9977 90%,
+        0.9982 92.5%,
+        0.9985 95%,
+        0.9988 97.5%,
+        1
+      )
+      0.3s both;
+  }
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/*
+  ---------- The pages of development and design (DisciplinePage.tsx) ----------
+  On the cream: a big title, a line on what the side of the work is and the way in under it;
+  then its two services as the home page shows them (a pale letter, a sentence, grey pills), the
+  tools in the same grey pills beside their logos, and the projects of the kind in three columns.
+*/
+.dp-hero {
+  padding-top: calc(var(--hdr-h) + clamp(72px, 11vw, 180px));
+  padding-bottom: clamp(56px, 7vw, 112px);
+}
+
+.dp-title {
+  margin: 28px 0 0;
+  font-size: clamp(52px, 9.2vw, 168px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: rgb(var(--title));
+}
+
+.dp-title__soft {
+  color: rgb(var(--title) / 0.28);
+}
+
+.dp-hero__foot {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(36px, 4vw, 64px);
+}
+
+@media (min-width: 1024px) {
+  .dp-hero__foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 64px;
+  }
+}
+
+.dp-lead {
+  max-width: 46ch;
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgb(var(--title));
+}
+
+.dp-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.dp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(var(--title));
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.25s;
+}
+
+.dp-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.dp-link:focus-visible,
+.dp-work:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.dp-sec {
+  padding-block: clamp(56px, 7vw, 112px);
+}
+
+.dp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 64px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.dp-h2 {
+  margin: 18px 0 0;
+  font-size: clamp(36px, 4.2vw, 64px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: rgb(var(--title));
+}
+
+/* the services */
+.dp-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.dp-row {
+  display: grid;
+  grid-template-columns: clamp(52px, 7vw, 120px) minmax(0, 1fr);
+  gap: 0 clamp(12px, 2vw, 32px);
+  padding-block: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--hdr-h) + 24px);
+}
+
+.dp-row__mark {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: rgb(var(--title) / 0.16);
+}
+
+.dp-row__mark span {
+  font-weight: 300;
+}
+
+.dp-row__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(var(--muted));
+}
+
+.dp-row__say {
+  max-width: 24em;
+  margin: 12px 0 0;
+  font-size: clamp(26px, 3vw, 48px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+  color: rgb(var(--title));
+}
+
+/* the grey pills of the home page's services (.offer__parts), here with a logo where there is one */
+.dp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(24px, 2.6vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.dp-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgb(var(--title) / 0.065);
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgb(var(--title));
+}
+
+.dp-pills li:has(.kit__logo) {
+  padding-left: 14px;
+}
+
+.dp-pills .kit__logo {
+  width: 18px;
+  height: 18px;
+}
+
+/* the tools */
+.dp-tools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.dp-tools__row {
+  display: grid;
+  gap: 14px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 1024px) {
+  .dp-tools__row {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+.dp-tools__label {
+  margin: 0;
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgb(var(--title));
+}
+
+.dp-tools .dp-pills {
+  margin: 0;
+}
+
+/* the projects of the kind, each leading to the work page */
+.dp-works {
+  display: grid;
+  gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .dp-works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .dp-works {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dp-work {
+  display: grid;
+  gap: 6px;
+  color: rgb(var(--title));
+}
+
+.dp-work__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1122 / 1402;
+  margin-bottom: 14px;
+  overflow: hidden;
+  background: rgb(var(--title) / 0.06);
+}
+
+.dp-work__kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+
+.dp-work__title {
+  font-size: clamp(20px, 1.6vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.dp-work__text {
+  max-width: 44ch;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
 }

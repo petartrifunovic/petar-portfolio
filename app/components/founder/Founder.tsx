@@ -5,7 +5,11 @@ interface FounderProps {
   className?: string;
   logoWidth?: number;
   align?: 'center' | 'start';
-  layout?: 'stacked' | 'inline';
+  /**
+   * stacked: the label above two rows of logos. inline: the label and the logos in one wrapping
+   * row. row: the label above, every logo in a single row that never wraps.
+   */
+  layout?: 'stacked' | 'inline' | 'row';
 }
 
 type Brand = {
@@ -15,10 +19,12 @@ type Brand = {
   ratio: number;
   nudge?: number;
   nudgeX?: number;
+  /** In a single row: a heavy logo is set a little smaller, so all of them look the same size. */
+  rowScale?: number;
 };
 
-// Each inner array is one row in the stacked layout; the inline layout
-// flows every brand into a single wrapping row.
+// Each inner array is one row in the stacked layout; the other layouts
+// flow every brand into a single row.
 const brandRows: Brand[][] = [
   [
     {
@@ -44,6 +50,7 @@ const brandRows: Brand[][] = [
       ratio: 333 / 49,
       nudge: 3.5,
       nudgeX: -2.5,
+      rowScale: 0.86,
     },
   ],
 ];
@@ -55,7 +62,19 @@ const Founder = ({
   layout = 'stacked',
 }: FounderProps) => {
   const isInline = layout === 'inline';
-  const rows = isInline ? [brandRows.flat()] : brandRows;
+  const isRow = layout === 'row';
+  const rows = layout === 'stacked' ? brandRows : [brandRows.flat()];
+
+  // Side by side in one row, logos of very different proportions get the same area rather than
+  // the same width, so the long, flat one does not look smaller than the rest.
+  const sizeOf = (brand: Brand) => {
+    const width = isRow
+      ? Math.round(
+          Math.sqrt(((logoWidth * logoWidth) / 4) * brand.ratio) * (brand.rowScale ?? 1),
+        )
+      : logoWidth;
+    return { width, height: width / brand.ratio };
+  };
 
   // Nudges line a logo up with its neighbours; a logo alone in its row has
   // none, so it stays centred.
@@ -66,14 +85,13 @@ const Founder = ({
       target='_blank'
       rel='noopener noreferrer'
       aria-label={`${brand.name}, opens in a new tab`}
-      className='group inline-flex'
+      className='group inline-flex shrink-0'
     >
       <span
         aria-hidden='true'
         className='block bg-title transition-opacity duration-200 group-hover:opacity-75'
         style={{
-          width: logoWidth,
-          height: logoWidth / brand.ratio,
+          ...sizeOf(brand),
           transform: solo
             ? undefined
             : `translate(${brand.nudgeX ?? 0}px, ${brand.nudge ?? 0}px)`,
@@ -113,7 +131,8 @@ const Founder = ({
           <div
             key={row.map((brand) => brand.name).join('|')}
             className={cn(
-              'flex flex-wrap items-center gap-x-4 gap-y-3',
+              'flex items-center',
+              isRow ? 'flex-nowrap gap-x-5' : 'flex-wrap gap-x-4 gap-y-3',
               align === 'center' ? 'justify-center' : 'justify-start',
             )}
           >

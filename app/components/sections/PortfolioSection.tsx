@@ -7,7 +7,7 @@ import Paragraph from '../typography/paragraph/Paragraph';
 
 const PortfolioSection = () => {
   return (
-    <Section id='portfolio'>
+    <Section id='portfolio' variant='night' className='my-3'>
       <Row>
         <Badge className='mb-4'>Portfolio</Badge>
         <Heading level={2} size='xl' variant='primary'>

@@ -11,7 +11,9 @@ export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
     | 'warning'
     | 'error'
     | 'primaryGradient'
-    | 'accentGradient';
+    | 'accentGradient'
+    /** A black sheet with rounded ends; everything inside uses the dark tokens. */
+    | 'night';
   inset?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 }
 
@@ -32,6 +34,7 @@ const Section = ({
     error: 'bg-error',
     primaryGradient: 'bg-gradient-to-br from-primary/20 to-primary/0',
     accentGradient: 'bg-gradient-to-br from-accent/30 to-accent/0',
+    night: 'dark sheet px-4 sm:px-8 xl:px-12',
   };
 
   const insets = {

@@ -4,7 +4,26 @@ export default {
   content: ['./app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          'var(--font-instrument)',
+          'Helvetica Neue',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        display: [
+          'var(--font-archivo)',
+          'Helvetica Neue',
+          'Arial',
+          'sans-serif',
+        ],
+      },
       colors: {
+        paper: 'rgb(var(--paper) / <alpha-value>)',
+        yellow: 'rgb(var(--yellow) / <alpha-value>)',
+        green: 'rgb(var(--green) / <alpha-value>)',
+        forest: 'rgb(var(--forest) / <alpha-value>)',
         background: 'rgb(var(--background) / <alpha-value>)',
         foreground: 'rgb(var(--foreground) / <alpha-value>)',
         card: 'rgb(var(--card) / <alpha-value>)',
@@ -12,6 +31,8 @@ export default {
         border: 'rgb(var(--border) / <alpha-value>)',
         title: 'rgb(var(--title) / <alpha-value>)',
         text: 'rgb(var(--text) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        highlight: 'rgb(var(--highlight) / <alpha-value>)',
         primary: {
           50: 'rgb(var(--primary-50) / <alpha-value>)',
           100: 'rgb(var(--primary-100) / <alpha-value>)',
@@ -24,7 +45,7 @@ export default {
           800: 'rgb(var(--primary-800) / <alpha-value>)',
           900: 'rgb(var(--primary-900) / <alpha-value>)',
           950: 'rgb(var(--primary-950) / <alpha-value>)',
-          DEFAULT: 'rgb(var(--primary-500) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
         },
         accent: {
           50: 'rgb(var(--accent-50) / <alpha-value>)',

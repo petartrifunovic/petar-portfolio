@@ -1,0 +1,162 @@
+/* Services deck media (home/deck): the branding and web panels are drawn in code and play as reels.
+   useReel sets data-state on each scene: "on" while it plays, "off" while it sits frozen under the
+   next one. Every rule here gives an element its finished look; the motion only runs while its
+   scene has a state, so reduced motion (which stops all animation under .rd) shows a still. */
+
+.rd .reel{position:absolute;inset:0;z-index:1;container-type:size;overflow:hidden;color:#fff;font-family:var(--f-sans);font-size:16px;line-height:1.2;pointer-events:none;-webkit-user-select:none;user-select:none}
+.rd .reel svg{display:block;overflow:visible}
+.rd .reel ul{margin:0;padding:0;list-style:none}
+.rd .reel h4,.rd .reel p{margin:0}
+.rd .reel em{font-style:normal}
+.rd .reel__scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.rd .reel__scene[data-state]{visibility:visible}
+.rd .reel__scene[data-state="on"]{z-index:2}
+.rd .reel__scene[data-state="off"]{z-index:1}
+.rd .reel[data-paused] *,.rd .reel__scene[data-state="off"] *{animation-play-state:paused!important}
+/* One unit (em) for every drawing: a 52 × 52 stage that fits the panel, or 72 × 44 in a wide one. */
+.rd .reel__em{font-size:min(calc(100cqw / 52),calc(100cqh / 52))}
+.rd .reel__stage{position:absolute;left:50%;top:50%;width:52em;height:52em;translate:-50% -50%}
+@container (aspect-ratio > 5/4){
+  .rd .reel__em{font-size:min(calc(100cqw / 72),calc(100cqh / 44))}
+  .rd .reel__stage{width:72em;height:44em}
+}
+
+/* Shared motion. The arch is Kota's reveal: a narrow arch rises from the bottom and opens out. */
+@keyframes dk-arch{
+  0%{clip-path:inset(100% 24% 0 24% round 50% 50% 0 0 / 80% 80% 0 0);animation-timing-function:cubic-bezier(.33,0,.4,1)}
+  58%{clip-path:inset(20% 6% 0 6% round 50% 50% 0 0 / 50% 50% 0 0);animation-timing-function:cubic-bezier(.45,0,.2,1)}
+  100%{clip-path:inset(0 0 0 0 round 0 0 0 0 / 0 0 0 0)}
+}
+@keyframes dk-rise{from{opacity:0;transform:translateY(1.6em)}to{opacity:1;transform:none}}
+@keyframes dk-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes dk-fade{from{opacity:0}to{opacity:1}}
+@keyframes dk-appear{from{visibility:hidden}to{visibility:visible}}
+@keyframes dk-gone{from{visibility:visible}to{visibility:hidden}}
+
+/* ---------- Branding: Provereno, as its app starts ---------- */
+/* The ground is the app's night hero (.ink), flat navy, with only the wordmark on it. */
+.rd .p-board{position:absolute;inset:0;background:#030A18;color:#F5F7FA}
+.rd .scn-p[data-state] .p-board{animation:dk-appear .01s 1.95s both}
+.rd .p-stage{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rd .p-word{width:34em;height:auto}
+.rd .p-letters{fill:#F5F7FA}
+.rd .p-letter{--dx:-16px}
+.rd .p-l0,.rd .p-l1,.rd .p-l2{--dx:16px}
+.rd .p-pose{transform-box:view-box;transform-origin:131.13px 18.03px}
+.rd .p-brush{fill:none;stroke:#fff;stroke-width:34;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0}
+.rd .scn-p[data-state] .p-brush{animation:dk-p-brush .65s cubic-bezier(.7,0,.3,1) 2.65s both}
+.rd .scn-p[data-state] .p-pose{animation:dk-p-pose .8s cubic-bezier(.65,0,.35,1) 3.5s both}
+.rd .scn-p[data-state] .p-letter{animation:dk-p-letter .6s cubic-bezier(.2,.8,.2,1) 3.9s both}
+.rd .scn-p[data-state] :is(.p-l1,.p-l4){animation-delay:3.98s}
+.rd .scn-p[data-state] :is(.p-l0,.p-l5){animation-delay:4.06s}
+.rd .scn-p[data-state] .p-l6{animation-delay:4.14s}
+.rd .scn-p[data-state] .p-l7{animation-delay:4.22s}
+@keyframes dk-p-brush{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dk-p-pose{from{transform:translate(35.4px,6.5px) scale(2)}to{transform:none}}
+@keyframes dk-p-letter{from{opacity:0;transform:translateX(var(--dx))}to{opacity:1;transform:none}}
+
+/* The splash: a blue screen with the tick cut out of it, drawn in white, then flown through. */
+.rd .p-splash{position:absolute;inset:0;visibility:hidden}
+.rd .scn-p[data-state] .p-splash{animation:dk-arch 1.2s both,dk-gone 2.85s step-end both}
+.rd .p-mark{position:absolute;left:50%;top:50%;width:11em;height:9.955em;margin:-4.98em 0 0 -5.5em;transform-origin:69.4% 41.8%}
+.rd .scn-p[data-state] .p-mark{animation:dk-p-zoom 2.25s .55s both}
+.rd .p-mark svg{position:absolute;inset:0;width:100%;height:100%}
+.rd .p-hole,.rd .p-plug{fill:#0071E3}
+.rd .p-plug{stroke:#0071E3;stroke-width:.6;stroke-linejoin:round}
+.rd .scn-p[data-state] .p-plug{animation:dk-p-plug 2.25s .55s step-end both}
+.rd .scn-p[data-state] .p-ink{animation:dk-p-ink 2.25s .55s both}
+.rd .p-line{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:.9;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1}
+.rd .scn-p[data-state] .p-line{animation:dk-p-draw .75s cubic-bezier(.65,0,.35,1) .7s forwards,dk-p-fill .4s ease 1.55s forwards}
+.rd .scn-p[data-state] .p-line--long{animation-delay:.95s,1.55s}
+@keyframes dk-p-zoom{0%,64%{transform:scale(1)}73%{transform:scale(.86);animation-timing-function:cubic-bezier(.7,0,.85,.2)}100%{transform:scale(48)}}
+@keyframes dk-p-plug{0%{opacity:1}64%,100%{opacity:0}}
+@keyframes dk-p-ink{0%,73%{opacity:1}83%,100%{opacity:0}}
+@keyframes dk-p-draw{to{stroke-dashoffset:0}}
+@keyframes dk-p-fill{to{fill-opacity:1;stroke-opacity:0}}
+
+/* ---------- Branding: Zhurka, its orange and its wordmark ---------- */
+/* The orange (Zhurka's, from its front page) fills the panel; the wordmark writes itself in white and,
+   a moment after, turns black (2026-12-03, Petar). */
+.rd .z-bg{position:absolute;inset:0;background:#F97316}
+.rd .scn-z[data-state] .z-bg{animation:dk-arch 1.15s both}
+.rd .z-stage{display:flex;align-items:center;justify-content:center}
+.rd .z-word{width:36em;height:auto;fill:#fff}
+.rd .scn-z[data-state] .z-word{animation:dk-z-word 1s cubic-bezier(.65,0,.35,1) 1s both,dk-z-ink .6s ease 3.5s both}
+@keyframes dk-z-ink{to{fill:#0B0B10}}
+@keyframes dk-z-word{from{clip-path:inset(-10% 100% -10% 0);transform:translateX(-1.2em)}to{clip-path:inset(-10% 0 -10% 0);transform:none}}
+
+/* ---------- Branding: Radio Periskop, going on air ---------- */
+.rd .scn-r{--ox:calc(50% - 13.7em);--oy:calc(50% + .13em)}
+.rd .r-bg{position:absolute;inset:0;background:radial-gradient(80% 75% at 32% 55%,#13202A 0%,#080C10 70%)}
+.rd .scn-r[data-state] .r-bg{animation:dk-r-flood 1.1s cubic-bezier(.6,0,.2,1) both}
+@keyframes dk-r-flood{from{clip-path:circle(0 at var(--ox) var(--oy))}to{clip-path:circle(150% at var(--ox) var(--oy))}}
+.rd .r-rings{position:absolute;left:var(--ox);top:var(--oy);width:12em;height:12em;margin:-6em 0 0 -6em}
+.rd .r-ring{fill:none;stroke:#AEE810;stroke-width:1;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:50% 50%;opacity:0}
+.rd .r-ring:nth-child(2){stroke:#0FB5B9}
+.rd .scn-r[data-state] .r-ring{animation:dk-r-ring 3s cubic-bezier(.2,.6,.35,1) calc(1s + var(--i) * 1s) infinite}
+@keyframes dk-r-ring{0%{opacity:.7;transform:scale(.55)}100%{opacity:0;transform:scale(6.5)}}
+.rd .r-wave{position:absolute;left:0;bottom:8%;width:100%;height:16%;opacity:.55}
+.rd .r-wave__line{fill:none;stroke:#AEE810;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.rd .r-wave__line--b{stroke:#0FB5B9;opacity:.8}
+.rd .scn-r[data-state] .r-wave{animation:dk-fade .9s ease 1.1s both}
+.rd .scn-r[data-state] .r-wave__line{animation:dk-r-scroll 2.2s linear infinite}
+.rd .scn-r[data-state] .r-wave__line--b{animation-duration:3.3s;animation-direction:reverse}
+@keyframes dk-r-scroll{from{transform:none}to{transform:translateX(-100px)}}
+.rd .r-stage{display:flex;align-items:center;justify-content:center}
+.rd .r-col{display:flex;flex-direction:column;gap:2.4em;width:40em}
+.rd .r-logo{width:40em;height:auto}
+.rd .r-row--lime{fill:#AEE810}
+.rd .r-row--teal{fill:#0FB5B9}
+.rd .r-letters{fill:#F7F7F7}
+.rd .r-part{transform-box:fill-box;transform-origin:50% 50%}
+.rd .scn-r[data-state] .r-c{animation:dk-r-pop .6s cubic-bezier(.3,1.6,.5,1) .35s both}
+.rd .scn-r[data-state] .r-row--teal .r-c{animation-delay:.5s}
+.rd .scn-r[data-state] .r-row--lime .r-s1{animation:dk-r-out .55s cubic-bezier(.2,.8,.2,1) .65s both}
+.rd .scn-r[data-state] .r-row--lime .r-s2{animation:dk-r-out .55s cubic-bezier(.2,.8,.2,1) .8s both}
+.rd .scn-r[data-state] .r-row--teal .r-s1{--from:60px;animation:dk-r-out .55s cubic-bezier(.2,.8,.2,1) .8s both}
+.rd .scn-r[data-state] .r-row--teal .r-s2{--from:60px;animation:dk-r-out .55s cubic-bezier(.2,.8,.2,1) .95s both}
+/* Once they are in, each row is one shape again and its slices blink through a mask (BrandReel's
+   BLINK_EDGES), so no slice keeps a lit edge where it was cut from the speaker or from its neighbour. */
+.rd .r-parts{visibility:hidden}
+.rd .scn-r[data-state] .r-parts{animation:dk-gone 2s step-end both}
+.rd .scn-r[data-state] .r-whole{animation:dk-appear .01s 2s both}
+.rd .r-m{fill:#fff}
+.rd .scn-r[data-state] .r-m--lime-s1{animation:dk-r-pulse 1.4s ease-in-out 2.4s infinite}
+.rd .scn-r[data-state] .r-m--lime-s2{animation:dk-r-pulse 1.4s ease-in-out 2.58s infinite}
+.rd .scn-r[data-state] .r-m--teal-s1{animation:dk-r-pulse 1.4s ease-in-out 2.76s infinite}
+.rd .scn-r[data-state] .r-m--teal-s2{animation:dk-r-pulse 1.4s ease-in-out 2.94s infinite}
+.rd .scn-r[data-state] .r-l{animation:dk-r-tune .7s steps(1,end) calc(1.2s + var(--i) * .04s) both}
+@keyframes dk-r-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes dk-r-out{from{opacity:0;transform:translateX(var(--from,-60px))}to{opacity:1;transform:none}}
+@keyframes dk-r-pulse{0%,100%{fill:#fff}45%{fill:#595959}}
+@keyframes dk-r-tune{0%{opacity:0}20%{opacity:.85}30%{opacity:.15}45%{opacity:1}60%{opacity:.35}75%,100%{opacity:1}}
+
+/* ---------- Branding: Camellia, white on black, then on its dark green ---------- */
+.rd .c-bg{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 44%,#0A0A0A 0%,#040404 62%,#000 100%);-webkit-mask:radial-gradient(circle closest-side,#000 82%,transparent 100%) 50% 50%/260cqmax 260cqmax no-repeat;mask:radial-gradient(circle closest-side,#000 82%,transparent 100%) 50% 50%/260cqmax 260cqmax no-repeat}
+.rd .scn-c[data-state] .c-bg{animation:dk-c-bleed 1.5s cubic-bezier(.55,0,.25,1) both}
+/* Once the logo is on, the black fills out from the middle into Camellia's dark green (2026-12-03, Petar) */
+.rd .c-fill{position:absolute;inset:0;background:#112A1F;-webkit-mask:radial-gradient(circle closest-side,#000 82%,transparent 100%) 50% 50%/0 0 no-repeat;mask:radial-gradient(circle closest-side,#000 82%,transparent 100%) 50% 50%/0 0 no-repeat}
+.rd .scn-c[data-state] .c-fill{animation:dk-c-bleed 1.7s cubic-bezier(.55,0,.25,1) 2.6s both}
+@keyframes dk-c-bleed{from{-webkit-mask-size:0 0;mask-size:0 0}to{-webkit-mask-size:260cqmax 260cqmax;mask-size:260cqmax 260cqmax}}
+.rd .c-ring{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:50%;box-shadow:0 0 0 1px rgba(242,236,225,.85);translate:-50% -50%;opacity:0}
+.rd .scn-c[data-state] .c-ring{animation:dk-c-ring 1.5s cubic-bezier(.55,0,.25,1) both}
+@keyframes dk-c-ring{0%{width:0;height:0;opacity:1}65%{opacity:.75}100%{width:236cqmax;height:236cqmax;opacity:0}}
+.rd .c-stage{display:flex;align-items:center;justify-content:center}
+.rd .c-logo{width:34em;height:auto}
+.rd .c-sprig{fill:#F2ECE1}
+.rd .c-grow{transform-box:fill-box;transform-origin:50% 50%}
+.rd .scn-c[data-state] .c-grow{animation:dk-c-grow 1.7s cubic-bezier(.45,0,.2,1) .85s both}
+@keyframes dk-c-grow{from{transform:scale(0)}to{transform:none}}
+.rd .c-letter{fill:#F2ECE1}
+.rd .scn-c[data-state] .c-letter{animation:dk-c-letter .9s cubic-bezier(.2,.8,.2,1) calc(1.7s + var(--i) * .07s) both}
+@keyframes dk-c-letter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rd .c-dot{opacity:0;fill:#F2ECE1}
+.rd .scn-c[data-state] .c-dots{animation:dk-fade .6s ease 3.9s both}
+.rd .scn-c[data-state] .c-dot{animation:dk-c-twinkle 2.4s ease-in-out calc(3.9s + var(--i) * .3s) infinite both}
+@keyframes dk-c-twinkle{0%,100%{opacity:0}14%{opacity:1}32%{opacity:0}}
+
+/* Phones: the panel is wide and short, so the drawings spread out across it. */
+@container (aspect-ratio > 5/4){
+  .rd .p-word{width:40em}
+  .rd .z-word{width:42em}
+}

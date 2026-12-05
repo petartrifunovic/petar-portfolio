@@ -1,0 +1,258 @@
+/* Provereno in the web reel (ProverenoScene), drawn from home-services: finding a service step by
+   step (ServiceSteps), each step a white card of its own rather than a screen in a phone, shot close
+   and each its own way, then the cards from its join section. One em in a card is one rem of the app
+   (16 of its px). Every rule is the finished look (the last step set back, the join cards in front of
+   it); the motion runs while the scene has a state. The seconds: 0.2 the first step rises, 1.75 Air
+   conditioning is tapped, 2.0 it lifts off and flies out, 2.55 the job swings up, 3.95 AC installation,
+   4.5 it is swiped away, 4.8 how to go on turns in, 6.1 Post the job, 6.7 the step sets back, 6.75 the
+   join cards. */
+
+.rd .pv-sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* The ground is the join section's: the app's night navy, darkening to black, lit from above */
+.rd .pv-arch{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 0%,rgba(0,113,227,.22),transparent 70%),linear-gradient(to bottom right,#030A18,#061228,#000)}
+.rd .scn-pv[data-state] .pv-arch{animation:dk-arch 1.15s both}
+.rd .pv-stage{font-family:var(--font-body),Inter,system-ui,sans-serif;line-height:1.5;color:#070F10}
+
+/* The space the cards move in, seen from a little above */
+.rd .pv-space{position:absolute;inset:0;perspective:80em;perspective-origin:50% 30%;transform-style:preserve-3d}
+
+/* A step's card: the drawer's head, the step line and its bar, then the step */
+.rd .pv-sheet{--top:2em;--pan-a:-7em;--pan-b:-1.5em;--pan-c:-13em;position:absolute;left:50%;top:var(--top);width:21em;margin-left:-10.5em;padding-bottom:1.25em;border-radius:1.25em;background:#fff;box-shadow:0 2.5em 5em -1.5em rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08);font-size:1.85em;transform-origin:50% 40%;backface-visibility:hidden}
+.rd .pv-sheet::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:#030A18;opacity:0;pointer-events:none}
+.rd .pv-sheet--1,.rd .pv-sheet--2{opacity:0}
+.rd .pv-sheet--3{opacity:.55;transform:translate3d(-3em,-1em,-7em) rotateY(16deg) rotateX(6deg)}
+.rd .pv-dhead{position:relative;padding:1.25em 3em .875em 1.25em;border-bottom:1px solid #E1E5E7}
+.rd .pv-title{display:block;font-family:var(--font-pv-heading),var(--font-body),sans-serif;font-size:1.375em;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.rd .pv-close{position:absolute;right:1.25em;top:1.4em;width:1.125em;height:1.125em;color:#626C6A}
+.rd .pv-dbody{display:flex;flex-direction:column;gap:1em;padding:1em 1.25em 0}
+.rd .pv-dbody h5{margin:0;font-family:var(--font-pv-heading),var(--font-body),sans-serif;font-size:1.125em;font-weight:700;line-height:1.5556}
+.rd .pv-progress{display:flex;flex-direction:column;gap:.5em}
+.rd .pv-progress__text{display:flex;align-items:baseline;justify-content:space-between;gap:.9231em;font-size:.8125em;line-height:1.5385}
+.rd .pv-progress__text b{min-width:0;overflow:hidden;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+.rd .pv-progress__text span{flex:none;color:#626C6A}
+.rd .pv-progress ol{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:.375em;margin:0;padding:0;list-style:none}
+.rd .pv-progress li{height:.25em;border-radius:999px;background:#E1E5E7}
+.rd .pv-progress li.pv-seg{background:#0060C2}
+
+/* Kind of work: who offers it, then the kinds */
+.rd .pv-proof{display:flex;flex-direction:column;gap:.25em;padding:.875em 1em;border-radius:1em;background:#F9F9FB}
+.rd .pv-proof__row{display:flex;align-items:center;gap:.625em}
+.rd .pv-faces{display:flex;flex:none}
+.rd .pv-faces>span{display:grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;background:#D2E5FF;box-shadow:0 0 0 2px #F9F9FB;color:#00316A;font-weight:600}
+.rd .pv-faces>span+span{margin-left:-.5em}
+.rd .pv-faces>span>span{font-size:.55em;line-height:1}
+.rd .pv-rating{display:inline-flex;align-items:center;gap:.25em;line-height:1}
+.rd .pv-rating svg{width:.875em;height:.875em;color:#F97316}
+.rd .pv-rating b{font-size:.875em;font-weight:500}
+.rd .pv-rating b span{font-size:.8571em;font-weight:400;color:#626C6A}
+.rd .pv-rating>span{font-size:.75em;color:#626C6A}
+.rd .pv-proof__count{font-size:.9375em;font-weight:600;line-height:1.3333}
+.rd .pv-proof__note{font-size:.8125em;line-height:1.5385;color:#626C6A}
+
+/* A choice: tapped, it takes the app's blue and its radio fills */
+.rd .pv-choices{display:flex;flex-direction:column;gap:.625em}
+.rd .pv-choice{position:relative;display:flex;align-items:flex-start;gap:.75em;padding:1em;border:1.5px solid #E1E5E7;border-radius:1em;background:#fff}
+.rd .pv-choice--pick{border-color:#0060C2;background:#EDF5FF}
+.rd .pv-choice__text{display:flex;flex:1;flex-direction:column;gap:.25em;min-width:0}
+.rd .pv-choice__label{font-size:.9375em;font-weight:600;line-height:1.3333}
+.rd .pv-choice__note{font-size:.8125em;line-height:1.45;color:#626C6A}
+.rd .pv-radio{position:relative;flex:none;width:1.25em;height:1.25em;margin-top:1px;border:1px solid #E1E5E7;border-radius:50%;background:#F9F9FB}
+.rd .pv-radio::after{content:"";position:absolute;left:50%;top:50%;width:.875em;height:.875em;margin:-.4375em 0 0 -.4375em;border-radius:50%;background:#0071E3;transform:scale(0)}
+.rd .pv-choice--pick .pv-radio{border-color:#0071E3}
+.rd .pv-choice--pick .pv-radio::after{transform:none}
+.rd .scn-pv[data-state] .pv-choice--pick{animation:pv-pick .15s ease var(--t) both}
+.rd .scn-pv[data-state] .pv-choice--pick .pv-radio{animation:pv-radio .15s ease var(--t) both}
+.rd .scn-pv[data-state] .pv-choice--pick .pv-radio::after{animation:pv-dot .15s ease var(--t) both}
+@keyframes pv-pick{from{border-color:#E1E5E7;background-color:#fff}}
+@keyframes pv-radio{from{border-color:#E1E5E7}}
+@keyframes pv-dot{from{transform:scale(0)}}
+
+/* How to go on: the job chosen, then the two ways */
+.rd .pv-strip{display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:.625em .875em;border-radius:.75em;background:#F9F9FB}
+.rd .pv-strip span{min-width:0;font-size:.8125em;line-height:1.5385;color:#34403D}
+.rd .pv-strip b{flex:none;font-size:.8125em;font-weight:600;color:#004FA2}
+.rd .pv-ways{display:flex;flex-direction:column;gap:.75em}
+.rd .pv-way{position:relative;display:flex;flex-direction:column;gap:.625em;padding:1em;border:1.5px solid #E1E5E7;border-radius:1em;background:#fff}
+.rd .pv-way--tap{border-color:#79B2FF}
+/* Tapped, Post the job lifts well clear of the card and out past its right edge (2026-12-04, Petar) */
+.rd .pv-way--tap{z-index:2;box-shadow:0 1.5em 3em -1em rgba(0,49,106,.5);transform:translate(2.6em,-.5em) scale(1.34) rotate(-2deg)}
+.rd .scn-pv[data-state] .pv-way--tap{animation:pv-way .3s ease 6.2s both,pv-way-lift .6s cubic-bezier(.2,.8,.2,1) 6.3s both}
+@keyframes pv-way-lift{from{box-shadow:0 0 0 rgba(0,49,106,0);transform:none}}
+@keyframes pv-way{from{border-color:#E1E5E7}}
+.rd .pv-way__top{display:flex;align-items:center;gap:.75em}
+.rd .pv-way__ic{display:grid;place-items:center;flex:none;width:2.75em;height:2.75em;border-radius:.75em;background:#EDF5FF;color:#0071E3}
+.rd .pv-way__ic svg{width:1.375em;height:1.375em}
+.rd .pv-way__ic--post svg{width:1.25em;height:1.25em}
+.rd .pv-way__top b{flex:1;font-weight:600}
+.rd .pv-way__go{flex:none;width:1em;height:1em;color:#626C6A}
+.rd .pv-way__body{font-size:.875em;line-height:1.4286;color:#34403D;text-wrap:balance}
+.rd .pv-way__count{padding-top:.7692em;border-top:1px solid #E1E5E7;font-size:.8125em;color:#626C6A}
+
+
+/* A finger on the glass */
+.rd .pv-touch{position:absolute;z-index:3;width:2.75em;height:2.75em;margin:-1.375em 0 0 -1.375em;border-radius:50%;background:rgba(7,15,16,.2);box-shadow:0 0 0 .1875em rgba(255,255,255,.6);opacity:0;pointer-events:none}
+.rd .scn-pv[data-state] .pv-touch{animation:pv-touch .65s ease-out var(--t) both}
+@keyframes pv-touch{0%{opacity:0;transform:scale(.55)}18%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
+
+
+/* The join cards: frosted glass, tilted, each held at one corner, in front of the last step */
+.rd .pv-cards{position:absolute;inset:0;font-size:1.75em;perspective:60em;transform-style:preserve-3d}
+.rd .pv-orbit{position:absolute;inset:0;transform-style:preserve-3d}
+.rd .pv-card{position:absolute;display:flex;border-radius:1em;background:linear-gradient(to bottom right,rgba(255,255,255,.85),rgba(255,255,255,.75),rgba(255,255,255,.6));box-shadow:0 1.25em 2.5em -.875em rgba(0,37,83,.55);-webkit-backdrop-filter:blur(1.5em) saturate(1.5);backdrop-filter:blur(1.5em) saturate(1.5);color:#070F10;white-space:nowrap}
+.rd .pv-card--offer{left:1em;top:7em;flex-direction:column;gap:.5em;padding:.75em;rotate:-3deg;transform-origin:0 0}
+.rd .pv-card--accepted{right:1em;top:17.5em;align-items:center;gap:.625em;padding:.625em 1em .625em .625em;rotate:3deg;transform-origin:100% 0;background:linear-gradient(to bottom right,rgba(237,245,255,.75),rgba(237,245,255,.6),rgba(210,229,255,.45))}
+.rd .pv-card--review{left:1.5em;top:21.4em;flex-direction:column;gap:.75em;width:14em;padding:.75em;rotate:-2deg}
+
+.rd .pv-badges{display:flex;align-items:center;gap:.25em;padding-right:2.5em}
+.rd .pv-badge{display:flex;align-items:center;gap:.25em;padding:0 .375em;border-radius:999px}
+.rd .pv-badge>span{font-size:.6em;font-weight:500;line-height:1.6667}
+.rd .pv-badge svg{flex:none;translate:0 -.03125em}
+.rd .pv-badge--verified{background:#D2E5FF;color:#00316A}
+.rd .pv-badge--verified svg{width:.75em;height:.75em}
+.rd .pv-badge--guarantee{background:#FFF6C7;color:#694800}
+.rd .pv-badge--guarantee svg{width:.6875em;height:.6875em}
+
+.rd .pv-save{position:absolute;right:.625em;top:.625em;display:grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;background:#EDEEF0}
+.rd .pv-save__ring{position:absolute;inset:0;border:.125em solid #FFD60A;border-radius:50%;opacity:0}
+.rd .pv-save>svg{grid-area:1/1;width:.9375em;height:.9375em}
+.rd .pv-save__off{color:#6E7174}
+.rd .pv-save__on{color:#8C6300;opacity:0}
+
+.rd .pv-who{display:flex;align-items:center;gap:.75em}
+.rd .pv-av{display:grid;place-items:center;flex:none;border-radius:50%;font-weight:700}
+.rd .pv-av--mj{width:2.75em;height:2.75em;background:#D2E5FF;color:#003F83}
+.rd .pv-av--mj span{font-size:.875em}
+.rd .pv-who__text{display:flex;flex-direction:column;gap:.125em;padding-right:1.25em}
+.rd .pv-who__name{font-size:.9375em;font-weight:600;line-height:1.3333}
+.rd .pv-price{font-size:.8125em;font-weight:500;line-height:1.2308;color:#003F83;transform-origin:0 50%}
+.rd .pv-meta{display:flex;align-items:center;gap:.9231em;font-size:.8125em;line-height:1.2308}
+.rd .pv-meta>span{display:flex;align-items:center;gap:.3077em}
+.rd .pv-meta svg{flex:none;width:1em;height:1em}
+.rd .pv-meta b{font-weight:600}
+.rd .pv-meta__star{color:#F97316}
+.rd .pv-meta__muted{color:#626C6A}
+.rd .pv-meta__city{color:#34403D}
+.rd .pv-meta__pin{color:#0071E3}
+
+.rd .pv-hand{display:grid;place-items:center;flex:none;width:2.25em;height:2.25em;border-radius:.75em;background:rgba(210,229,255,.8);color:#003F83}
+.rd .pv-hand svg{width:1.125em;height:1.125em}
+.rd .pv-acc{display:flex;flex-direction:column}
+.rd .pv-acc b{font-size:.875em;font-weight:600;line-height:1.4286}
+.rd .pv-acc span{font-size:.75em;font-weight:500;line-height:1.3333;color:#003F83}
+
+.rd .pv-rev{display:flex;align-items:center;gap:.625em}
+.rd .pv-av--ap{width:2.25em;height:2.25em;background:#FFF6C7;color:#8C6300}
+.rd .pv-av--ap span{font-size:.75em}
+.rd .pv-rev__text{display:flex;flex-direction:column;gap:.25em}
+.rd .pv-rev__text b{font-size:.875em;font-weight:600;line-height:1.1429}
+.rd .pv-stars{display:flex;align-items:center;gap:.125em;color:#FFCC00}
+.rd .pv-star{width:.8125em;height:.8125em}
+.rd .pv-lines{display:flex;flex-direction:column;gap:.375em}
+.rd .pv-lines span{display:block;height:.5em;border-radius:999px;background:#D2E5FF;transform-origin:0 50%}
+.rd .pv-lines span:nth-child(2){width:80%}
+.rd .pv-lines span:nth-child(3){width:60%}
+
+
+/* The motion: each step is shot its own way.
+   One. The step rises out of the depth, tilted back, and stands; the camera pushes in on the kinds,
+   Air conditioning is tapped, lifts off the card and flies out through the screen while the card
+   falls back into the dark. */
+.rd .scn-pv[data-state] .pv-sheet--1{animation:pv-one 2.8s .2s both}
+@keyframes pv-one{
+  0%{opacity:0;transform:translate3d(0,8em,-26em) rotateY(0deg) rotateX(40deg);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  10%{opacity:1}
+  30%{transform:translate3d(0,0,0) rotateY(-9deg) rotateX(9deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  50%,64%{transform:translate3d(0,var(--pan-a),7em) rotateY(-14deg) rotateX(10deg);animation-timing-function:cubic-bezier(.5,0,.3,1)}
+  90%{opacity:1}
+  100%{opacity:0;transform:translate3d(0,var(--pan-a),-16em) rotateY(-6deg) rotateX(16deg)}
+}
+.rd .scn-pv[data-state] .pv-sheet--1::after{animation:pv-dim .7s ease 2s both}
+@keyframes pv-dim{from{opacity:0}to{opacity:.72}}
+.rd .pv-choice--lift{z-index:2}
+.rd .scn-pv[data-state] .pv-choice--lift{animation:pv-pick .15s ease 1.85s both,pv-lift 1s 2s both}
+@keyframes pv-lift{
+  0%{opacity:1;transform:none;box-shadow:0 0 0 rgba(0,49,106,0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  35%{opacity:1;transform:translateY(-.6em) scale(1.32) rotate(-2.5deg);box-shadow:0 1.5em 3em -1em rgba(0,49,106,.55);animation-timing-function:cubic-bezier(.6,0,.9,.4)}
+  80%{opacity:1}
+  100%{opacity:0;transform:translateY(-1em) scale(4.6) rotate(-4deg);box-shadow:0 1.5em 3em -1em rgba(0,49,106,0)}
+}
+
+/* Two. The job lies on the table and swings up to face you, the camera drifts down the list, AC
+   installation is tapped and the card is swiped away to the left. */
+.rd .scn-pv[data-state] .pv-sheet--2{animation:pv-two 2.6s 2.55s both}
+@keyframes pv-two{
+  0%{opacity:0;transform:translate3d(0,10em,-8em) rotateY(0deg) rotateX(62deg) rotateZ(-12deg);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  10%{opacity:1}
+  35%{transform:translate3d(0,var(--pan-b),2em) rotateY(12deg) rotateX(8deg) rotateZ(0deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  72%{transform:translate3d(0,calc(var(--pan-b) - 1.5em),6em) rotateY(16deg) rotateX(6deg) rotateZ(0deg);animation-timing-function:cubic-bezier(.55,0,.75,.3)}
+  88%{opacity:1}
+  100%{opacity:0;transform:translate3d(-30em,calc(var(--pan-b) - 1.5em),-6em) rotateY(-80deg) rotateX(0deg) rotateZ(0deg)}
+}
+
+/* Three. How to go on turns in from the right like a page, the camera pushes in on the two ways,
+   Post the job is tapped and lifts, and the card sets back to make room. */
+.rd .scn-pv[data-state] .pv-sheet--3{animation:pv-three 2.8s 4.8s both}
+@keyframes pv-three{
+  0%{opacity:0;transform:translate3d(30em,0,-6em) rotateY(75deg) rotateX(0deg);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  8%{opacity:1}
+  25%{transform:translate3d(0,0,0) rotateY(-10deg) rotateX(7deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  40%,68%{opacity:1;transform:translate3d(0,var(--pan-c),7em) rotateY(-15deg) rotateX(9deg);animation-timing-function:cubic-bezier(.45,0,.2,1)}
+  100%{opacity:.55;transform:translate3d(-3em,-1em,-7em) rotateY(16deg) rotateX(6deg)}
+}
+
+/* The step's new segment of the bar fills as the card lands */
+.rd .pv-sheet--2{--in:2.55s}
+.rd .pv-sheet--3{--in:4.8s}
+.rd .scn-pv[data-state] .pv-seg--new{animation:pv-seg .4s ease calc(var(--in) + .9s) both}
+@keyframes pv-seg{from{background:#E1E5E7}}
+
+/* Four. The join cards fly in out of the depth from three sides as the camera orbits round them,
+   then come alive: the offer is saved and its price lights, the hands shake, the review's stars
+   light one by one and its lines are written */
+.rd .scn-pv[data-state] .pv-orbit{animation:pv-orbit 2.4s cubic-bezier(.2,.7,.2,1) 6.75s both}
+@keyframes pv-orbit{from{transform:rotateY(-30deg) rotateX(8deg)}to{transform:none}}
+.rd .scn-pv[data-state] .pv-card{animation:pv-zoom 1s cubic-bezier(.16,1,.3,1) var(--z) both}
+.rd .pv-card--offer{--z:6.85s;--zx:-14em;--zy:-3em}
+.rd .pv-card--accepted{--z:7.2s;--zx:14em;--zy:1em}
+.rd .pv-card--review{--z:7.55s;--zx:-4em;--zy:10em}
+@keyframes pv-zoom{
+  from{opacity:0;transform:translate3d(var(--zx),var(--zy),-30em) rotateX(24deg) scale(.8)}
+  40%{opacity:1}
+  to{opacity:1;transform:none}
+}
+.rd .pv-save{background:#FFF6C7}
+.rd .pv-save__off{opacity:0}
+.rd .pv-save__on{opacity:1}
+.rd .pv-star{color:#F97316}
+.rd .scn-pv[data-state] .pv-save{animation:pv-press .55s ease 8.3s both}
+.rd .scn-pv[data-state] .pv-save__ring{animation:pv-ring .8s ease-out 8.4s both}
+.rd .scn-pv[data-state] .pv-save__off{animation:pv-off .2s ease 8.45s both}
+.rd .scn-pv[data-state] .pv-save__on{animation:pv-on .4s cubic-bezier(.3,1.6,.5,1) 8.45s both}
+.rd .scn-pv[data-state] .pv-price{animation:pv-price .7s ease-in-out 8.8s both}
+.rd .scn-pv[data-state] .pv-card--accepted .pv-hand{animation:pv-shake .5s ease-in-out 8.6s both}
+.rd .scn-pv[data-state] .pv-star{animation:pv-star .4s ease-out calc(9.15s + var(--s,0) * .1s) both}
+.rd .pv-star:nth-child(2){--s:1}
+.rd .pv-star:nth-child(3){--s:2}
+.rd .pv-star:nth-child(4){--s:3}
+.rd .pv-star:nth-child(5){--s:4}
+.rd .scn-pv[data-state] .pv-lines span{animation:pv-write .45s ease-out calc(9.7s + var(--i) * .22s) both}
+@keyframes pv-press{0%{transform:scale(1);background-color:#EDEEF0}30%{transform:scale(.8);background-color:#EDEEF0}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes pv-ring{from{opacity:.7;transform:scale(.9)}to{opacity:0;transform:scale(1.9)}}
+@keyframes pv-off{from{opacity:1}to{opacity:0}}
+@keyframes pv-on{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes pv-price{0%,100%{transform:scale(1);color:#003F83;text-shadow:none}45%{transform:scale(1.08);color:#0060C2;text-shadow:0 0 1.0769em rgba(67,146,249,.7)}}
+@keyframes pv-shake{0%,100%{transform:none}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes pv-star{from{color:#DEE0E2;transform:scale(.85)}50%{color:#F97316;transform:scale(1.45)}to{color:#F97316;transform:none}}
+@keyframes pv-write{from{transform:scaleX(0)}}
+
+/* A wide panel (phones): the step cards larger and higher, running off the bottom, the camera
+   travelling further down each; the join cards larger again, inside the frame */
+@container (aspect-ratio > 5/4){
+  .rd .pv-sheet{--top:1.2em;--pan-a:-10em;--pan-b:-3em;--pan-c:-16em;font-size:2.2em}
+  .rd .pv-cards{font-size:1.9em}
+  .rd .pv-card--offer{left:1em;top:2.4em}
+  .rd .pv-card--accepted{right:1em;top:8.4em}
+  .rd .pv-card--review{left:calc(2.2em + 40px);top:12.4em}
+  .rd .pv-way--tap{transform:translate(2.2em,-1.4em) scale(1.4) rotate(-2deg)}
+}

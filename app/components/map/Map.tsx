@@ -6,7 +6,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? '';
 
-export default function Map() {
+export default function Map({ className = 'h-105' }: { className?: string }) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const [unavailable, setUnavailable] = useState(!MAPBOX_TOKEN);
@@ -68,13 +68,14 @@ export default function Map() {
   }, []);
 
   return (
-    <div className='relative'>
-      <div className='absolute z-20 left-0 bottom-0 bg-black/30 backdrop-blur py-2 px-2 rounded text-sm text-primary-50 shadow w-full flex justify-between border-t border-border/20 dark:border-border'>
-        <span>Address</span> <span>Belgrade, Serbia</span>
+    <div className={`relative ${className}`}>
+      <div className='absolute bottom-4 left-4 z-20 flex items-center gap-2 rounded-full bg-ink/75 px-4 py-2 text-sm text-paper backdrop-blur'>
+        <span className='h-2 w-2 rounded-full bg-yellow' aria-hidden='true' />
+        <span className='text-paper/60'>Address</span> Belgrade, Serbia
       </div>
-      <div ref={mapContainerRef} className='h-[420px] w-full overflow-hidden bg-black/80' />
+      <div ref={mapContainerRef} className='h-full w-full overflow-hidden bg-ink' />
       {unavailable && (
-        <div className='absolute inset-0 z-10 flex items-center justify-center px-6 text-center text-sm text-primary-50'>
+        <div className='absolute inset-0 z-10 flex items-center justify-center px-6 text-center text-sm text-paper'>
           {process.env.NODE_ENV === 'production'
             ? 'Belgrade, Serbia'
             : 'Map unavailable. Set NEXT_PUBLIC_MAPBOX_TOKEN in .env.local.'}

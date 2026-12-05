@@ -1,4 +1,4 @@
-import { Article, ArticlesResult, HeroImage } from '../types/article';
+import { Article, ArticlesResult, DocNode, FullArticle, HeroImage } from '../types/article';
 
 const API_BASE =
   process.env.CORALS_API_URL?.trim() || 'https://api.corals.studio';
@@ -124,3 +124,41 @@ export const getArticles = async (
     return { articles: [], total: 0, error: message };
   }
 };
+
+const isDocNode = (raw: unknown): raw is DocNode =>
+  !!raw && typeof raw === 'object' && typeof (raw as DocNode).type === 'string';
+
+/**
+ * The articles with their bodies, for reading on the page: one request per article, cached like
+ * the list. An article whose body cannot be loaded keeps its place, with a null body.
+ */
+export const getFullArticles = async (articles: Article[]): Promise<FullArticle[]> =>
+  Promise.all(
+    articles.map(async (article) => {
+      const url = `${API_BASE}/api/v1/articles/slug/${encodeURIComponent(article.slug)}`;
+
+      try {
+        const res = await fetch(url, {
+          next: { revalidate: REVALIDATE_SECONDS },
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        });
+
+        if (!res.ok) {
+          throw new Error(`Corals API responded with ${res.status} ${res.statusText}`);
+        }
+
+        const json = await res.json();
+        const raw = json?.data?.article ?? json?.data ?? json;
+        const body = (raw as Record<string, unknown>)?.body;
+
+        return { ...article, body: isDocNode(body) ? body : null };
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Unknown error';
+
+        console.error(`[journal] Failed to load "${article.slug}":`, message);
+
+        return { ...article, body: null };
+      }
+    }),
+  );

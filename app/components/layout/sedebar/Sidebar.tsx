@@ -12,7 +12,7 @@ const Sidebar = () => {
       <Card
         className='sticky top-4 h-max flex flex-col items-center text-center'
       >
-        <Theme className='absolute right-4 top-4' />
+        <Theme className='absolute right-6 top-6' />
         <Image
           width={100}
           height={100}
@@ -29,7 +29,7 @@ const Sidebar = () => {
           >
             Petar Trifunovic
           </Heading>
-          <div className='mx-auto h-0.5 w-8 bg-accent rounded-full'>
+          <div className='mx-auto h-0.5 w-8 bg-primary rounded-full'>
             &nbsp;
           </div>
           <Heading level={4} className='text-sm mb-4'>

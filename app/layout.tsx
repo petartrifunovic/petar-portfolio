@@ -1,22 +1,21 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 import { SITE_URL } from './utils/site';
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+import CursorDot from './components/site/CursorDot';
+import PageTransition from './components/site/PageTransition';
+import SmoothScroll from './components/site/SmoothScroll';
+import {
+  fontDisplay,
+  fontFamily,
+  fontName,
+  fontSign,
+} from './components/typography/fonts/Fonts';
 
 const siteUrl = SITE_URL;
 
 const description =
-  'Portfolio of Petar Trifunovic, Full-Stack Developer and UI/UX Designer with 15+ years of experience building web applications from start to finish.';
+  'Petar Trifunovic, full-stack developer and UI/UX designer in Belgrade with 15+ years of experience: React, Next.js, TypeScript and Node.js, from design to deployment.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,18 +54,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' suppressHydrationWarning>
+    // The font variables sit on <html>, where Tailwind's --font-sans and --font-display read them.
+    <html
+      lang='en'
+      suppressHydrationWarning
+      className={`${fontFamily.variable} ${fontDisplay.variable} ${fontName.variable} ${fontSign.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
       </head>
-      <body
-        suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body suppressHydrationWarning className='font-sans antialiased'>
+        <a className='skip-link' href='#main'>
+          Skip to content
+        </a>
         {children}
+        <SmoothScroll />
+        <PageTransition />
+        <CursorDot />
       </body>
     </html>
   );

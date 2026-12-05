@@ -5,6 +5,8 @@ interface CardProps {
   className?: string;
   inset?: 'default' | 'none';
   variant?: 'default' | 'accent' | 'primary';
+  /** Every card carries one oversized corner, top right. */
+  corner?: 'none' | 'sm' | 'md' | 'lg';
   elevate?: boolean;
   style?: React.CSSProperties;
 }
@@ -14,6 +16,7 @@ const Card = ({
   className = '',
   inset = 'default',
   variant = 'default',
+  corner = 'md',
   elevate = true,
   style,
 }: CardProps) => {
@@ -23,18 +26,26 @@ const Card = ({
   };
 
   const variants = {
-    default: 'bg-card',
+    default: 'glass',
     accent: 'bg-accent-500',
     primary: 'bg-primary-500',
+  };
+
+  const corners = {
+    none: 'rounded-2xl',
+    sm: 'rounded-xl rounded-tr-(--corner-sm)',
+    md: 'rounded-2xl rounded-tr-(--corner-md)',
+    lg: 'rounded-2xl rounded-tr-(--corner-lg)',
   };
 
   return (
     <div
       style={style}
       className={cn(
-        'rounded-xl transition duration-200 ease-in-out',
+        'transition duration-200 ease-in-out',
         elevate && 'elevate',
         variants[variant],
+        corners[corner],
         insets[inset],
         className,
       )}

@@ -14,7 +14,7 @@ type SocialProps = {
   iconClassName?: string;
 };
 
-const defaultSocials: SocialItem[] = [
+export const socials: SocialItem[] = [
   {
     name: 'linkedin',
     href: 'https://www.linkedin.com/in/petar-trifunovic-09b83279/',
@@ -42,7 +42,7 @@ const defaultSocials: SocialItem[] = [
 ];
 
 const Social = ({
-  items = defaultSocials,
+  items = socials,
   className = '',
   iconClassName = 'bg-primary',
 }: SocialProps) => {

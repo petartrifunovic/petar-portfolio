@@ -98,7 +98,7 @@ const JournalSection = async () => {
 
                 <div className='grid grid-cols-[max-content_1fr] gap-4'>
                   <div className='flex min-w-8 flex-col items-center justify-start'>
-                    <div className='bg-primary flex h-8 w-8 items-center justify-center text-sm font-medium text-primary-50'>
+                    <div className='bg-primary flex h-8 w-8 items-center justify-center text-sm font-medium text-primary-50 dark:text-primary-950'>
                       {day}
                     </div>
                     <div className='bg-card flex h-8 w-8 items-center justify-center border border-border text-xs'>

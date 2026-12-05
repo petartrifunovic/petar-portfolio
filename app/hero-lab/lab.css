@@ -1,0 +1,496 @@
+/* Hero layouts preview (/hero-lab): not part of the site. Sized for a desktop screen. */
+
+.lab {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+}
+
+.lab + .lab {
+  border-top: 1px solid var(--line);
+}
+
+.lab__frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 28px;
+  padding-bottom: clamp(22px, 4vh, 40px);
+}
+
+/* ---------- The header line, with the variant's name in the middle ---------- */
+
+.lab-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.lab-top__tag {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--title));
+}
+
+.lab-top__tag u {
+  text-underline-offset: 4px;
+}
+
+.lab-top__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 18px 6px 6px;
+  border-radius: 999px;
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 14px 30px -16px rgb(3 20 28 / 0.55);
+}
+
+.lab-top__chip b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(var(--green));
+  color: rgb(var(--ink));
+}
+
+.lab-top__chip span {
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.lab-top__chip span::before {
+  content: '- ';
+}
+
+.lab-top__menu {
+  display: grid;
+  justify-self: end;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid rgb(var(--title));
+  border-radius: 50%;
+  color: rgb(var(--title));
+}
+
+/* ---------- Shared pieces ---------- */
+
+.lab-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: rgb(var(--ink));
+}
+
+.lab-photo img {
+  filter: grayscale(1) contrast(1.06);
+}
+
+.lab-side {
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.55;
+  color: rgb(var(--text));
+  text-wrap: pretty;
+}
+
+.lab-side b {
+  font-weight: 600;
+  color: rgb(var(--title));
+}
+
+.lab-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: clamp(24px, 3vw, 52px);
+  row-gap: 20px;
+  padding-top: clamp(18px, 3vh, 30px);
+  border-top: 1px solid var(--line);
+}
+
+/* Every name in Anton, the full stop in green */
+.lab-a__name,
+.lab-b__name,
+.lab-c__name,
+.lab-d__name,
+.lab-e__name {
+  font-family: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: rgb(var(--title));
+}
+
+.lab-a__name i,
+.lab-c__name i,
+.lab-e__name i {
+  font-style: normal;
+  color: rgb(var(--green));
+}
+
+/* ---------- A: Plakat ---------- */
+
+.lab-a__upper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, min(30vw, 32svh), 460px);
+  column-gap: clamp(32px, 6vw, 120px);
+  align-items: end;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.lab-a__words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  max-width: 640px;
+}
+
+.lab-a__lead {
+  margin: 0;
+  font-size: clamp(34px, 3.6vw, 56px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: rgb(var(--title));
+  text-wrap: balance;
+}
+
+.lab-a__photo {
+  aspect-ratio: 4 / 5;
+  border-top-right-radius: clamp(56px, 6vw, 100px);
+}
+
+.lab-a__name {
+  container-type: inline-size;
+  margin: clamp(22px, 3.4vh, 40px) 0 clamp(16px, 2.6vh, 28px);
+  line-height: 0.86;
+}
+
+.lab-a__name span {
+  display: block;
+  font-size: calc(100cqw / 6.86);
+  white-space: nowrap;
+}
+
+/* ---------- B: Preklop ---------- */
+
+/* The words top left; the portrait on the right, down to the foot of the name */
+.lab-b__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  grid-template-rows: 1fr auto;
+  margin-block: auto;
+  padding-block: 24px 28px;
+}
+
+.lab-b__words {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1;
+  flex-direction: column;
+  align-self: center;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 640px;
+  padding: 16px 32px 16px 0;
+}
+
+/* The place goes to the top: the surname runs across the bottom */
+.lab-b__photo .hero__place {
+  top: 16px;
+  bottom: auto;
+}
+
+.lab-b__photo {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  min-height: clamp(380px, 64vh, 680px);
+  border-top-right-radius: clamp(72px, 8vw, 140px);
+}
+
+/*
+  The first name on the left, the surname flush right across the foot of the portrait. White
+  with a difference blend: near black over the paper, light over the dark shirt.
+*/
+.lab-b__name {
+  container-type: inline-size;
+  position: relative;
+  z-index: 2;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  line-height: 0.88;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.lab-b__name span {
+  display: block;
+  font-size: calc(100cqw / 6.2);
+  white-space: nowrap;
+}
+
+.lab-b__name span + span {
+  text-align: right;
+}
+
+.lab-b__role {
+  margin: 0;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: rgb(var(--title));
+}
+
+/* ---------- C: Podeljen ekran ---------- */
+
+.lab-c {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.lab-c__photo {
+  min-height: 100svh;
+  border-top-right-radius: clamp(90px, 11vw, 200px);
+}
+
+.lab-c__side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 28px var(--gx) clamp(22px, 4vh, 40px) clamp(32px, 4.5vw, 80px);
+}
+
+.lab-c .lab-side {
+  max-width: 36em;
+}
+
+.lab-c__body {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  margin-block: auto;
+  padding-block: 32px;
+}
+
+.lab-c__name {
+  margin: 4px 0 0;
+  line-height: 0.92;
+}
+
+.lab-c__name span {
+  display: block;
+  font-size: calc(100cqw / 4.37);
+  white-space: nowrap;
+}
+
+.lab-c__role {
+  margin: 0;
+  font-size: clamp(22px, 2.1vw, 32px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: rgb(var(--title));
+}
+
+.lab-c__founder {
+  margin-top: 18px;
+}
+
+/* ---------- D: Rečenica ---------- */
+
+.lab-d__body {
+  margin-block: auto;
+  padding-block: 40px;
+}
+
+.lab-d__line {
+  max-width: 15.5em;
+  margin: 0;
+  font-size: clamp(40px, 5.4vw, 84px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  color: rgb(var(--title));
+}
+
+/* The name in Anton inside the sentence; its capitals stand a little taller than the rest */
+.lab-d__name {
+  letter-spacing: 0;
+}
+
+.lab-d__face {
+  position: relative;
+  display: inline-block;
+  width: 1.7em;
+  height: 0.84em;
+  margin: 0 0.1em 0 0.18em;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--ink));
+  vertical-align: -0.08em;
+}
+
+.lab-d__face img {
+  filter: grayscale(1) contrast(1.06);
+}
+
+.lab-d__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-top: clamp(28px, 5vh, 56px);
+}
+
+.lab-d__row .lab-side {
+  max-width: 30em;
+}
+
+/* ---------- E: Bento ---------- */
+
+/* On a tall screen the cards stop at 860px and sit in the middle */
+.lab-e .lab-top {
+  margin-bottom: 24px;
+}
+
+.lab-e__grid {
+  display: grid;
+  flex: 1 1 0px;
+  max-height: 860px;
+  margin-block: auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+.lab-e__card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(20px, 2.2vw, 32px);
+}
+
+.lab-e__hello {
+  container-type: inline-size;
+  grid-row: 1;
+  grid-column: 1 / 9;
+  justify-content: flex-end;
+}
+
+.lab-e__name {
+  margin: 0;
+  line-height: 0.9;
+}
+
+.lab-e__name span {
+  display: block;
+  font-size: calc(100cqw / 4.37);
+  white-space: nowrap;
+}
+
+.lab-e__role {
+  margin: 16px 0 0;
+  font-size: clamp(20px, 1.9vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: rgb(var(--title));
+}
+
+.lab-e__photo {
+  grid-row: 1 / 3;
+  grid-column: 9 / 13;
+}
+
+.lab-e__intro {
+  grid-row: 2;
+  grid-column: 1 / 5;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.lab-e__stats {
+  grid-row: 2;
+  grid-column: 5 / 7;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.lab-e__links {
+  grid-row: 2;
+  grid-column: 7 / 9;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ---------- Narrow screens: everything in one column ---------- */
+
+@media (max-width: 900px) {
+  .lab-top {
+    grid-template-columns: 1fr auto;
+  }
+
+  .lab-top__chip {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .lab-top__chip span {
+    display: none;
+  }
+
+  .lab-a__upper,
+  .lab-b__stage,
+  .lab-c,
+  .lab-e__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .lab-a__upper {
+    row-gap: 28px;
+  }
+
+  .lab-b__photo,
+  .lab-b__name,
+  .lab-b__words,
+  .lab-e__card,
+  .lab-e__photo {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .lab-b__photo,
+  .lab-e__photo {
+    min-height: 360px;
+  }
+
+  .lab-c__photo {
+    min-height: 60svh;
+  }
+}

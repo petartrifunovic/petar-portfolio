@@ -1,0 +1,209 @@
+'use client';
+
+import { Fragment, useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { ArrowRight } from './icons';
+import { SERVICES } from './services';
+
+/*
+  The services, as Möbius lays out its own: on the left a column that stays on screen while the
+  section goes by, with the title at the top and a way to get in touch at the foot; on the right
+  one row per service, a pale letter, one sentence in big bold type and the parts of the work in
+  grey pills. Each sentence comes up word by word, every word out of its own slot, once it is
+  well on screen, and the pills slide in one by one as they reach it, by turns from the left
+  and from the right. The rows keep the ids the rest of the site links to.
+  Under the title the names of the four services, each with an upright line in the margin at its
+  left that fills downward as its row is read (--fill, from 0 to 1 with the scroll; the ones read stay full), the one being
+  read darker and with its letter in green, so the reader always knows where they are; a name
+  leads to its row.
+  On a narrow screen, where the column does not stay, each row shows its name over its sentence
+  instead, and the way to get in touch is a word at the end of the line before it.
+*/
+
+// The sentence of a service, each word in a slot of its own that it rises out of
+const Say = ({ text }: { text: string }) => {
+  const words = text.split(' ');
+  return (
+    <p className='offer__say' data-say>
+      {words.map((word, index) => (
+        <Fragment key={index}>
+          <span className='offer__slot'>
+            <span
+              className='offer__w'
+              style={{ '--i': index } as CSSProperties}
+            >
+              {word}
+            </span>
+          </span>
+          {index < words.length - 1 && ' '}
+        </Fragment>
+      ))}
+    </p>
+  );
+};
+
+// A row is the one being read once its top has come up past this share of the screen
+const READING = 0.45;
+
+const Offer = () => {
+  const ref = useRef<HTMLElement>(null);
+  const [current, setCurrent] = useState(0);
+
+  // Which row is being read: the last one whose top has come up past the reading line; and how
+  // much of each has gone past it, for the line under its name
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const rows = [...root.querySelectorAll<HTMLElement>('.offer__row')];
+    const names = [...root.querySelectorAll<HTMLElement>('.offer__toc li')];
+    let frame = 0;
+    const spy = () => {
+      frame = 0;
+      const line = window.innerHeight * READING;
+      let index = 0;
+      rows.forEach((row, i) => {
+        const box = row.getBoundingClientRect();
+        if (box.top <= line) index = i;
+        const fill = Math.min(1, Math.max(0, (line - box.top) / box.height));
+        names[i]?.style.setProperty('--fill', fill.toFixed(3));
+      });
+      setCurrent(index);
+    };
+    const ask = () => {
+      if (!frame) frame = requestAnimationFrame(spy);
+    };
+    ask();
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', ask);
+      window.removeEventListener('resize', ask);
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // A sentence comes up once its top is a little way above the foot of the screen
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-in');
+          seen.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    for (const say of root.querySelectorAll<HTMLElement>('[data-say]')) {
+      say.classList.add('is-armed');
+      seen.observe(say);
+    }
+
+    // A pill below the screen slides in once it reaches the foot of it; the ones that arrive
+    // together, as the pills of a line do, come one after another
+    const pills = new IntersectionObserver(
+      (entries) => {
+        let wait = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const pill = entry.target as HTMLElement;
+          pill.style.setProperty('--wait', `${wait * 0.09}s`);
+          pill.classList.add('is-in');
+          pills.unobserve(pill);
+          wait += 1;
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    for (const pill of root.querySelectorAll<HTMLElement>('.offer__parts li')) {
+      if (pill.getBoundingClientRect().top <= window.innerHeight) continue;
+      pill.classList.add('is-armed');
+      pills.observe(pill);
+    }
+    return () => {
+      seen.disconnect();
+      pills.disconnect();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={ref}
+      id='services'
+      className='offer light'
+      aria-labelledby='services-title'
+    >
+      <div className='offer__side'>
+        <div className='offer__head'>
+          <h2 id='services-title' className='offer__label'>
+            Skills
+          </h2>
+          <ol className='offer__toc' aria-label='The skills in this section'>
+            {SERVICES.map((service, index) => (
+              <li key={service.id}>
+                <a
+                  href={`#${service.id}`}
+                  aria-current={index === current ? 'true' : undefined}
+                >
+                  <span className='offer__toc-mark' aria-hidden='true'>
+                    {service.mark}
+                  </span>
+                  {service.name}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className='offer__cta'>
+          <p>
+            Looking for a full-stack developer who designs as well? I&rsquo;d be glad to hear
+            about the role and the team.{' '}
+            <a href='#contact' className='offer__link'>
+              Contact
+            </a>
+          </p>
+          <a href='#contact' className='offer__go'>
+            <ArrowRight className='offer__arrow offer__arrow--in' />
+            <span className='offer__go-text'>Contact</span>
+            <ArrowRight className='offer__arrow offer__arrow--out' />
+          </a>
+        </div>
+      </div>
+
+      <ol className='offer__list'>
+        {SERVICES.map((service) => (
+          <li key={service.id} id={service.id} className='offer__row'>
+            <h3 className='offer__name'>{service.name}</h3>
+            <p className='offer__mark' aria-hidden='true'>
+              {service.mark}
+              <span> /</span>
+            </p>
+            <div className='offer__body'>
+              <Say text={service.say} />
+              <ul
+                className='offer__parts'
+                aria-label={`${service.name}: what it covers`}
+              >
+                {service.parts.map((part, index) => (
+                  // by turns from the left and from the right
+                  <li
+                    key={part}
+                    style={{ '--from': index % 2 ? 1 : -1 } as CSSProperties}
+                  >
+                    {part}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+};
+
+export default Offer;

@@ -25,7 +25,7 @@ const tooltipStyle = 'mr-5';
 const Navigation = () => {
   return (
     <aside className='min-h-screen hidden xl:block'>
-      <div className='sticky top-1/2 -translate-y-1/2 h-max bg-card rounded-full px-1 py-6 flex flex-col items-center space-y-6'>
+      <div className='sticky top-1/2 -translate-y-1/2 h-max glass rounded-full px-1 py-6 flex flex-col items-center space-y-6'>
         {NAV_ITEMS.map((item) => (
           <Tooltip key={item.label} text={item.label} className={tooltipStyle}>
             <Link href={item.href} aria-label={item.label}>

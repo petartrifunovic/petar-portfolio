@@ -35,8 +35,8 @@ export default function Theme({
 
   const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
 
-  const icon = isDark ? '/sun.svg' : '/moon.svg';
-  const tint = isDark ? 'bg-orange' : 'bg-title';
+  const icon = isDark ? '/sun-solid.svg' : '/moon-solid.svg';
+  const tint = isDark ? 'bg-highlight' : 'bg-title';
 
   if (variant === 'primary') {
     return (

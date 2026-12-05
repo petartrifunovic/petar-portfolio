@@ -1,0 +1,401 @@
+/*
+  /stack-lab: six ways to show the main tools (page.tsx). A preview, not part of the site. Every
+  idea lies over the same huge faint line; the logos are grey until pointed at.
+*/
+
+.sl {
+  padding-top: var(--hdr-h);
+}
+
+.sl-block + .sl-block {
+  border-top: 1px solid var(--line);
+}
+
+.sl-idea {
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+.sl-idea__title {
+  margin: 14px 0 0;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: rgb(var(--title));
+}
+
+.sl-idea__note {
+  max-width: 46em;
+  margin: 10px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgb(var(--title));
+}
+
+.sl-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 92svh;
+  padding: clamp(48px, 7vw, 96px) var(--gx);
+  overflow: hidden;
+}
+
+/* The line behind, as on the home page */
+.sl-word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  pointer-events: none;
+}
+
+.sl-word span {
+  max-width: 9em;
+  font-size: min(11vw, 190px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-align: center;
+  text-wrap: balance;
+  color: rgb(var(--title) / 0.03);
+}
+
+/* every idea is drawn over the line */
+.sl-stage > :not(.sl-word) {
+  position: relative;
+}
+
+/* A logo: grey at rest, in its own colours under the mouse */
+.sl-mark {
+  display: block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  filter: grayscale(1) brightness(0.75);
+  opacity: 0.7;
+  transition:
+    filter 0.3s,
+    opacity 0.3s,
+    scale 0.4s var(--ease);
+}
+
+html.dark .sl-mark {
+  filter: grayscale(1) brightness(1.3);
+}
+
+.sl-mark .kit__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sl-tool:hover .sl-mark {
+  filter: none;
+  opacity: 1;
+}
+
+/* ---------- 01 Marquee ---------- */
+.sl-marquee {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  margin-inline: calc(-1 * var(--gx));
+}
+
+.sl-row {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+
+/* two copies of the row, so that moving by half of it starts it over unseen */
+.sl-row__track {
+  display: flex;
+  width: max-content;
+  animation: sl-slide 44s linear infinite;
+}
+
+.sl-row--back .sl-row__track {
+  animation-direction: reverse;
+  animation-duration: 50s;
+}
+
+.sl-row:hover .sl-row__track {
+  animation-play-state: paused;
+}
+
+@keyframes sl-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sl-row__set {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-lockup {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: clamp(48px, 6vw, 96px);
+}
+
+.sl-lockup__name {
+  font-size: clamp(22px, 2.2vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: rgb(var(--title));
+}
+
+/* ---------- 02 Specification sheet ---------- */
+.sl-sheet {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.sl-sheet__cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.sl-sheet__group,
+.sl-tile__group {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+
+.sl-sheet__name,
+.sl-tile__name {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgb(var(--title));
+}
+
+/* ---------- 03 By discipline ---------- */
+.sl-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.sl-cols__label {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--title));
+}
+
+.sl-cols__label span {
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--muted));
+}
+
+.sl-cols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(var(--title));
+}
+
+.sl-cols__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 72px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgb(var(--title));
+}
+
+/* ---------- 04 Constellation ---------- */
+.sl-sky {
+  position: relative;
+  height: min(78svh, 720px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-sky__star {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  translate: -50% -50%;
+}
+
+.sl-sky__star:hover .sl-mark {
+  scale: 1.08;
+}
+
+.sl-sky__name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: rgb(var(--title));
+}
+
+/* ---------- 05 Pills ---------- */
+.sl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(var(--background) / 0.6);
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 500;
+  color: rgb(var(--title));
+  transition: border-color 0.3s;
+}
+
+.sl-pill:hover {
+  border-color: rgb(var(--title));
+}
+
+/* ---------- 06 Tiles ---------- */
+.sl-tiles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgb(var(--card) / 0.55);
+  transition:
+    border-color 0.3s,
+    translate 0.4s var(--ease);
+}
+
+.sl-tile:hover {
+  border-color: rgb(var(--title) / 0.4);
+  translate: 0 -4px;
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1023px) {
+  .sl-sheet,
+  .sl-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sl-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .sl-sky {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 12px;
+    height: auto;
+  }
+
+  .sl-sky__star {
+    position: static;
+    translate: none;
+  }
+
+  .sl-sky__star .sl-mark {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 599px) {
+  .sl-sheet,
+  .sl-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sl-sheet .sl-mark,
+  .sl-tile .sl-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sl-sheet__group,
+  .sl-tile__group {
+    top: 10px;
+    left: 10px;
+    font-size: 9px;
+  }
+
+  .sl-sheet__name,
+  .sl-tile__name {
+    bottom: 10px;
+    left: 10px;
+    font-size: 12px;
+  }
+
+  .sl-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-row__track {
+    animation: none;
+  }
+}

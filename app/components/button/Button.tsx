@@ -57,20 +57,20 @@ const Button = ({
 
   const variants = {
     primary:
-      'bg-gradient-to-br from-primary-700 to-primary-900 hover:from-primary-900 hover:to-primary-700 text-primary-50',
+      'bg-title text-background hover:bg-green hover:text-ink font-medium transition-colors duration-300',
     accent:
       'bg-accent-950 dark:bg-accent-950 hover:bg-accent-800 dark:hover:bg-accent-800 text-accent-50',
     success: 'bg-success hover:bg-success-600 text-success-50',
     warning: 'bg-warning hover:bg-warning-600 text-warning-50',
     error: 'bg-error hover:bg-error-600 text-error-50',
     ghost:
-      'bg-transparent text-title hover:text-primary-400 hover:bg-transparent',
+      'bg-transparent text-title hover:text-primary hover:bg-transparent',
   };
 
   const sizes = {
     none: 'p-0',
     sm: 'px-6 py-2 text-sm',
-    md: 'px-10 py-3 text-base',
+    md: 'h-13 px-8 text-base',
     lg: 'px-12 py-4 text-lg',
     full: 'w-full',
   };
