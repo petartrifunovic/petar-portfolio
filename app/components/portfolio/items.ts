@@ -40,6 +40,8 @@ const PICTURES = {
   typewriter: { image: '/portfolio/typewriter.jpg', width: 1122, height: 1402 },
   paperFace: { image: '/portfolio/paper_face.jpg', width: 1122, height: 1402 },
   ballet: { image: '/portfolio/balet.jpg', width: 1122, height: 1402 },
+  happy: { image: '/portfolio/happy.jpg', width: 1122, height: 1402 },
+  owl: { image: '/portfolio/owl.jpg', width: 1122, height: 1402 },
 };
 
 // One of them
@@ -181,5 +183,21 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       'A motion system for a web app, choreographed like a dance. Every transition has its count and its easing, so screens hand over to each other instead of jumping. Done well, you see the movement and never the effort.',
     ...picture('ballet'),
+  },
+  {
+    id: 18,
+    kind: 'Web app',
+    title: 'Hello, World',
+    description:
+      'A coding course for children where the first lesson ends with something moving on the screen. That laugh is the moment a first program runs, and every lesson is built to reach it sooner.',
+    ...picture('happy'),
+  },
+  {
+    id: 19,
+    kind: 'Editor theme',
+    title: 'Barn Owl',
+    description:
+      'A dark theme for code editors, made for the hours after midnight. Deep green instead of pure black, so the eyes can rest, and one warm colour kept for what matters most, like the moon behind the owl.',
+    ...picture('owl'),
   },
 ];
