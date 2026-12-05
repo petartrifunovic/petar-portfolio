@@ -48,6 +48,13 @@ export const metadata: Metadata = {
 
 const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
 
+// A reload always opens the page at its top: the browser does not put it back where it was
+// scrolled to, nor jump to the section in the address (#contact and the like), which goes. A
+// link to a section, followed, still leads there. Chrome restores by the setting the page had
+// when it was left, so it is set to manual as the page goes, and back to auto once the next
+// one has loaded, for the moves within the site. Run before the page is drawn.
+const topScript = `try{addEventListener('pagehide',function(){history.scrollRestoration='manual'});addEventListener('load',function(){setTimeout(function(){history.scrollRestoration='auto'},0)});var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'){if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0)}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -62,6 +69,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: topScript }} />
       </head>
       <body suppressHydrationWarning className='font-sans antialiased'>
         <a className='skip-link' href='#main'>

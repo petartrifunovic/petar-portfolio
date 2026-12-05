@@ -5,15 +5,14 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { cn } from '@/app/utils/cn';
-import { ArrowRight } from './icons';
 
 /*
   A small pile in the middle of the screen, over the big PORTFOLIO: on top, square to the page,
   the knight on yellow; under it, each turned its own way so that it shows, the orange mantis,
   the nun in black and white, the raven and the cat on pink (see PILE). Pointing
   at the pile fans them out a little, and the cursor's dot (CursorDot) grows into a round black
-  arrow; a click opens the page of works (/work). On a touch screen the arrow sits still in the
-  top print's lower right corner.
+  arrow; a click opens the page of works (/work). On a touch screen the pile is only a picture:
+  a tap does nothing there, as the page has its own ways on to the work.
   They rise into place from the foot of the screen, the bottom one first. Once the page is
   scrolled they fly off upwards one by one, the top one first, and they come back up the same
   way when the page is back at the top (data-flight, see .deck in globals.css).
@@ -94,10 +93,6 @@ const HeroDeck = ({ className }: { className?: string }) => {
             />
           ),
         )}
-
-      <span className='deck__cursor' aria-hidden='true'>
-        <ArrowRight className='deck__arrow' />
-      </span>
     </Link>
   );
 };
