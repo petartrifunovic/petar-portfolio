@@ -20,14 +20,14 @@ export const NAV = [
 
 type Tone = 'ink' | 'paper' | null;
 
-// Scrolled this far, the initials come in (and on a phone the line in capitals gives way to them)
+// Scrolled this far, the initials come in
 const SHOW = 100;
 
 // Fixed over the page: on the left, once the page has scrolled a little (SHOW), my initials in
 // two rings that fill with ink one after the other; at the top the corner is the page's (on the
-// home page the hero's lines about me stand there), and the line in capitals is always there to
-// read, on a phone too. On the right, where Möbius has its links, a line in capitals that leads to the contact
-// form, and the menu button. The menu opens as a card out of its button. The header turns
+// home page the hero's lines about me stand there). On the right, where Möbius has its links, a
+// line in capitals that leads to the contact form, there all the time, on a phone too (on a
+// narrow one only "Let's talk" once the initials are in), and the menu button. The menu opens as a card out of its button. The header turns
 // light over the black sheet and dark over the yellow ones (data-tone on a section says which).
 const SiteHeader = () => {
   const [open, setOpen] = useState(false);
@@ -160,9 +160,10 @@ const SiteHeader = () => {
 
         <div className='ml-auto flex items-center gap-[clamp(14px,1.6vw,24px)]'>
           <p className='hdr__tag'>
-            {/* one inline run, on one line, so the space holds inside the pill */}
-            <span>
-              I&rsquo;m human.{' '}
+            {/* on one line; on a narrow phone the words before the link fold away once the
+                initials come in (the space is a fixed one, so it holds inside the fold) */}
+            <span className='hdr__line'>
+              <span className='hdr__human'>I&rsquo;m human.&nbsp;</span>
               <Link href='/#contact' className='inline-flex items-center'>
                 Let&rsquo;s talk
               </Link>

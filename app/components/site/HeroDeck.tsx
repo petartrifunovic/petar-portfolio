@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import { cn } from '@/app/utils/cn';
 
 /*
@@ -11,8 +11,8 @@ import { cn } from '@/app/utils/cn';
   the knight on yellow; under it, each turned its own way so that it shows, the orange mantis,
   the nun in black and white, the raven and the cat on pink (see PILE). Pointing
   at the pile fans them out a little, and the cursor's dot (CursorDot) grows into a round black
-  arrow; a click opens the page of works (/work). On a touch screen the pile is only a picture:
-  a tap does nothing there, as the page has its own ways on to the work.
+  arrow; a click opens the page of works (/work). On a touch screen the pile is not a link: a tap
+  fans it out as pointing does, and a tap on it again, or anywhere else, gathers it (data-fan).
   They rise into place from the foot of the screen, the bottom one first. Once the page is
   scrolled they fly off upwards one by one, the top one first, and they come back up the same
   way when the page is back at the top (data-flight, see .deck in globals.css).
@@ -37,6 +37,7 @@ const order = (place: number) =>
 
 const HeroDeck = ({ className }: { className?: string }) => {
   const deckRef = useRef<HTMLAnchorElement>(null);
+  const [fanned, setFanned] = useState(false);
 
   useEffect(() => {
     const deck = deckRef.current;
@@ -44,14 +45,33 @@ const HeroDeck = ({ className }: { className?: string }) => {
 
     const update = () => {
       const gone = deck.dataset.flight === 'out';
-      if (!gone && window.scrollY > GO) deck.dataset.flight = 'out';
-      else if (gone && window.scrollY <= BACK) deck.dataset.flight = 'in';
+      if (!gone && window.scrollY > GO) {
+        deck.dataset.flight = 'out';
+        setFanned(false);
+      } else if (gone && window.scrollY <= BACK) deck.dataset.flight = 'in';
     };
 
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
+
+  // Fanned out on a touch screen: a press anywhere off the pile gathers it
+  useEffect(() => {
+    if (!fanned) return;
+    const gather = (e: PointerEvent) => {
+      if (!deckRef.current?.contains(e.target as Node)) setFanned(false);
+    };
+    document.addEventListener('pointerdown', gather);
+    return () => document.removeEventListener('pointerdown', gather);
+  }, [fanned]);
+
+  // With a mouse the click goes through to /work; on a touch screen it fans the pile or gathers it
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!window.matchMedia('(hover: none)').matches) return;
+    e.preventDefault();
+    setFanned((was) => !was);
+  };
 
   return (
     <Link
@@ -61,6 +81,10 @@ const HeroDeck = ({ className }: { className?: string }) => {
       aria-label='See the work'
       data-cursor='view'
       data-flight='in'
+      data-fan={fanned ? '' : undefined}
+      // the page transition leaves a tap on a touch screen to onClick
+      data-tap='stay'
+      onClick={onClick}
     >
       {/* the bottom one first, so that each lies over the one before it */}
       {PILE.map((card, place) => ({ card, place }))

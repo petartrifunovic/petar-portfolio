@@ -541,8 +541,7 @@ html.dark body::after {
 
   /*
   Top right, beside the menu button, where Möbius has its links: a line in capitals with a link to
-  the contact form. On a computer or tablet it stays while the page scrolls; on a phone it stays
-  at the top of the page only.
+  the contact form. It stays where it is while the page scrolls, on a phone too.
 */
   .hdr__tag {
     display: flex;
@@ -580,21 +579,26 @@ html.dark body::after {
     text-decoration-thickness: 1px;
   }
 
-  /* On a phone the line belongs to the top of the page: once it scrolls, the line rises out of
-   sight, and the portrait and the menu button keep the header */
-  @media (max-width: 767px) {
-    .hdr__tag {
-      transition:
-        opacity 0.3s,
-        transform 0.4s var(--ease),
-        visibility 0.3s;
-    }
+  /* One run on one line: the words before the link, then the link */
+  .hdr__line {
+    display: flex;
+    align-items: center;
+  }
 
-    .hdr.named .hdr__tag {
+  .hdr__human {
+    max-width: 8em;
+    overflow: hidden;
+    transition:
+      max-width 0.45s var(--ease),
+      opacity 0.3s;
+  }
+
+  /* On a narrow phone the whole line and the initials do not both fit: once the initials come in,
+   the words before the link fold away and "Let's talk" stays where it is */
+  @media (max-width: 409px) {
+    .hdr.named .hdr__human {
+      max-width: 0;
       opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-10px);
     }
   }
 
@@ -1183,7 +1187,7 @@ html.dark body::after {
   The pile takes its place and its size from .hero__deck. Flat prints, no shadow: the top one
   square to the page, the ones under it (two pictures, then a plain yellow sheet) each turned
   its own way so that it shows. Pointing at the pile fans them out a little (the cursor's dot
-  turns into the arrow, see .cursor).
+  turns into the arrow, see .cursor); on a touch screen a tap does.
   The sheets rise into place from the foot of the screen, the bottom one first (--i). Once the
   page is scrolled (data-flight='out') they fly off upwards, a screen's height, one after another
   from the top one (--p), gathering speed; back at the top they rise in again.
@@ -1233,93 +1237,64 @@ html.dark body::after {
   }
 
   /* From the top print down: the first square to the page, the others turned out from under it,
-   to either side in turn, each a little further than the one above */
+   to either side in turn, each a little further than the one above; --fan is where each lies
+   when the pile is fanned out */
   .deck__card[data-place='0'] {
     transform: none;
+    --fan: translateY(-2%) scale(1.03);
   }
 
   .deck__card[data-place='1'] {
     transform: rotate(-7deg);
+    --fan: translate(-4%, 1%) rotate(-12deg);
   }
 
   .deck__card[data-place='2'] {
     transform: rotate(8deg);
+    --fan: translate(4%, 0) rotate(14deg);
   }
 
   .deck__card[data-place='3'] {
     transform: rotate(-15deg);
+    --fan: translate(-3%, -2%) rotate(-24deg);
   }
 
   .deck__card[data-place='4'] {
     transform: rotate(15deg);
+    --fan: translate(3%, -2%) rotate(24deg);
   }
 
   .deck__card[data-place='5'] {
     transform: rotate(-21deg);
+    --fan: translate(-4%, 3%) rotate(-31deg);
   }
 
   .deck__card[data-place='6'] {
     transform: rotate(21deg);
+    --fan: translate(4%, 3%) rotate(31deg);
   }
 
   .deck__card[data-place='7'] {
     transform: rotate(-27deg);
+    --fan: translate(-2%, -3%) rotate(-38deg);
   }
 
   .deck__card[data-place='8'] {
     transform: rotate(27deg);
+    --fan: translate(2%, -3%) rotate(38deg);
   }
 
-  /* Fanned out, as the cursor's dot turns into the arrow */
-  .deck:hover .deck__card[data-place='0'],
-  .deck:focus-visible .deck__card[data-place='0'] {
-    transform: translateY(-2%) scale(1.03);
+  /* Fanned out: pointed at with a mouse, as the cursor's dot turns into the arrow; on a touch
+   screen, tapped (data-fan, set by HeroDeck), and again to gather them. Hover only where there
+   is a mouse, as a tap would leave it stuck on. */
+  .deck:focus-visible .deck__card,
+  .deck[data-fan] .deck__card {
+    transform: var(--fan);
   }
 
-  .deck:hover .deck__card[data-place='1'],
-  .deck:focus-visible .deck__card[data-place='1'] {
-    transform: translate(-4%, 1%) rotate(-12deg);
-  }
-
-  .deck:hover .deck__card[data-place='2'],
-  .deck:focus-visible .deck__card[data-place='2'] {
-    transform: translate(4%, 0) rotate(14deg);
-  }
-
-  .deck:hover .deck__card[data-place='3'],
-  .deck:focus-visible .deck__card[data-place='3'] {
-    transform: translate(-3%, -2%) rotate(-24deg);
-  }
-
-  .deck:hover .deck__card[data-place='4'],
-  .deck:focus-visible .deck__card[data-place='4'] {
-    transform: translate(3%, -2%) rotate(24deg);
-  }
-
-  .deck:hover .deck__card[data-place='5'],
-  .deck:focus-visible .deck__card[data-place='5'] {
-    transform: translate(-4%, 3%) rotate(-31deg);
-  }
-
-  .deck:hover .deck__card[data-place='6'],
-  .deck:focus-visible .deck__card[data-place='6'] {
-    transform: translate(4%, 3%) rotate(31deg);
-  }
-
-  .deck:hover .deck__card[data-place='7'],
-  .deck:focus-visible .deck__card[data-place='7'] {
-    transform: translate(-2%, -3%) rotate(-38deg);
-  }
-
-  .deck:hover .deck__card[data-place='8'],
-  .deck:focus-visible .deck__card[data-place='8'] {
-    transform: translate(2%, -3%) rotate(38deg);
-  }
-
-  /* On a touch screen the pile is only a picture: a tap on it does nothing (HeroDeck.tsx) */
-  @media (hover: none) {
-    .deck {
-      pointer-events: none;
+  @media (hover: hover) {
+    .deck:hover .deck__card {
+      transform: var(--fan);
     }
   }
 

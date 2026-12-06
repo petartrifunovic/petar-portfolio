@@ -47,6 +47,12 @@ const PageTransition = () => {
         link.hasAttribute('download')
       )
         return;
+      // a tap on a touch screen that the link keeps for itself (the hero's pile fans out on it)
+      if (
+        link.dataset.tap === 'stay' &&
+        window.matchMedia('(hover: none)').matches
+      )
+        return;
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin) return;
       if (url.pathname === window.location.pathname) return;
