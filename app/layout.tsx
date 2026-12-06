@@ -48,12 +48,13 @@ export const metadata: Metadata = {
 
 const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
 
-// A reload always opens the page at its top: the browser does not put it back where it was
+// The page always opens at its top: on a reload, on the way back from another site, and when a
+// phone brings back a tab it had put away, the browser does not put it back where it was
 // scrolled to, nor jump to the section in the address (#contact and the like), which goes. A
-// link to a section, followed, still leads there. Chrome restores by the setting the page had
-// when it was left, so it is set to manual as the page goes, and back to auto once the next
-// one has loaded, for the moves within the site. Run before the page is drawn.
-const topScript = `try{addEventListener('pagehide',function(){history.scrollRestoration='manual'});addEventListener('load',function(){setTimeout(function(){history.scrollRestoration='auto'},0)});var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'){if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0)}}catch(e){}`;
+// link to a section, followed, still leads there. Browsers restore by the setting the page had
+// when it was put away, so it is set to manual whenever the page is hidden, frozen or left, and
+// back to auto while it is in use, for the moves within the site. Run before the page is drawn.
+const topScript = `try{var h=history,m=function(){h.scrollRestoration='manual'},a=function(){h.scrollRestoration='auto'};addEventListener('pagehide',m);document.addEventListener('freeze',m);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')m();else if(document.readyState==='complete')a()});addEventListener('load',function(){setTimeout(a,0)});var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;if(t==='reload'||t==='back_forward'||document.wasDiscarded){if(location.hash)h.replaceState(h.state,'',location.pathname+location.search);scrollTo(0,0)}}catch(e){}`;
 
 export default function RootLayout({
   children,

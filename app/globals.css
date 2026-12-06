@@ -599,8 +599,12 @@ html.dark body::after {
   }
 
   /*
-  Top left, the portrait and the name in a pill: on the home page once it scrolls (until then the
-  lines about me in the hero stand there, as Möbius has its name), on the other pages from the start.
+  Top left, once the page has scrolled a little (SHOW in SiteHeader.tsx), my initials in two rings
+  that share an edge, each the size of the menu button; at the top the corner is the page's. The
+  rings come in one after the other, then ink fills each from the foot up, the P first, the letter
+  turning to the ground colour as the ink passes it; back at the top they empty and go. Pointed
+  at, the ink runs out of the top and comes back. Over a dark sheet the colours turn with the
+  header's (--fg, --bg).
 */
   .hdr__left {
     display: flex;
@@ -615,102 +619,95 @@ html.dark body::after {
     min-width: 0;
   }
 
-  /* A pill as tall as "Hire me", so the name stays readable over whatever scrolls beneath it */
-  .hdr__me {
+  .hdr__pt {
     position: absolute;
     top: 50%;
     left: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    height: 52px;
-    padding: 0 20px 0 4px;
-    /* glass: the page shows through, blurred, behind a hairline edge; no shadow */
-    border: 1px solid rgb(var(--fg) / 0.1);
+    display: flex;
     border-radius: 999px;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .hdr.named .hdr__pt {
+    pointer-events: auto;
+  }
+
+  .hdr__ring {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid rgb(var(--fg));
+    border-radius: 50%;
+    /* glass, as the menu button, while the ring is still empty */
     background: rgb(var(--bg) / 0.5);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(calc(-50% + 10px));
-    transition:
-      opacity 0.35s,
-      transform 0.5s var(--ease),
-      background-color 0.35s;
-  }
-
-  .hdr.named .hdr__me {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(-50%);
-  }
-
-  .hdr__face {
-    width: 44px;
-    height: 44px;
-    flex: none;
-    overflow: hidden;
-    border-radius: 50%;
-    background: rgb(var(--fg) / 0.08);
-  }
-
-  .hdr__face img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hdr__who {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    line-height: 1.15;
-  }
-
-  .hdr__who b {
-    font-size: 15px;
+    color: rgb(var(--fg));
+    font-size: 21px;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 0.25s,
+      scale 0.3s var(--ease),
+      border-color 0.3s,
+      color 0.3s;
   }
 
-  .hdr__who small {
-    font-size: 12px;
-    opacity: 0.7;
+  .hdr__ring + .hdr__ring {
+    margin-left: -1.5px;
   }
 
-  .hdr__me:focus-visible {
+  .hdr.named .hdr__ring {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity 0.4s calc(var(--n) * 0.12s),
+      scale 0.6s var(--ease) calc(var(--n) * 0.12s),
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  /* a disc of its own over the ring and its edge, so no hairline shows between them */
+  .hdr__ink {
+    position: absolute;
+    inset: -1.5px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
+    clip-path: inset(100% 0 0 0);
+    transition:
+      clip-path 0.25s var(--ease),
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .hdr.named .hdr__ink {
+    clip-path: inset(0);
+    transition:
+      clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(0.35s + var(--n) * 0.3s),
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  @media (hover: hover) {
+    .hdr.named .hdr__pt:hover .hdr__ink {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.45s var(--ease) calc(var(--n) * 0.08s);
+    }
+  }
+
+  .hdr__pt:focus-visible {
     outline: 2px solid rgb(var(--fg));
     outline-offset: 4px;
-    border-radius: 999px;
-  }
-
-  /* Narrower, the title goes first; on a phone there is only room for the portrait */
-  @media (max-width: 639px) {
-    .hdr__who small {
-      display: none;
-    }
-  }
-
-  /* On a phone only the portrait, with no pill round it, the size of the menu button */
-  @media (max-width: 479px) {
-    .hdr__me {
-      padding: 0;
-      border: 0;
-      background: none;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-
-    .hdr__face {
-      width: 52px;
-      height: 52px;
-    }
-
-    .hdr__who {
-      display: none;
-    }
   }
 
   .hdr__menu {

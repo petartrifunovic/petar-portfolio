@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
-import Image from 'next/image';
+import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/app/utils/cn';
@@ -21,9 +20,13 @@ export const NAV = [
 
 type Tone = 'ink' | 'paper' | null;
 
-// Fixed over the page: on the left the portrait and the name, which on the home page come in once
-// it scrolls (the hero's lines about me stand there until then) and elsewhere are there from the
-// start; on the right, where Möbius has its links, a line in capitals that leads to the contact
+// Scrolled this far, the initials come in (and on a phone the line in capitals gives way to them)
+const SHOW = 100;
+
+// Fixed over the page: on the left, once the page has scrolled a little (SHOW), my initials in
+// two rings that fill with ink one after the other; at the top the corner is the page's (on the
+// home page the hero's lines about me stand there), and the line in capitals is always there to
+// read, on a phone too. On the right, where Möbius has its links, a line in capitals that leads to the contact
 // form, and the menu button. The menu opens as a card out of its button. The header turns
 // light over the black sheet and dark over the yellow ones (data-tone on a section says which).
 const SiteHeader = () => {
@@ -31,7 +34,7 @@ const SiteHeader = () => {
   const [tone, setTone] = useState<Tone>(null);
   const [scrolled, setScrolled] = useState(false);
   const home = usePathname() === '/';
-  const named = scrolled || !home;
+  const named = scrolled;
   const menuId = useId();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
@@ -42,7 +45,7 @@ const SiteHeader = () => {
     let ticking = false;
     const probe = () => {
       ticking = false;
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > SHOW);
       const header = headerRef.current;
       if (!header) return;
       const y = header.getBoundingClientRect().top + header.offsetHeight / 2;
@@ -131,7 +134,7 @@ const SiteHeader = () => {
           <div className='hdr__swap'>
             <Link
               href='/#top'
-              className='hdr__me'
+              className='hdr__pt'
               aria-label={
                 home
                   ? 'Petar Trifunovic, back to the top'
@@ -139,18 +142,18 @@ const SiteHeader = () => {
               }
               inert={!named}
             >
-              <span className='hdr__face'>
-                <Image
-                  src='/petar_trifunovic.jpg'
-                  alt=''
-                  width={96}
-                  height={96}
-                />
-              </span>
-              <span className='hdr__who'>
-                <b>Petar Trifunovic</b>
-                <small>Full-stack developer &amp; UI/UX designer</small>
-              </span>
+              {['P', 'T'].map((letter, n) => (
+                // the letter, and over it the ink with the letter again, shown from the foot up
+                <span
+                  key={letter}
+                  className='hdr__ring'
+                  style={{ '--n': n } as CSSProperties}
+                  aria-hidden='true'
+                >
+                  {letter}
+                  <span className='hdr__ink'>{letter}</span>
+                </span>
+              ))}
             </Link>
           </div>
         </div>
