@@ -6,6 +6,7 @@ import type { CSSProperties } from 'react';
 import { portfolioItems } from '../portfolio/items';
 import type { PortfolioItem } from '../portfolio/items';
 import WorkView from './WorkView';
+import { ArrowUpRight } from './icons';
 
 /*
   The work page, as Möbius has its feed: three columns of works that never end, each drifting on
@@ -101,6 +102,17 @@ const Card = ({ item, onOpen, first, copy }: CardProps) => (
       </button>
     </h2>
     <p className='feed__about'>{item.description}</p>
+    {item.site && (
+      <a
+        href={item.site}
+        target='_blank'
+        rel='noopener noreferrer'
+        className='feed__site'
+        tabIndex={copy ? -1 : undefined}
+      >
+        Visit website <ArrowUpRight className='h-4 w-4' />
+      </a>
+    )}
   </article>
 );
 

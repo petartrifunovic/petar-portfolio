@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import type { CSSProperties, Dispatch, SetStateAction } from 'react';
 import { createPortal } from 'react-dom';
 import { portfolioItems } from '../portfolio/items';
-import { ArrowLeft, ArrowRight, Close } from './icons';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Close } from './icons';
 
 /*
   A work opened large, in a modal dialog: the picture beside its kind, name and a few words, with
@@ -85,6 +85,16 @@ const WorkView = ({ index, setIndex, open, onClose }: Props) => {
             {work.title}
           </h2>
           <p className='feed-view__about'>{work.description}</p>
+          {work.site && (
+            <a
+              href={work.site}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='feed__site'
+            >
+              Visit website <ArrowUpRight className='h-4 w-4' />
+            </a>
+          )}
           <div className='feed-view__foot'>
             <p className='feed-view__count'>
               {pad(index + 1)} / {pad(portfolioItems.length)}

@@ -2,7 +2,8 @@
   The portfolio: every project with its picture and a few words, shown on the work page and in
   the Selected work section of the home page. Each picture is its project's key visual, and the
   project is named for what the picture is and what it brings to mind. The real projects' texts
-  are kept in items-real.ts.
+  are kept in items-real.ts. The last four are real projects, with their texts from the Corals
+  studio's site, and a link to the live product where there is one (site).
 */
 
 export type PortfolioItem = {
@@ -15,6 +16,8 @@ export type PortfolioItem = {
   /** The picture's size in px, which gives it its shape on the page before it loads */
   width: number;
   height: number;
+  /** The live product, where there is one: the work shows a link to it (Visit website) */
+  site?: string;
 };
 
 // The pictures in public/portfolio, each with its own size; a project takes one by name
@@ -42,6 +45,10 @@ const PICTURES = {
   ballet: { image: '/portfolio/balet.jpg', width: 1122, height: 1402 },
   happy: { image: '/portfolio/happy.jpg', width: 1122, height: 1402 },
   owl: { image: '/portfolio/owl.jpg', width: 1122, height: 1402 },
+  provereno: { image: '/portfolio/provereno.jpg', width: 1122, height: 1402 },
+  zhurka: { image: '/portfolio/zhurka.jpg', width: 1122, height: 1402 },
+  radioPeriskop: { image: '/portfolio/radio_perikop.jpg', width: 1122, height: 1402 },
+  camellia: { image: '/portfolio/camellia.jpg', width: 1122, height: 1402 },
 };
 
 // One of them
@@ -199,5 +206,39 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       'A dark theme for code editors, made for the hours after midnight. Deep green instead of pure black, so the eyes can rest, and one warm colour kept for what matters most, like the moon behind the owl.',
     ...picture('owl'),
+  },
+  {
+    id: 20,
+    kind: 'Marketplace',
+    title: 'Provereno',
+    description:
+      'A marketplace for home services where every professional is verified. Describe the job once, get offers, compare profiles, prices and ratings, and hire the one who suits you.',
+    ...picture('provereno'),
+    site: 'https://provereno.rs/sr',
+  },
+  {
+    id: 21,
+    kind: 'Social app',
+    title: 'Zhurka',
+    description:
+      'A social network for nights out. People and venues post, run challenges and offers, and book a table, all in one app.',
+    ...picture('zhurka'),
+    site: 'https://zhurka.com/',
+  },
+  {
+    id: 22,
+    kind: 'Brand identity',
+    title: 'Radio Periskop',
+    description:
+      'A modern brand identity for Radio Periskop, a trusted local radio station combining reliable journalism, music, and 24/7 digital broadcasting.',
+    ...picture('radioPeriskop'),
+  },
+  {
+    id: 23,
+    kind: 'Brand identity',
+    title: 'Camellia',
+    description:
+      'Camellia is a luxury brand identity for a high-end jewelry house with a strong connection to fashion and Fashion Week culture.',
+    ...picture('camellia'),
   },
 ];
