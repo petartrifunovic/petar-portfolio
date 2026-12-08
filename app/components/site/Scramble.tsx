@@ -11,9 +11,10 @@ import type { CSSProperties } from 'react';
   the column of the two short paragraphs under it.
   On a phone the words start out less far to either side (--sx, see .scramble). With reduced
   motion, or before the script runs, the sentence just stands.
-  The two paragraphs under it come in line by line: each line, as it rises into the foot of the
-  screen, goes from a trace to ink and up into its place (--p from 0 to 1, straight with the
-  scroll, back again going up). With reduced motion, or before the script runs, they just stand.
+  The two paragraphs under it light up word by word, as the line before Contact does on a phone:
+  each line, as it comes up past three quarters of the screen, goes from pale to ink one word
+  after another, left to right, and back again going up. With reduced motion, or before the
+  script runs, they just stand.
 */
 
 // Each word, and how far from its place it starts, in em of the sentence: Möbius's own scatter
@@ -34,8 +35,8 @@ const WORDS: [word: string, x: number, y: number][] = [
   ['clarity.', 1.2, -5.52],
 ];
 
-// A paragraph line starts to come in when its top is this far down the screen (three quarters,
-// so it is well in view as it fills), and is in place LINES lines of text higher
+// A paragraph line starts to light up when its top is this far down the screen (three quarters,
+// so it is well in view as it fills), and is all lit LINES lines of text higher
 const START = 0.75;
 const LINES = 3;
 
@@ -71,22 +72,18 @@ const Scramble = () => {
 
     const update = () => {
       frame = 0;
-      if (still.matches) {
-        lines.forEach((line) => {
-          line.last = -1;
-          line.words.forEach((word) => word.style.removeProperty('--p'));
-        });
-        return;
-      }
+      box.classList.toggle('is-live', !still.matches);
+      if (still.matches) return;
       const height = window.innerHeight;
       const boxTop = box.getBoundingClientRect().top;
       const span = LINES * parseFloat(getComputedStyle(box.firstElementChild!).lineHeight);
       lines.forEach((line) => {
         const t = Math.min(1, Math.max(0, (height * START - boxTop - line.top) / span));
-        const p = Math.round(t * t * (3 - 2 * t) * 1000) / 1000;
-        if (p === line.last) return;
-        line.last = p;
-        line.words.forEach((word) => word.style.setProperty('--p', String(p)));
+        // how many of the line's words are lit, from the left
+        const lit = Math.round(t * line.words.length);
+        if (lit === line.last) return;
+        line.last = lit;
+        line.words.forEach((word, index) => word.classList.toggle('on', index < lit));
       });
     };
     const ask = () => {
@@ -94,7 +91,6 @@ const Scramble = () => {
     };
     // the wrap moves with the width and with the font's arrival: group the words again
     const regroup = () => {
-      lines.forEach((line) => line.words.forEach((word) => word.style.removeProperty('--p')));
       lines = measure(box);
       ask();
     };
