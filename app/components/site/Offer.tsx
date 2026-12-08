@@ -17,7 +17,8 @@ import { SERVICES } from './services';
   read darker and with its letter in green, so the reader always knows where they are; a name
   leads to its row.
   On a narrow screen, where the column does not stay, each row shows its name over its sentence
-  instead, and the way to get in touch is a word at the end of the line before it.
+  instead, and the way to get in touch is a word at the end of the line before it, a line set
+  large there that lights up word by word as it is scrolled past.
 */
 
 // The sentence of a service, each word in a slot of its own that it rises out of
@@ -45,9 +46,51 @@ const Say = ({ text }: { text: string }) => {
 // A row is the one being read once its top has come up past this share of the screen
 const READING = 0.45;
 
+// The line before the way in, word by word: on a narrow screen it is large and lights up as it
+// crosses the screen (see the effect below)
+const ASK =
+  'Looking for a full-stack developer who designs as well? I’d be glad to hear about the role and the team.'.split(
+    ' ',
+  );
+
 const Offer = () => {
   const ref = useRef<HTMLElement>(null);
+  const askRef = useRef<HTMLParagraphElement>(null);
   const [current, setCurrent] = useState(0);
+
+  // On a narrow screen the words of the line before the way in light up in reading order, from
+  // when its top is at 80% of the screen to when its foot is at half, and go out again the same
+  // way back up; on a wide screen, or with reduced motion, they are all lit
+  useEffect(() => {
+    const ask = askRef.current;
+    if (!ask) return;
+    const words = [...ask.querySelectorAll<HTMLElement>('.offer__lw')];
+    const narrow = window.matchMedia('(max-width: 1023px)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const light = () => {
+      frame = 0;
+      let lit = words.length;
+      if (narrow.matches && !still.matches) {
+        const screen = window.innerHeight;
+        const box = ask.getBoundingClientRect();
+        const done = (screen * 0.8 - box.top) / (box.height + screen * 0.3);
+        lit = Math.round(Math.min(1, Math.max(0, done)) * words.length);
+      }
+      words.forEach((word, index) => word.classList.toggle('on', index < lit));
+    };
+    const relight = () => {
+      if (!frame) frame = requestAnimationFrame(light);
+    };
+    light();
+    window.addEventListener('scroll', relight, { passive: true });
+    window.addEventListener('resize', relight);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', relight);
+      window.removeEventListener('resize', relight);
+    };
+  }, []);
 
   // Which row is being read: the last one whose top has come up past the reading line; and how
   // much of each has gone past it, for the line under its name
@@ -167,10 +210,13 @@ const Offer = () => {
           </ol>
         </div>
         <div className='offer__cta'>
-          <p>
-            Looking for a full-stack developer who designs as well? I&rsquo;d be glad to hear
-            about the role and the team.{' '}
-            <a href='#contact' className='offer__link'>
+          <p ref={askRef}>
+            {ASK.map((word, index) => (
+              <Fragment key={index}>
+                <span className='offer__lw'>{word}</span>{' '}
+              </Fragment>
+            ))}
+            <a href='#contact' className='offer__link offer__lw'>
               Contact
             </a>
           </p>

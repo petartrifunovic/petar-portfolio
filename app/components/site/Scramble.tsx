@@ -34,10 +34,10 @@ const WORDS: [word: string, x: number, y: number][] = [
   ['clarity.', 1.2, -5.52],
 ];
 
-// A paragraph line starts to come in when its top is this far down the screen, and is in place
-// LINES lines of text higher
-const START = 0.9;
-const LINES = 2.5;
+// A paragraph line starts to come in when its top is this far down the screen (three quarters,
+// so it is well in view as it fills), and is in place LINES lines of text higher
+const START = 0.75;
+const LINES = 3;
 
 const PARAGRAPHS = [
   'I keep the process clear, close and focused. I see the work through from the first sketch to the final deploy, so nothing gets lost between design and code, and every decision has a reason behind it.',

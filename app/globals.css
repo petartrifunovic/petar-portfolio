@@ -882,18 +882,20 @@ html.dark body::after {
   .hero {
     position: relative;
     display: flex;
-    min-height: 100svh;
+    /* as tall as the screen (--screen, read from the window by a script in layout.tsx: Safari on
+       an iPhone sometimes gets svh wrong, half as tall) */
+    min-height: var(--screen, 100svh);
     overflow: hidden;
     container-type: inline-size;
   }
 
   .hero__grid {
-    --deck: min(50svh, 36vw, 640px);
+    --deck: min(var(--screen, 100svh) * 0.5, 36vw, 640px);
     --facts: clamp(244px, 17cqw, 280px);
     --gap: clamp(24px, 3cqw, 56px);
     --word: min(
       (100cqw - 2 * var(--edge) - var(--facts) - var(--gap)) / 4.64,
-      30svh
+      var(--screen, 100svh) * 0.3
     );
     --foot: clamp(28px, 4.5vh, 56px);
 
@@ -1144,8 +1146,8 @@ html.dark body::after {
 */
   @media (max-width: 1023px) {
     .hero__grid {
-      --deck: min(66vw, 340px, 42svh);
-      --word: min((100cqw - 2 * var(--edge)) / 4.64, 26svh);
+      --deck: min(66vw, 340px, var(--screen, 100svh) * 0.42);
+      --word: min((100cqw - 2 * var(--edge)) / 4.64, var(--screen, 100svh) * 0.26);
 
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: auto minmax(24px, 1fr) auto auto auto;
@@ -1452,7 +1454,7 @@ html.dark body::after {
 
   @media (max-width: 809px) and (prefers-reduced-motion: no-preference) {
     .scramble {
-      padding-top: max(56svh, 7em);
+      padding-top: max(var(--screen, 100svh) * 0.56, 7em);
     }
   }
 
@@ -1809,9 +1811,23 @@ html.dark body::after {
       padding: clamp(64px, 10vw, 110px) 0 clamp(80px, 12vw, 140px);
     }
 
-    /* the big Contact gives way to the word at the end of the line */
+    /* the big Contact gives way to the word at the end of the line; the line itself is set large,
+     and its words are pale until the scroll lights them, in reading order (Offer.tsx) */
     .offer__cta p {
+      max-width: 22ch;
       margin-bottom: 0;
+      font-size: clamp(30px, 7.8vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+
+    .offer__cta .offer__lw {
+      color: rgb(var(--title) / 0.16);
+      transition: color 0.45s ease;
+    }
+
+    .offer__cta .offer__lw.on {
+      color: rgb(var(--title));
     }
 
     .offer__go {
@@ -1820,10 +1836,9 @@ html.dark body::after {
 
     .offer__link {
       display: inline;
-      color: rgb(var(--title));
       text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
     }
 
     .offer__row + .offer__row {
@@ -1910,7 +1925,7 @@ html.dark body::after {
 
   @media (max-width: 1023px) {
     .stats {
-      --art: min(calc((100vw - 2 * var(--edge)) * 0.68), 42svh);
+      --art: min(calc((100vw - 2 * var(--edge)) * 0.68), var(--screen, 100svh) * 0.42);
 
       grid-template-columns: minmax(0, 1fr);
     }
@@ -2581,7 +2596,7 @@ html.dark body::after {
     position: relative;
     display: grid;
     align-content: center;
-    min-height: 100svh;
+    min-height: var(--screen, 100svh);
     padding-block: clamp(96px, 12vh, 140px);
     overflow: hidden;
   }
@@ -3069,6 +3084,18 @@ html.dark body::after {
   .area:focus-visible {
     outline: 2px solid rgb(var(--primary));
     outline-offset: 4px;
+  }
+
+  /* On a phone the list ends with the last column, no line under it, and the sheet's foot is as
+   deep as its head */
+  @media (max-width: 639px) {
+    .areas {
+      border-bottom: 0;
+    }
+
+    .area:last-child {
+      padding-bottom: 0;
+    }
   }
 
   @media (min-width: 640px) {
@@ -3607,8 +3634,9 @@ html.dark body::after {
     row, the title in the middle under it.
   */
   .reel {
-    /* the room under the header, and how far the pictures fill it */
-    --area: calc(100svh - var(--hdr-h) - 5svh);
+    /* the room under the header, and how far the pictures fill it: the screen's height read by
+       the script in layout.tsx (--screen), as Safari on an iPhone sometimes gets svh wrong */
+    --area: calc(var(--screen, 100svh) * 0.95 - var(--hdr-h));
     --scale: 1;
     --gap: clamp(40px, 6vw, 112px);
     /* Möbius's spring (Framer's 0.6s with no bounce), drawn point by point */
@@ -3740,13 +3768,13 @@ html.dark body::after {
 
   /* Pinned: the stage sticks for the reel's length, the title in its middle under the row */
   .reel[data-pin='on'] {
-    height: calc(100svh + var(--travel, 0px));
+    height: calc(var(--screen, 100svh) + var(--travel, 0px));
   }
 
   .reel[data-pin='on'] .reel__stage {
     position: sticky;
     top: 0;
-    height: 100svh;
+    height: var(--screen, 100svh);
   }
 
   /* the title fades to 0.1 as the row goes by (--fade, from 0 to 1, set with the scroll) */

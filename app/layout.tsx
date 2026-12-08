@@ -56,6 +56,14 @@ const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.docu
 // back to auto while it is in use, for the moves within the site. Run before the page is drawn.
 const topScript = `try{var h=history,m=function(){h.scrollRestoration='manual'},a=function(){h.scrollRestoration='auto'};addEventListener('pagehide',m);document.addEventListener('freeze',m);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')m();else if(document.readyState==='complete')a()});addEventListener('load',function(){setTimeout(a,0)});var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;if(t==='reload'||t==='back_forward'||document.wasDiscarded){if(location.hash)h.replaceState(h.state,'',location.pathname+location.search);scrollTo(0,0)}}catch(e){}`;
 
+// The screen's height (--screen), for what fills the screen or is sized by it: the hero, the
+// pinned row of work, the figures on a phone. Read from the window, as Safari on an iPhone
+// sometimes works the svh unit out with the keyboard still up (when the address was typed), and
+// all of that then comes out half as tall. Taken again when the width changes, or when the screen
+// has grown by more than the browser's bars (the keyboard gone), but not as the bars come and go
+// with the scroll, so that nothing on the page moves then. Run before the page is drawn.
+const screenScript = `try{var d=document.documentElement,w=0,b=0,s=function(){var h=innerHeight;if(innerWidth!==w||h>b+150){w=innerWidth;b=h;d.style.setProperty('--screen',h+'px')}};s();addEventListener('resize',s)}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -71,6 +79,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: topScript }} />
+        <script dangerouslySetInnerHTML={{ __html: screenScript }} />
       </head>
       <body suppressHydrationWarning className='font-sans antialiased'>
         <a className='skip-link' href='#main'>
