@@ -45,6 +45,7 @@ const PICTURES = {
   ballet: { image: '/portfolio/balet.jpg', width: 1122, height: 1402 },
   happy: { image: '/portfolio/happy.jpg', width: 1122, height: 1402 },
   owl: { image: '/portfolio/owl.jpg', width: 1122, height: 1402 },
+  letters: { image: '/portfolio/letters_texture.jpg', width: 1122, height: 1402 },
   provereno: { image: '/portfolio/provereno.jpg', width: 1122, height: 1402 },
   zhurka: { image: '/portfolio/zhurka.jpg', width: 1122, height: 1402 },
   radioPeriskop: { image: '/portfolio/radio_perikop.jpg', width: 1122, height: 1402 },
@@ -206,6 +207,14 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       'A dark theme for code editors, made for the hours after midnight. Deep green instead of pure black, so the eyes can rest, and one warm colour kept for what matters most, like the moon behind the owl.',
     ...picture('owl'),
+  },
+  {
+    id: 24,
+    kind: 'Brand identity',
+    title: 'Close Knit',
+    description:
+      'An identity for a family-run knitwear label, built on letters alone. The serif was drawn to keep its shape in stitches as well as on screen, and it is knitted into the cloth itself: the name is not printed on the work, it is made into it.',
+    ...picture('letters'),
   },
   {
     id: 20,
