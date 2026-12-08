@@ -20,7 +20,8 @@ export const NAV = [
 
 type Tone = 'ink' | 'paper' | null;
 
-// Scrolled this far, the initials come in
+// Scrolled this far, the initials come in on the home page; on any other page (the work) they
+// come in as it opens and stay, the way back home
 const SHOW = 100;
 
 // Fixed over the page: on the left, once the page has scrolled a little (SHOW), my initials in
@@ -32,9 +33,8 @@ const SHOW = 100;
 const SiteHeader = () => {
   const [open, setOpen] = useState(false);
   const [tone, setTone] = useState<Tone>(null);
-  const [scrolled, setScrolled] = useState(false);
+  const [named, setNamed] = useState(false);
   const home = usePathname() === '/';
-  const named = scrolled;
   const menuId = useId();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
@@ -45,7 +45,7 @@ const SiteHeader = () => {
     let ticking = false;
     const probe = () => {
       ticking = false;
-      setScrolled(window.scrollY > SHOW);
+      setNamed(!home || window.scrollY > SHOW);
       const header = headerRef.current;
       if (!header) return;
       const y = header.getBoundingClientRect().top + header.offsetHeight / 2;
@@ -68,7 +68,7 @@ const SiteHeader = () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [home]);
 
   // Open: focus the first link, close on Escape or a click outside, and give focus back.
   useEffect(() => {
