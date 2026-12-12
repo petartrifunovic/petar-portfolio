@@ -48,6 +48,7 @@ const PICTURES = {
   letters: { image: '/portfolio/letters_texture.jpg', width: 1122, height: 1402 },
   provereno: { image: '/portfolio/provereno.jpg', width: 1122, height: 1402 },
   zhurka: { image: '/portfolio/zhurka.jpg', width: 1122, height: 1402 },
+  paycanon: { image: '/portfolio/paycanon.jpg', width: 1122, height: 1402 },
   radioPeriskop: { image: '/portfolio/radio_perikop.jpg', width: 1122, height: 1402 },
   camellia: { image: '/portfolio/camellia.jpg', width: 1122, height: 1402 },
 };
@@ -233,6 +234,15 @@ export const portfolioItems: PortfolioItem[] = [
       'A social network for nights out. People and venues post, run challenges and offers, and book a table, all in one app.',
     ...picture('zhurka'),
     site: 'https://zhurka.com/',
+  },
+  {
+    id: 25,
+    kind: 'HR & payroll',
+    title: 'Paycanon',
+    description:
+      'HR, scheduling and payroll for companies with offices in more than one country. Leave, overtime, public holidays and gross-to-net pay follow the labour law each employee is hired under, with the Serbian law built in full, down to the last contribution. Coming soon.',
+    ...picture('paycanon'),
+    site: 'https://paycanon.com',
   },
   {
     id: 22,
