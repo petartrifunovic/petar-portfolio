@@ -22,7 +22,7 @@ export type PortfolioItem = {
 
 // The pictures in public/portfolio, each with its own size; a project takes one by name
 const PICTURES = {
-  nun: { image: '/portfolio/bad_habits.jpg', width: 1122, height: 1402 },
+  nun: { image: '/portfolio/nun_bad_habits.jpg', width: 1122, height: 1402 },
   whale: { image: '/portfolio/portfolio_2.jpg', width: 1122, height: 1402 },
   mantis: {
     image: '/portfolio/orange_mantis_macro_portrait.jpg',

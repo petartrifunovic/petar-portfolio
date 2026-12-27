@@ -22,7 +22,7 @@ import { cn } from '@/app/utils/cn';
 const PILE: ({ print: string } | { sheet: 'yellow' })[] = [
   { print: '/portfolio/horse.jpg' },
   { print: '/portfolio/orange_mantis_macro_portrait.jpg' },
-  { print: '/portfolio/bad_habits.jpg' },
+  { print: '/portfolio/nun_bad_habits.jpg' },
   { print: '/portfolio/raven.jpg' },
   { print: '/portfolio/cat_pink.jpg' },
 ];
