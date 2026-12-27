@@ -22,7 +22,7 @@ export type PortfolioItem = {
 
 // The pictures in public/portfolio, each with its own size; a project takes one by name
 const PICTURES = {
-  nun: { image: '/portfolio/black_and_white.jpg', width: 1122, height: 1402 },
+  nun: { image: '/portfolio/bad_habits.jpg', width: 1122, height: 1402 },
   whale: { image: '/portfolio/portfolio_2.jpg', width: 1122, height: 1402 },
   mantis: {
     image: '/portfolio/orange_mantis_macro_portrait.jpg',
@@ -62,7 +62,7 @@ export const portfolioItems: PortfolioItem[] = [
     kind: 'Editorial design',
     title: 'Bad Habits',
     description:
-      "A cover series for a magazine about the rules we keep breaking. A nun's habit and a bad habit in one frame, kept in black and white so nothing softens it.",
+      "A cover series for a magazine about the rules we keep breaking. A nun's habit and a bad habit in one frame, set on black so nothing softens it.",
     ...picture('nun'),
   },
   {

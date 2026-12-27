@@ -9,7 +9,7 @@ import { cn } from '@/app/utils/cn';
 /*
   A small pile in the middle of the screen, over the big PORTFOLIO: on top, square to the page,
   the knight on yellow; under it, each turned its own way so that it shows, the orange mantis,
-  the nun in black and white, the raven and the cat on pink (see PILE). Pointing
+  the nun on black, the raven and the cat on pink (see PILE). Pointing
   at the pile fans them out a little, and the cursor's dot (CursorDot) grows into a round black
   arrow; a click opens the page of works (/work). On a touch screen the pile is not a link: a tap
   fans it out as pointing does, and a tap on it again, or anywhere else, gathers it (data-fan).
@@ -22,7 +22,7 @@ import { cn } from '@/app/utils/cn';
 const PILE: ({ print: string } | { sheet: 'yellow' })[] = [
   { print: '/portfolio/horse.jpg' },
   { print: '/portfolio/orange_mantis_macro_portrait.jpg' },
-  { print: '/portfolio/black_and_white.jpg' },
+  { print: '/portfolio/bad_habits.jpg' },
   { print: '/portfolio/raven.jpg' },
   { print: '/portfolio/cat_pink.jpg' },
 ];

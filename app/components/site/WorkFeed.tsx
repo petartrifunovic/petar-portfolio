@@ -37,7 +37,7 @@ const PHONE_FIRST = [
   'horse.jpg',
   'orange_mantis_macro_portrait.jpg',
   'sheep.jpg',
-  'black_and_white.jpg',
+  'bad_habits.jpg',
   'raven.jpg',
   'portfolio_2.jpg',
   'blue_woman.jpg',
