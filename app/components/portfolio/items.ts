@@ -37,7 +37,7 @@ const PICTURES = {
   fly: { image: '/portfolio/fly.jpg', width: 1122, height: 1402 },
   raven: { image: '/portfolio/raven.jpg', width: 1122, height: 1402 },
   horse: { image: '/portfolio/horse.jpg', width: 1122, height: 1402 },
-  brick: { image: '/portfolio/brick.jpg', width: 1122, height: 1402 },
+  brick: { image: '/portfolio/missing_brick_wall.jpg', width: 1122, height: 1402 },
   sheep: { image: '/portfolio/sheep.jpg', width: 1122, height: 1402 },
   camera: { image: '/portfolio/canon.jpg', width: 1122, height: 1402 },
   typewriter: { image: '/portfolio/typewriter.jpg', width: 1122, height: 1402 },
@@ -46,11 +46,11 @@ const PICTURES = {
   happy: { image: '/portfolio/happy.jpg', width: 1122, height: 1402 },
   owl: { image: '/portfolio/owl.jpg', width: 1122, height: 1402 },
   letters: { image: '/portfolio/letters_texture.jpg', width: 1122, height: 1402 },
-  provereno: { image: '/portfolio/provereno.jpg', width: 1122, height: 1402 },
+  provereno: { image: '/portfolio/provereno_symbol.jpg', width: 1122, height: 1402 },
   zhurka: { image: '/portfolio/zhurka.jpg', width: 1122, height: 1402 },
-  paycanon: { image: '/portfolio/paycanon.jpg', width: 1122, height: 1402 },
+  paycanon: { image: '/portfolio/paycanon_wordmark.jpg', width: 1122, height: 1402 },
   radioPeriskop: { image: '/portfolio/radio_perikop.jpg', width: 1122, height: 1402 },
-  camellia: { image: '/portfolio/camellia.jpg', width: 1122, height: 1402 },
+  camellia: { image: '/portfolio/camellia_symbol.jpg', width: 1122, height: 1402 },
 };
 
 // One of them
